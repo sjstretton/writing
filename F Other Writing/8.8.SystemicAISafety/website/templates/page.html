@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$ · Systemic AI Safety</title>
+<meta name="description" content="$description$">
+<meta property="og:title" content="$pagetitle$ · Systemic AI Safety">
+<meta property="og:description" content="$description$">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://systemicaisafety.org/$filename$">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+$if(math)$
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+$endif$
+</head>
+<body class="$bodyclass$">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Systemic AI Safety</a>
+    <nav aria-label="Main">
+      <a href="index.html" class="$nav-home$">Home</a>
+      <a href="report.html" class="$nav-report$">Report</a>
+      <a href="recommendations.html" class="$nav-recs$">Recommendations</a>
+      <a href="briefing.html" class="$nav-brief$">Briefing</a>
+      <a href="resilience.html" class="$nav-res$">Resilience</a>
+      <a href="about.html" class="$nav-about$">About</a>
+    </nav>
+  </div>
+</header>
+$if(hero)$
+$hero$
+$endif$
+<main id="main" class="wrap $layout$">
+$if(toc)$
+<aside class="toc" aria-label="Contents">
+  <div class="toc-inner">
+    <p class="toc-title">Contents</p>
+    $toc$
+  </div>
+</aside>
+$endif$
+<article class="content">
+$body$
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Systemic AI Safety</strong> · systemicaisafety.org · $date$</p>
+    <p>Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated.</p>
+    <p>AI disclosure: this work was researched, drafted and modelled with substantial help from AI (Claude). Figures and probabilities are the author's subjective estimates; check the sources before relying on them.</p>
+  </div>
+</footer>
+</body>
+</html>

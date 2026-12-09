@@ -22,6 +22,8 @@ Details for each item: `B PhD Application/Oxford/PhD-Application-Status.md`.
 
 ### Priority 2: PhD in systemic AI safety (proposal 3)
 
+- [ ] Review the systemicaisafety.org site and report (`F Other Writing/8.8.SystemicAISafety/`, branch `systemicaisafety-site`); merge to main; register or point the domain and upload `website/` — S — 16 Dec — built 9 Dec; the report can feed proposal 3
+
 - [ ] Answer the open questions in `B PhD Application/AI-Safety/3-SystemicAISafety-Outline.md` (target programs, supervisors, core question) — S — 6 Nov
 - [ ] Literature scan on systemic AI risk; verified sources only — A — 13 Nov
 - [ ] First full draft of proposal 3 (~2,500 words) — A drafts, S revises — 27 Nov

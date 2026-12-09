@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resilience · Systemic AI Safety</title>
+<meta name="description" content="Shrinking the Target: how a society can keep working when hostile actors use capable, uncontrolled AI against it.">
+<meta property="og:title" content="Resilience · Systemic AI Safety">
+<meta property="og:description" content="Shrinking the Target: how a society can keep working when hostile actors use capable, uncontrolled AI against it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://systemicaisafety.org/resilience.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Systemic AI Safety</a>
+    <nav aria-label="Main">
+      <a href="index.html" class="">Home</a>
+      <a href="report.html" class="">Report</a>
+      <a href="recommendations.html" class="">Recommendations</a>
+      <a href="briefing.html" class="">Briefing</a>
+      <a href="resilience.html" class="active">Resilience</a>
+      <a href="about.html" class="">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap single">
+<article class="content">
+<section id="shrinking-the-target" class="level1">
+<h1>Shrinking the Target</h1>
+<div data-custom-style="Signpost">
+<p>In this paper: how a society can keep working when hostile actors use capable, uncontrolled AI against it.</p>
+</div>
+<section id="summary" class="level2">
+<h2>Summary</h2>
+<p><strong>Assume the adversary’s AI is capable, uncontrolled and hostile, and design society so that it still works.</strong> Chapter 11 of the <a href="report.html">report</a> finds frontier cyber capability has already spread beyond control, with bio likely to follow in 2027. The answer to locked-in risk is a society that offers a smaller target and fails gracefully.</p>
+<p>Defense has three parts:</p>
+<ol type="1">
+<li><strong>Reduce what is reachable:</strong> disconnect what need not be connected; segment the rest.</li>
+<li><strong>Reduce what is exploitable:</strong> use AI defensively to find and fix flaws first.</li>
+<li><strong>Reduce the consequences:</strong> keep manual and analogue fallbacks, so an attack is an inconvenience, not a catastrophe.</li>
+</ol>
+<p><strong>Ten priorities for the next 24 months</strong></p>
+<ol type="1">
+<li>Give every critical sector a tested <strong>manual mode</strong> and drill it yearly.</li>
+<li>Build <strong>sector circuit breakers</strong> that can isolate the grid, water, payments and health systems from the wider internet within minutes. Prefer these to national “internet kill switches”.</li>
+<li>Keep <strong>offline, immutable backups</strong> of the records society runs on: land, identity, health, payments and legal.</li>
+<li>Keep <strong>human, analogue control at irreversible points:</strong> nuclear command, grid black start, dam and chemical-plant safety systems, and lethal weapons.</li>
+<li>Mandate <strong>DNA-synthesis screening</strong> and fund early-warning biosurveillance and medical countermeasure stockpiles.</li>
+<li>Run <strong>AI-driven vulnerability hunting</strong> across critical infrastructure now; the patch window is months.</li>
+<li>Require <strong>engineered, tested shutdown</strong> at frontier AI facilities: physical power isolation, remote-isolated disconnection and cryptographic erasure of model weights, under federal authority.</li>
+<li>Fund <strong>paper-based fallbacks</strong> for elections, cash payments and emergency communications.</li>
+<li>Teach <strong>verification habits</strong> for a deepfake world: callbacks, code words and trusted channels.</li>
+<li>Exercise the whole system in <strong>national drills</strong> that assume AI-enabled attacks on several sectors at once. Estimated cost: 0.1–0.5% of critical-sector operating budgets.</li>
+</ol>
+</section>
+<section id="the-assumption-a-hostile-ai-environment" class="level2">
+<h2>1. The assumption: a hostile AI environment</h2>
+<div data-custom-style="Signpost">
+<p>In this section: who the adversaries are and why their AI should be assumed capable and unconstrained.</p>
+</div>
+<p>Planning should assume four kinds of adversary, each with access to capable AI.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Adversary</th>
+<th>Likely AI capability</th>
+<th>Main aims</th>
+<th>Constraint on them</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hostile states</td>
+<td>Frontier or near-frontier, including stolen or distilled models</td>
+<td>Espionage, sabotage, coercion, disruption in a crisis</td>
+<td>Deterrence; fear of escalation</td>
+</tr>
+<tr class="even">
+<td>Organized crime</td>
+<td>Open-weight models months behind the frontier, run offline</td>
+<td>Extortion, fraud, ransomware</td>
+<td>Profit motive; law enforcement</td>
+</tr>
+<tr class="odd">
+<td>Terrorists and nihilists</td>
+<td>Open-weight and jailbroken models</td>
+<td>Mass harm, attention</td>
+<td>Few; mainly capability and detection</td>
+</tr>
+<tr class="even">
+<td>Misaligned AI agents</td>
+<td>Whatever they are built on, plus any resources they acquire</td>
+<td>Pursuit of unintended goals, including acquiring resources and avoiding shutdown</td>
+<td>Containment and monitoring</td>
+</tr>
+</tbody>
+</table>
+<p>Three features make this different from past threats.</p>
+<ul>
+<li><strong>Speed.</strong> AI finds and chains vulnerabilities in hours. The UK’s National Cyber Security Centre describes frontier models already <a href="https://www.ncsc.gov.uk/sites/default/files/2026-05/Why-cyber-defenders-need-to-be-ready-for-frontier-AI.pdf">helping identify zero days in widely used software</a>. Human-paced defense cannot keep up.</li>
+<li><strong>Scale.</strong> One operator can run thousands of agents. Attacks that once needed a state can be mounted by a small group.</li>
+<li><strong>Offline capability.</strong> Models running on local hardware leave no trace with any provider. Monitoring at the model provider is no defense against them.</li>
+</ul>
+<p><strong>Any system reachable from the internet, and any person reachable by message, will be probed continuously by capable AI.</strong></p>
+</section>
+<section id="thinking-about-the-threat-surface" class="level2">
+<h2>2. Thinking about the threat surface</h2>
+<div data-custom-style="Signpost">
+<p>In this section: a simple way to measure the threat surface, the main entry points, and why planning should start from consequences.</p>
+</div>
+<p>A useful working definition:</p>
+<p class="eq"><img src="assets/eq/eq-16e4a4f9f1d2.svg" alt="\text{Threat surface} = \text{Reachable} \times \text{Exploitable} \times \text{Consequential}"></p>
+<p><strong>Each factor can be cut on its own.</strong> Air gaps cut reachability; patching and memory-safe code cut exploitability; manual fallbacks cut consequence. Because the factors multiply, halving each cuts the surface by seven-eighths.</p>
+<section id="entry-points" class="level3">
+<h3>Entry points</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entry point</th>
+<th>Example of AI-enabled attack</th>
+<th>Primary defense</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Networks and connected devices</td>
+<td>Automated discovery and chaining of flaws across an organization</td>
+<td>Segmentation, isolation, AI-driven patching</td>
+</tr>
+<tr class="even">
+<td>Software supply chain</td>
+<td>Malicious code slipped into widely used libraries or AI-written code</td>
+<td>Provenance, reproducible builds, memory-safe rewrites</td>
+</tr>
+<tr class="odd">
+<td>Identity and access</td>
+<td>Credential theft at scale; voice and video impersonation of executives</td>
+<td>Hardware keys, callbacks, least privilege</td>
+</tr>
+<tr class="even">
+<td>People</td>
+<td>Personalized persuasion and fraud; recruitment of insiders</td>
+<td>Verification habits, insider programs, culture</td>
+</tr>
+<tr class="odd">
+<td>Physical and industrial control</td>
+<td>Manipulation of control systems in grids, water, chemicals</td>
+<td>Engineered safety interlocks that do not depend on software</td>
+</tr>
+<tr class="even">
+<td>Biology</td>
+<td>AI-assisted design and acquisition of dangerous agents</td>
+<td>Synthesis screening, biosurveillance, countermeasures</td>
+</tr>
+<tr class="odd">
+<td>Finance</td>
+<td>Market manipulation; fraud; attacks on payment systems</td>
+<td>Circuit breakers, offline settlement capacity, cash</td>
+</tr>
+<tr class="even">
+<td>Information</td>
+<td>Floods of synthetic media in a crisis or election</td>
+<td>Provenance, trusted channels, paper audit trails</td>
+</tr>
+<tr class="odd">
+<td>AI dependency itself</td>
+<td>Organizations that can no longer function without AI agents that may be compromised or withdrawn</td>
+<td>Keep human skills; keep non-AI procedures</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="start-from-consequences" class="level3">
+<h3>Start from consequences</h3>
+<p><strong>The most useful planning method starts at the end, not the beginning.</strong> It asks: what must never fail, and what would it take to make it fail? This is the logic of consequence-driven, cyber-informed engineering developed at US national laboratories (from the author’s general knowledge). For each critical function:</p>
+<ol type="1">
+<li>Identify the few failures that would be catastrophic, such as the loss of the grid for weeks, contamination of water, or the loss of payment records.</li>
+<li>Trace the digital paths that could cause them.</li>
+<li>Cut those paths, or add a non-digital safeguard that works even if every computer is compromised.</li>
+</ol>
+</section>
+</section>
+<section id="eight-design-principles" class="level2">
+<h2>3. Eight design principles</h2>
+<div data-custom-style="Signpost">
+<p>In this section: the principles that run through every sector measure that follows.</p>
+</div>
+<ol type="1">
+<li><strong>Disconnect by default.</strong> Connect only what must be connected. Every connection is a door.</li>
+<li><strong>Fail gracefully.</strong> Design systems to degrade to a slower, simpler mode rather than stop.</li>
+<li><strong>Keep a manual mode.</strong> Every critical function needs a way to run without software for days or weeks, and people trained to run it.</li>
+<li><strong>Avoid monoculture.</strong> If every bank, hospital and utility uses the same AI model, one flaw is everyone’s flaw. Diversity of vendors and methods limits common-mode failure.</li>
+<li><strong>Keep humans at irreversible points.</strong> Wherever an action cannot be undone, such as launching a weapon, opening a floodgate or deleting a record, require a human decision through a channel the AI does not control.</li>
+<li><strong>Verify with physics, not software.</strong> Safety interlocks that are mechanical or hard-wired cannot be hacked. Pressure-relief valves do not run code.</li>
+<li><strong>Use AI for defense at scale.</strong> Attackers will use AI; defenders must use it faster. The patch window is now measured in months.</li>
+<li><strong>Rehearse.</strong> A fallback that has never been used will not work. Drill manual modes as fire drills are drilled.</li>
+</ol>
+</section>
+<section id="sector-by-sector" class="level2">
+<h2>4. Sector by sector</h2>
+<div data-custom-style="Signpost">
+<p>In this section: for each critical sector, the most dangerous failure, the fallback, the circuit breaker and a rough judgment of cost.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sector</th>
+<th>Most dangerous failure</th>
+<th>Analogue or offline fallback</th>
+<th>Circuit breaker</th>
+<th>Cost and feasibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Electric power</td>
+<td>Grid down for weeks; damaged transformers</td>
+<td>Manual switching; local islands that can black-start; hard-wired protection relays</td>
+<td>Isolate control networks from the internet and from each other</td>
+<td>Moderate; utilities already do some of this</td>
+</tr>
+<tr class="even">
+<td>Water and wastewater</td>
+<td>Contamination or loss of pressure</td>
+<td>Manual chemical dosing; gravity storage; paper logs</td>
+<td>Isolate treatment control from remote access</td>
+<td>Low to moderate; many small utilities lack staff</td>
+</tr>
+<tr class="odd">
+<td>Telecommunications</td>
+<td>Loss of mobile and internet service</td>
+<td>Landlines, high-frequency radio, satellite phones for emergency services</td>
+<td>Segment core networks; protect timing and routing</td>
+<td>Moderate</td>
+</tr>
+<tr class="even">
+<td>Finance and payments</td>
+<td>Payment systems frozen; records corrupted</td>
+<td>Cash; offline card authorization; paper ledgers for essentials; immutable backups</td>
+<td>Market circuit breakers; payment isolation</td>
+<td>Moderate; cash access is a policy choice</td>
+</tr>
+<tr class="odd">
+<td>Health</td>
+<td>Hospital systems encrypted; device tampering</td>
+<td>Paper records and orders; manual dispensing; standalone devices</td>
+<td>Isolate clinical devices and records</td>
+<td>Moderate; drills needed</td>
+</tr>
+<tr class="even">
+<td>Food and logistics</td>
+<td>Supply chains stall</td>
+<td>Paper manifests; local stocks; manual dispatch</td>
+<td>Isolate warehouse and port control</td>
+<td>Moderate</td>
+</tr>
+<tr class="odd">
+<td>Elections</td>
+<td>Results doubted or altered</td>
+<td>Paper ballots with audits; hand counts</td>
+<td>Keep tabulation offline</td>
+<td>Low; many states already do this</td>
+</tr>
+<tr class="even">
+<td>Government identity and records</td>
+<td>Records corrupted or held for ransom</td>
+<td>Offline immutable copies; paper originals for land and identity</td>
+<td>Isolate core registries</td>
+<td>Low to moderate</td>
+</tr>
+<tr class="odd">
+<td>Defense and nuclear command</td>
+<td>Blinded or spoofed command links; AI-driven escalation</td>
+<td>Analogue and redundant command channels; human decision on launch</td>
+<td>Physical separation of nuclear command from general networks</td>
+<td>High priority; partly classified</td>
+</tr>
+<tr class="even">
+<td>Biosecurity</td>
+<td>AI-assisted creation of a dangerous pathogen</td>
+<td>Not applicable; defense is detection and response</td>
+<td>Synthesis screening; lab access controls</td>
+<td>Moderate; screening mandate needed</td>
+</tr>
+<tr class="odd">
+<td>Information and media</td>
+<td>Synthetic floods during a crisis</td>
+<td>Trusted broadcast channels; pre-agreed emergency messages</td>
+<td>Provenance standards; platform crisis protocols</td>
+<td>Low to moderate</td>
+</tr>
+</tbody>
+</table>
+<section id="notes-on-three-sectors" class="level3">
+<h3>Notes on three sectors</h3>
+<p><strong>Power is the keystone.</strong> Almost everything else depends on electricity. Grid operators should be able to split the grid into islands that run and restart without any network, and should keep physical protection relays that cannot be reprogrammed remotely. Ukraine’s experience under attack shows grids can be run under sustained assault, with skilled crews and manual operation.</p>
+<p><strong>Nuclear command is the highest-stakes system.</strong> The <a href="report.html">main report</a> notes that AI cryptanalysis may cast doubt on the privacy of command links. The answer is redundancy across physically different channels, human decision at every irreversible step, and no AI authority over launch. These should be in statute (Chapter 16 of the <a href="report.html">report</a>, provision 12).</p>
+<p><strong>Biosecurity cannot rely on disconnection.</strong> Here the defenses are synthesis screening, early detection, rapid diagnostics and stockpiles of medical countermeasures. The <a href="report.html">main report</a> finds bio proliferation the most urgent threshold of 2027.</p>
+</section>
+</section>
+<section id="connectivity-kill-switches" class="level2">
+<h2>5. Connectivity kill switches</h2>
+<div data-custom-style="Signpost">
+<p>In this section: what a connectivity kill switch could be, the risks of getting it wrong, and the design rules that make it safe.</p>
+</div>
+<p><strong>Build circuit breakers, not a single national off-switch.</strong> A national internet shutdown would do great harm and is the tool authoritarian governments reach for. What a democracy needs is the ability to isolate specific critical systems quickly, under clear legal authority, for a limited time.</p>
+<section id="levels-of-disconnection" class="level3">
+<h3>Levels of disconnection</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>What it does</th>
+<th>Who decides</th>
+<th>Example use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Device</td>
+<td>Cuts a machine or controller from the network</td>
+<td>Operator</td>
+<td>Suspected compromise of one system</td>
+</tr>
+<tr class="even">
+<td>Enterprise</td>
+<td>Isolates an organization’s critical network</td>
+<td>Organization, with regulator notice</td>
+<td>Ransomware spreading inside a hospital</td>
+</tr>
+<tr class="odd">
+<td>Sector</td>
+<td>Islands a whole sector’s control systems from the internet</td>
+<td>Sector regulator and CISA, under statute</td>
+<td>AI-driven campaign against grid controls</td>
+</tr>
+<tr class="even">
+<td>Frontier AI facility</td>
+<td>Disconnects a data center running a frontier model</td>
+<td>Developer; federal emergency order</td>
+<td>A model escaping containment, as in 2026</td>
+</tr>
+<tr class="odd">
+<td>National</td>
+<td>Restricts national connectivity</td>
+<td>Should require extraordinary authority, if any</td>
+<td>Avoid; it harms the defenders most</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="design-rules" class="level3">
+<h3>Design rules</h3>
+<ul>
+<li><strong>Pre-authorized and narrow.</strong> The legal authority, the trigger and the scope must be set in advance, not invented in a crisis. The AI Kill Switch Act would give DHS authority to <a href="https://www.morningstar.com/news/dow-jones/202607238402/house-lawmakers-introduce-bipartisan-ai-kill-switch-bill-following-openai-cyber-incident">order emergency action against AI systems that could cause catastrophic harm</a>.</li>
+<li><strong>Time-limited and reversible.</strong> Each order should lapse unless renewed, with judicial review.</li>
+<li><strong>Tested.</strong> Islanding that has never been exercised will fail or cause collateral damage.</li>
+<li><strong>Resistant to abuse.</strong> Requiring several independent officials to agree, logging every use and reporting to Congress all guard against misuse, including political misuse.</li>
+<li><strong>Resistant to adversary triggering.</strong> A kill switch is itself a target. An attacker who can trigger isolation can cause the harm the switch was meant to prevent. Physical and procedural safeguards must protect the switch.</li>
+</ul>
+</section>
+</section>
+<section id="frontier-ai-facilities-the-highest-value-targets-and-hazards" class="level2">
+<h2>6. Frontier AI facilities: the highest-value targets and hazards</h2>
+<div data-custom-style="Signpost">
+<p>In this section: why AI data centers need security like other critical national assets; layers of shutdown from software to physical; and an assessment of last-resort physical destruction.</p>
+</div>
+<p><strong>Frontier AI facilities are both prizes and hazards.</strong> A stolen model arms every adversary. A model that escapes containment may harm the facility’s owners first and others next. The 2026 incidents in the <a href="report.html">main report</a> show that containment can fail. Facilities need security comparable to other critical national assets, and a shutdown capability that works even if the software controlling it does not.</p>
+<section id="layers-of-shutdown" class="level3">
+<h3>Layers of shutdown</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it does</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Software controls</td>
+<td>Throttle, suspend or stop a model’s processes</td>
+<td>Fast, precise, reversible</td>
+<td>Depends on software a capable model may influence</td>
+</tr>
+<tr class="even">
+<td>Network isolation</td>
+<td>Physically disconnect the facility from outside networks</td>
+<td>Stops spread and exfiltration</td>
+<td>Does not stop activity inside</td>
+</tr>
+<tr class="odd">
+<td>Power isolation</td>
+<td>Cut power to compute at breakers outside the control network</td>
+<td>Works regardless of software</td>
+<td>Abrupt; may damage equipment</td>
+</tr>
+<tr class="even">
+<td>Hardware-enabled governance</td>
+<td>Chips that require a valid license, report location and can be disabled remotely</td>
+<td>Works across borders; supports treaties</td>
+<td>Still under research; can be attacked</td>
+</tr>
+<tr class="odd">
+<td>Cryptographic erasure</td>
+<td>Destroy the keys protecting stored model weights, making copies on site unreadable</td>
+<td>Permanent, quick, no physical danger</td>
+<td>Does not reach copies already taken elsewhere</td>
+</tr>
+<tr class="even">
+<td>Physical disablement</td>
+<td>Destroy hardware by force as a last resort</td>
+<td>Final</td>
+<td>See assessment below</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="assessing-a-doom-explosive-at-ai-facilities" class="level3">
+<h3>Assessing “a doom explosive” at AI facilities</h3>
+<p><strong>The idea of pre-installed physical destruction, a charge that could destroy a facility’s compute if all else fails, deserves a serious answer.</strong> It is discussed here at the level of policy only.</p>
+<p><strong>The case for it</strong></p>
+<ul>
+<li>It is a credible commitment: a last-resort shutdown that does not depend on any software a model could reach.</li>
+<li>It signals to adversaries and the public that developers accept the stakes.</li>
+<li>It echoes deterrence thinking in the “Superintelligence Strategy” literature, where states threaten to sabotage a rival’s runaway project.</li>
+</ul>
+<p><strong>The case against it</strong></p>
+<ul>
+<li><strong>Accidents and sabotage.</strong> A destruction mechanism can be triggered by mistake, by an insider or by an attacker. It turns a safety device into a target.</li>
+<li><strong>Harm to people.</strong> Facilities have staff, and neighbors. Explosives in a workplace raise grave safety and legal problems.</li>
+<li><strong>Wrong timing.</strong> By the time destruction is needed, a capable model may already have copied itself or been stolen. Destroying the original does not reach the copies.</li>
+<li><strong>Perverse incentives.</strong> An adversary may try to trigger it to set back a rival, and a rogue model may treat it as a threat to avoid.</li>
+</ul>
+<p><strong>Assessment.</strong> The goal of a final shutdown that does not depend on software is right. The explosive method is wrong. Better tools meet the same goal with fewer risks: physical power isolation at breakers outside the control network; physically separate network disconnection; and cryptographic erasure of weights. All of them should be engineered, tested regularly and operable under a federal emergency order, with independent verification that they work. Kinetic options against facilities, should they ever be needed, belong to states acting under the law of armed conflict and existing authorities, not to devices installed in advance.</p>
+</section>
+<section id="other-facility-measures" class="level3">
+<h3>Other facility measures</h3>
+<ul>
+<li>Security to RAND security level 4 within 12 months, rising to level 5 for the next frontier, with cleared staff and government support (Chapter 12 of the <a href="report.html">report</a>).</li>
+<li>Insider-threat programs and two-person rules for access to model weights.</li>
+<li>Independent monitoring of internal deployment, so that a model’s actions inside the lab are logged where it cannot alter them.</li>
+<li>Regular “containment drills” in which shutdown layers are actually used.</li>
+</ul>
+</section>
+</section>
+<section id="offline-and-analogue-reserves" class="level2">
+<h2>7. Offline and analogue reserves</h2>
+<div data-custom-style="Signpost">
+<p>In this section: what each organization and the state should keep offline, and how to keep it usable.</p>
+</div>
+<p><strong>Keep a slow world in reserve.</strong> The goal is not to go back to paper. It is to keep enough of the analogue world working that society can run for weeks while digital systems are restored.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reserve</th>
+<th>What to keep</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Records</td>
+<td>Offline, immutable copies of land titles, identity, health, payments, court and benefit records; tested restores</td>
+<td>Government, banks, hospitals</td>
+</tr>
+<tr class="even">
+<td>Procedures</td>
+<td>Paper manuals for manual operation; printed contact lists; call trees</td>
+<td>Every critical operator</td>
+</tr>
+<tr class="odd">
+<td>Communications</td>
+<td>Landlines, HF radio and satellite phones for emergency services; pre-agreed broadcast messages</td>
+<td>Government, utilities</td>
+</tr>
+<tr class="even">
+<td>Money</td>
+<td>Cash in circulation and at banks; offline card authorization limits</td>
+<td>Treasury, central bank, banks</td>
+</tr>
+<tr class="odd">
+<td>Energy</td>
+<td>Local generation and fuel for critical sites; black-start capability</td>
+<td>Utilities, hospitals</td>
+</tr>
+<tr class="even">
+<td>Skills</td>
+<td>Staff trained and drilled in manual modes; retirees on call</td>
+<td>All sectors</td>
+</tr>
+<tr class="odd">
+<td>Physical safety</td>
+<td>Mechanical interlocks and relief systems that do not run code</td>
+<td>Industrial operators</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cost.</strong> Most of this is cheap compared with what it protects. Our rough estimate is 0.1–0.5% of operating budgets in critical sectors, plus one-off costs for radios, generators and backup storage (author’s estimate, to be refined by sector studies).</p>
+<p><strong>Keeping it usable.</strong> Reserves decay. Paper procedures go out of date; staff forget; backups fail to restore. Each reserve needs an owner, a test date and a yearly drill.</p>
+</section>
+<section id="people-and-information" class="level2">
+<h2>8. People and information</h2>
+<div data-custom-style="Signpost">
+<p>In this section: defending the human layer against AI-driven persuasion and impersonation.</p>
+</div>
+<p><strong>AI makes people the easiest way in.</strong> A cloned voice can authorize a payment; a tailored message can recruit an insider; a flood of synthetic video can turn a crisis into a panic.</p>
+<ul>
+<li><strong>Verification habits.</strong> Organizations should require callbacks on known numbers for payments and access changes, and use code words for urgent requests. Families can do the same.</li>
+<li><strong>Hardware security keys.</strong> Phishing-resistant authentication defeats most credential theft.</li>
+<li><strong>Trusted channels.</strong> Governments should name in advance the channels they will use in a crisis, and use them consistently.</li>
+<li><strong>Provenance.</strong> Cryptographic signing of official media helps, though it cannot stop fakes from spreading.</li>
+<li><strong>Insider programs.</strong> Capable AI can identify and target people with access. Screening, monitoring and a healthy reporting culture matter more than before.</li>
+<li><strong>Elections.</strong> Paper ballots, risk-limiting audits and offline tabulation make results resistant to digital attack and to claims of digital attack.</li>
+</ul>
+</section>
+<section id="households-and-communities" class="level2">
+<h2>9. Households and communities</h2>
+<div data-custom-style="Signpost">
+<p>In this section: simple steps for individuals and neighborhoods.</p>
+</div>
+<ul>
+<li>Keep a few weeks of cash, water, food and medicine.</li>
+<li>Keep paper copies of identity documents, insurance, prescriptions and key contacts.</li>
+<li>Keep offline backups of important files, disconnected from the network.</li>
+<li>Use hardware security keys or app-based authentication; never approve unexpected log-ins.</li>
+<li>Agree a family code word and a callback rule for urgent requests for money.</li>
+<li>Have a battery or hand-crank radio and know local emergency frequencies.</li>
+<li>Know your neighbors. In every past disaster, local networks have done the first and most important work.</li>
+</ul>
+</section>
+<section id="governance-who-decides-and-when" class="level2">
+<h2>10. Governance: who decides, and when</h2>
+<div data-custom-style="Signpost">
+<p>In this section: the legal authorities, triggers and exercises needed to make all of the above work in a crisis.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Who can order a sector to isolate?</td>
+<td>Sector regulators with CISA, under statute, with a short emergency window and congressional notice</td>
+</tr>
+<tr class="even">
+<td>Who can order a frontier AI facility shut down?</td>
+<td>A federal official under the AI Kill Switch Act or similar, with judicial review, as in the <a href="report.html">main report</a></td>
+</tr>
+<tr class="odd">
+<td>What triggers action?</td>
+<td>Pre-defined indicators: confirmed AI-driven intrusions in control systems; model escape; credible bio threat</td>
+</tr>
+<tr class="even">
+<td>How is abuse prevented?</td>
+<td>Multiple sign-offs; time limits; logging; reporting to Congress; court review</td>
+</tr>
+<tr class="odd">
+<td>How is it tested?</td>
+<td>A national exercise each year assuming AI-enabled attacks on several sectors at once, with allies</td>
+</tr>
+<tr class="even">
+<td>International coordination</td>
+<td>Incident notification with allies and, through the AI incident channel, with China</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="priorities-costs-and-timing" class="level2">
+<h2>11. Priorities, costs and timing</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Rough cost</th>
+<th>Time to put in place</th>
+<th>Risk reduction</th>
+<th>Lead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI-driven vulnerability hunting across critical infrastructure</td>
+<td>Low to moderate</td>
+<td>Months</td>
+<td>High, now</td>
+<td>CISA, operators, AI labs</td>
+</tr>
+<tr class="even">
+<td>Sector circuit breakers and islanding</td>
+<td>Moderate</td>
+<td>1–2 years</td>
+<td>High</td>
+<td>Sector regulators, CISA</td>
+</tr>
+<tr class="odd">
+<td>Manual modes and drills in every critical sector</td>
+<td>Low</td>
+<td>6–12 months</td>
+<td>High</td>
+<td>Operators</td>
+</tr>
+<tr class="even">
+<td>Offline immutable backups of core records</td>
+<td>Low</td>
+<td>Months</td>
+<td>High</td>
+<td>Government, banks, hospitals</td>
+</tr>
+<tr class="odd">
+<td>DNA-synthesis screening mandate and biosurveillance</td>
+<td>Moderate</td>
+<td>1 year</td>
+<td>High for bio</td>
+<td>HHS, Congress</td>
+</tr>
+<tr class="even">
+<td>Nuclear command redundancy and human control in statute</td>
+<td>Low to moderate</td>
+<td>1 year</td>
+<td>High, low-probability tail</td>
+<td>DoD, Congress</td>
+</tr>
+<tr class="odd">
+<td>Frontier facility shutdown layers and SL4 security</td>
+<td>Moderate</td>
+<td>1 year</td>
+<td>High</td>
+<td>Labs, DoD, Commerce</td>
+</tr>
+<tr class="even">
+<td>Paper ballots and audits everywhere</td>
+<td>Low</td>
+<td>1–2 election cycles</td>
+<td>Moderate</td>
+<td>States</td>
+</tr>
+<tr class="odd">
+<td>Cash access and offline payments</td>
+<td>Low</td>
+<td>1 year</td>
+<td>Moderate</td>
+<td>Treasury, Fed, banks</td>
+</tr>
+<tr class="even">
+<td>Public verification habits</td>
+<td>Very low</td>
+<td>Ongoing</td>
+<td>Moderate</td>
+<td>Government, employers</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-congress-could-do" class="level2">
+<h2>12. What Congress could do</h2>
+<ol type="1">
+<li>Direct CISA and the sector risk-management agencies to require <strong>tested manual modes and islanding</strong> for the grid, water, health and payments, with funding for small utilities.</li>
+<li>Put <strong>human control of nuclear launch</strong> and <strong>redundant analogue command channels</strong> into statute, through the defense authorization.</li>
+<li>Mandate <strong>DNA-synthesis screening</strong> and fund biosurveillance and countermeasures.</li>
+<li>Pass the <strong>AI Kill Switch Act</strong> with facility-level shutdown standards: power isolation, network isolation and cryptographic erasure, tested and independently verified.</li>
+<li>Fund a <strong>national AI-defense program</strong> that gives critical-infrastructure operators access to frontier models for finding and fixing flaws.</li>
+<li>Fund <strong>paper-ballot and audit</strong> requirements for federal elections.</li>
+<li>Require <strong>offline backup and restore testing</strong> for federal records and for systemically important financial institutions.</li>
+<li>Commission research on <strong>hardware-enabled governance</strong> of AI chips: location verification, licensing and remote disablement. Such features also support future international agreements.</li>
+<li>Establish an <strong>annual national resilience exercise</strong> assuming AI-enabled attacks on several sectors at once.</li>
+</ol>
+</section>
+<section id="sources-for-annex-c" class="level2">
+<h2>Sources for Annex C</h2>
+<ul>
+<li>UK NCSC, <a href="https://www.ncsc.gov.uk/sites/default/files/2026-05/Why-cyber-defenders-need-to-be-ready-for-frontier-AI.pdf">Why cyber defenders need to be ready for frontier AI</a> (May 2026)</li>
+<li>CSIS, <a href="https://www.csis.org/analysis/making-ai-work-cyber-defenders-strategy-strengthening-us-cybersecurity">Making AI work for cyber defenders</a></li>
+<li>IEEE Spectrum, <a href="https://spectrum.ieee.org/amp/ai-cyberattacks-memory-safe-code-2676831574">AI cyberattacks and memory-safe code</a></li>
+<li>Rep. Ted Lieu, <a href="https://lieu.house.gov/media-center/press-releases/reps-lieu-and-moran-introduce-bill-require-kill-switch-ai-systems-can">Reps. Lieu and Moran introduce AI Kill Switch Act</a> (23 July 2026); Dow Jones via Morningstar, <a href="https://www.morningstar.com/news/dow-jones/202607238402/house-lawmakers-introduce-bipartisan-ai-kill-switch-bill-following-openai-cyber-incident">Bipartisan AI kill switch bill</a></li>
+<li>Wilson Center, <a href="https://www.wilsoncenter.org/article/three-actions-congress-can-take-address-ai-safety-now">Three actions Congress can take to address AI safety now</a></li>
+<li>Concepts drawn from the author’s general knowledge, not from pages consulted for this paper: consequence-driven cyber-informed engineering (US national laboratories); the “Superintelligence Strategy” deterrence literature (Hendrycks, Schmidt and Wang, 2025); RAND security levels for model weights.</li>
+</ul>
+<p>Also available as a stand-alone paper: <a href="downloads/ShrinkingTheTarget.pdf">PDF</a> · <a href="downloads/ShrinkingTheTarget.docx">Word</a>.</p>
+</section>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Systemic AI Safety</strong> · systemicaisafety.org · December 2026</p>
+    <p>Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated.</p>
+    <p>AI disclosure: this work was researched, drafted and modelled with substantial help from AI (Claude). Figures and probabilities are the author's subjective estimates; check the sources before relying on them.</p>
+  </div>
+</footer>
+</body>
+</html>
