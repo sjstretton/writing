@@ -1,0 +1,1238 @@
+{
+ "series": "Real World Tax Theory · Theory and Research Note No. 2.4 · December 2026",
+ "title": "Real World Tax Theory",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Real World Tax Theory",
+   "subtitle": "What theory, history and politics say a good tax system looks like, and how to get there",
+   "message": "Tax what cannot move and what does harm: rent, above all the rent of land, and pollution, above all carbon. Collect it on bases that cannot leave, keep the system simple and progressive, and make the change without concentrated losers.",
+   "author": "Stephen J. Stretton · writing in a personal capacity",
+   "notes": "The deck runs in seven parts: why tax matters and four paradigms; the law of rent; the post-war Keynesian system; tax theory (Ramsey, Mirrlees, Kalecki, elasticities); the instruments; political economy; and what a great tax system would look like and how to get there."
+  },
+  {
+   "type": "stats",
+   "part": "Why it matters",
+   "title": "The structure of a tax system, not just its size, shapes growth, fairness and pollution",
+   "stats": [
+    {
+     "value": "~34%",
+     "label": "of GDP taken in tax across the OECD on average: the largest price-setting institution in most economies"
+    },
+    {
+     "value": "4 → 1",
+     "label": "OECD ranking of harm to growth: corporate, then personal income, then consumption, then recurrent property taxes (least)"
+    },
+    {
+     "value": "3,500+",
+     "label": "economists, 28 of them Nobel laureates, who signed the 2019 statement backing a carbon tax"
+    }
+   ],
+   "text": "Good tax systems cause good outcomes: the same revenue can be raised at lower cost to growth, with a fairer burden, while pricing harm. Many economists see a carbon tax as the main route on climate. The same logic, tax what does not respond or what should respond, applies to rent.",
+   "source": "OECD Revenue Statistics; Johansson et al. (2008); Arnold et al. (2011); Climate Leadership Council (2019).",
+   "notes": "Johansson et al. (2008, OECD WP 620) and Arnold et al. (2011, Economic Journal) rank taxes by harm to long-run GDP per capita: corporate income taxes most harmful, then personal income taxes, then consumption taxes, with recurrent taxes on immovable property least harmful. The Economists' Statement on Carbon Dividends appeared in the Wall Street Journal on 17 January 2019."
+  },
+  {
+   "type": "cards",
+   "part": "Why it matters",
+   "title": "The argument: tax rent and harm on bases that cannot leave, and change without concentrated losers",
+   "cols": 3,
+   "cards": [
+    {
+     "head": "1. Four paradigms",
+     "text": "Neoclassical, classical (Ricardo, George), Pigouvian and post-war Keynesian traditions each get one thing right."
+    },
+    {
+     "head": "2. Theory",
+     "text": "Ramsey, Mirrlees and Kalecki: tax what does not respond, weigh equity explicitly, and judge incidence by what the revenue is spent on."
+    },
+    {
+     "head": "3. Elasticity is designed",
+     "text": "Real responses are set by nature; avoidance responses by the tax code. Land and consumption at destination score lowest on both."
+    },
+    {
+     "head": "4. Instruments",
+     "text": "Land and property taxes, carbon taxes, and profit taxes that exempt the normal return and follow the customer."
+    },
+    {
+     "head": "5. Politics",
+     "text": "Concentrated losers block reform (Olson). General rules, big packages and good communication get through."
+    },
+    {
+     "head": "6. Getting there",
+     "text": "A simple system that cannot be avoided, international norms that reward a race to the top, and a transition with no concentrated losers."
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "part": "Paradigms",
+   "title": "Four paradigms disagree about what to tax, and each answers a different problem",
+   "header": [
+    "Paradigm",
+    "Core idea",
+    "What to tax",
+    "Exemplar"
+   ],
+   "widths": [
+    1.75,
+    2.55,
+    2.25,
+    2.55
+   ],
+   "font_size": 11,
+   "row_height": 0.62,
+   "rows": [
+    [
+     "Neoclassical",
+     "Minimize distortion: low rates on a broad base",
+     "Broad income and consumption bases, few reliefs",
+     "US Tax Reform Act 1986 (top rate 50 → 28%); New Zealand's broad GST (1986)"
+    ],
+    [
+     "Classical: Ricardo, George",
+     "Rent is a surplus; taxing it changes no decision",
+     "Land and natural-resource rent",
+     "Pennsylvania split-rate cities; Norway's 78% petroleum tax"
+    ],
+    [
+     "Pigouvian",
+     "Price each harm at its marginal damage",
+     "Carbon, pollution, congestion",
+     "Sweden's carbon tax (1991); Stockholm congestion charge"
+    ],
+    [
+     "Keynesian, post-1945",
+     "Tax unspent income heavily; spare reinvestment",
+     "High top and capital rates, with deductions for investment",
+     "US 1950s: 91% top rate, 52% corporate rate; 7% investment tax credit (1962)"
+    ]
+   ],
+   "note": "This deck takes rent from the classical school, prices from Pigou, broad bases from the neoclassical school and the treatment of investment from the Keynesians.",
+   "source": "Ricardo (1817); George (1879); Pigou (1920); Tax Policy Center historical tables."
+  },
+  {
+   "type": "chart",
+   "part": "The law of rent",
+   "title": "The law of rent: better land earns a surplus over the margin, and taxing it changes no decision",
+   "chart": {
+    "kind": "stacked",
+    "categories": [
+     "A (best)",
+     "B",
+     "C",
+     "D",
+     "E (margin)"
+    ],
+    "series": [
+     {
+      "name": "Wages and normal profit (set at the margin)",
+      "values": [
+       60,
+       60,
+       60,
+       60,
+       60
+      ]
+     },
+     {
+      "name": "Rent",
+      "values": [
+       40,
+       30,
+       20,
+       10,
+       0
+      ]
+     }
+    ],
+    "colors": [
+     "1F4E79",
+     "2E7D32"
+    ],
+    "labels": true,
+    "ymax": 110,
+    "yunit": 20,
+    "ytitle": "Output per acre (illustrative)"
+   },
+   "caption": "Illustrative: five plots of equal size, worked with the same labor and capital.",
+   "points": [
+    {
+     "lead": "Ricardo (1817):",
+     "text": "rent is paid for the 'original and indestructible powers of the soil'. It is output on a plot minus output at the margin."
+    },
+    {
+     "lead": "Labor and capital earn the same everywhere;",
+     "text": "the surplus on better land goes to its owner."
+    },
+    {
+     "lead": "Tax the surplus and nothing moves:",
+     "text": "the margin, output and wages are unchanged."
+    },
+    {
+     "lead": "The same logic covers",
+     "text": "location, minerals, spectrum and market power."
+    }
+   ],
+   "source": "Ricardo (1817), ch. 2; Smith (1776), Book V, ch. II.",
+   "notes": "Malthus, West, Torrens and Ricardo set out the law of rent in 1815. Ricardo's Principles (1817), chapter 2, defines rent and derives it from the extensive margin of cultivation. Smith (1776) wrote that ground-rents are 'a still more proper subject of taxation than the rent of houses'."
+  },
+  {
+   "type": "cards",
+   "part": "The law of rent",
+   "title": "Three arguments for a land value tax: it returns value others created, distorts nothing and falls on the rich",
+   "cards": [
+    {
+     "head": "1. Externality capture",
+     "text": "Land value is made by others: public infrastructure, neighbors and growth. Henry George theorem: in a city of optimal size, total land rent equals spending on local public goods (Arnott and Stiglitz 1979). The tax returns that value to those who made it."
+    },
+    {
+     "head": "2. Efficiency",
+     "text": "Land supply is fixed, so the tax has no deadweight loss; it is capitalized in a one-off fall in land prices. It makes idle land costly to hold, so land comes into use. Pittsburgh's split-rate tax was followed by more building (Oates and Schwab 1997)."
+    },
+    {
+     "head": "3. Progressivity",
+     "text": "Land is held mostly by the wealthy, and most of the rise in house prices since 1950 is the rise in land prices (Knoll, Schularick and Steger 2017). An allowance near the site value of an ordinary home exempts most households (paper 2.1)."
+    }
+   ],
+   "text": "Mill (1848) called the gain in land value an 'unearned increment'; George (1879) proposed a single tax on it. Most economists accept the efficiency case; the hard parts are valuation and transition.",
+   "source": "Arnott and Stiglitz (1979); Oates and Schwab (1997); Knoll, Schularick and Steger (2017); Mill (1848); George (1879)."
+  },
+  {
+   "type": "chart",
+   "part": "Post-war paradigm",
+   "title": "After 1945 the United States taxed top incomes and corporate profit at rates that now seem impossible",
+   "chart": {
+    "kind": "line",
+    "categories": [
+     1940,
+     1941,
+     1942,
+     1943,
+     1944,
+     1945,
+     1946,
+     1947,
+     1948,
+     1949,
+     1950,
+     1951,
+     1952,
+     1953,
+     1954,
+     1955,
+     1956,
+     1957,
+     1958,
+     1959,
+     1960,
+     1961,
+     1962,
+     1963,
+     1964,
+     1965,
+     1966,
+     1967,
+     1968,
+     1969,
+     1970,
+     1971,
+     1972,
+     1973,
+     1974,
+     1975,
+     1976,
+     1977,
+     1978,
+     1979,
+     1980,
+     1981,
+     1982,
+     1983,
+     1984,
+     1985,
+     1986,
+     1987,
+     1988,
+     1989,
+     1990,
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "series": [
+     {
+      "name": "Top personal income tax rate",
+      "values": [
+       81.1,
+       81,
+       88,
+       88,
+       94,
+       94,
+       86.45,
+       86.45,
+       82.13,
+       82.13,
+       84.36,
+       91,
+       92,
+       92,
+       91,
+       91,
+       91,
+       91,
+       91,
+       91,
+       91,
+       91,
+       91,
+       91,
+       77,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       50,
+       50,
+       50,
+       50,
+       50,
+       38.5,
+       28,
+       28,
+       28,
+       31,
+       31,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.1,
+       38.6,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       39.6,
+       37,
+       37,
+       37,
+       37,
+       37,
+       37,
+       37,
+       37
+      ]
+     },
+     {
+      "name": "Top corporate income tax rate",
+      "values": [
+       24,
+       31,
+       40,
+       40,
+       40,
+       40,
+       38,
+       38,
+       38,
+       38,
+       42,
+       50.75,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       52,
+       50,
+       48,
+       48,
+       48,
+       52.8,
+       52.8,
+       49.2,
+       48,
+       48,
+       48,
+       48,
+       48,
+       48,
+       48,
+       48,
+       46,
+       46,
+       46,
+       46,
+       46,
+       46,
+       46,
+       46,
+       40,
+       34,
+       34,
+       34,
+       34,
+       34,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       35,
+       21,
+       21,
+       21,
+       21,
+       21,
+       21,
+       21,
+       21
+      ]
+     }
+    ],
+    "ymax": 100,
+    "yunit": 20,
+    "xmin": 1940,
+    "xmax": 2025,
+    "xunit": 10,
+    "ytitle": "Percent"
+   },
+   "caption": "Statutory top federal rates, 1940–2025.",
+   "points": [
+    {
+     "lead": "Top income tax rate:",
+     "text": "91–92% from 1951 to 1963, 70% until 1981, 28% by 1988, 37% today."
+    },
+    {
+     "lead": "Corporate rate:",
+     "text": "52% in 1952–63; 21% since 2018."
+    },
+    {
+     "lead": "Estate tax:",
+     "text": "top rate of 77% from 1941 to 1976."
+    },
+    {
+     "lead": "Few paid 91%:",
+     "text": "the top bracket started at $400,000 for a couple, several million dollars today."
+    }
+   ],
+   "source": "Tax Policy Center, historical individual and corporate rate tables; data in 2.Source/us_top_rates.csv."
+  },
+  {
+   "type": "twocol",
+   "part": "Post-war paradigm",
+   "title": "The post-war system taxed income that was consumed or hoarded, and spared income that was reinvested",
+   "left": {
+    "title": "Taxed heavily",
+    "items": [
+     {
+      "lead": "Top personal incomes:",
+      "text": "marginal rates of 91% until 1963 and 70% until 1981."
+     },
+     {
+      "lead": "Distributed profit:",
+      "text": "52% corporate tax, then personal tax on dividends."
+     },
+     {
+      "lead": "Inheritance:",
+      "text": "estate tax up to 77%."
+     },
+     {
+      "lead": "Unspent income",
+      "text": "had nowhere to go: Bretton Woods let countries control capital movements."
+     }
+    ]
+   },
+   "right": {
+    "title": "Spared",
+    "items": [
+     {
+      "lead": "Reinvestment:",
+      "text": "accelerated depreciation (1954) and a 7% investment tax credit (1962)."
+     },
+     {
+      "lead": "Retained earnings:",
+      "text": "taxed only at the corporate rate; capital gains at most 25%."
+     },
+     {
+      "lead": "Wages of most workers,",
+      "text": "well below the top brackets."
+     },
+     {
+      "lead": "The logic:",
+      "text": "a high rate with fast write-offs taxes the return above the cost of investment, not investment itself."
+     }
+    ]
+   },
+   "text": "Brown (1948): with immediate expensing, a profits tax takes the same share of costs and returns, so it falls only on rent. The post-war system was a rough version of that.",
+   "source": "Internal Revenue Code of 1954; Revenue Act of 1962; Bretton Woods Articles of Agreement, Art. VI; Brown (1948)."
+  },
+  {
+   "type": "twocol",
+   "part": "Post-war paradigm",
+   "title": "Was it better? Growth was faster, but causation is unproven either way; the lasting lesson is about the base",
+   "left": {
+    "title": "The case for",
+    "items": [
+     {
+      "lead": "Growth:",
+      "text": "US output per person grew faster in 1948–73 than in any later period."
+     },
+     {
+      "lead": "No growth dividend from cuts:",
+      "text": "across OECD countries, cuts in top rates since the 1960s were not followed by faster growth (Piketty, Saez and Stantcheva 2014)."
+     },
+     {
+      "lead": "Inequality:",
+      "text": "top income shares stayed low while rates were high."
+     }
+    ]
+   },
+   "right": {
+    "title": "The case against",
+    "color": "C62828",
+    "items": [
+     {
+      "lead": "Few paid it:",
+      "text": "effective rates at the top were far below statutory rates, because of shelters and low rates on gains."
+     },
+     {
+      "lead": "Other causes:",
+      "text": "post-war catch-up, demography and capital controls drove growth."
+     },
+     {
+      "lead": "Narrow bases",
+      "text": "bred avoidance, which the 1986 reform swept away with lower rates."
+     }
+    ]
+   },
+   "text": "Verdict: high rates work when the base is rent and income consumed from capital, and investment is expensed. That is a cash-flow tax: the Keynesian structure on a modern base.",
+   "source": "Piketty, Saez and Stantcheva (2014); Piketty and Saez (2007); Gordon (2016)."
+  },
+  {
+   "type": "formula",
+   "part": "Tax theory",
+   "title": "Ramsey (1927): to raise revenue at least cost, tax each good in inverse proportion to how much its demand responds",
+   "formula": "tᵢ / (1 + tᵢ) = θ / εᵢ",
+   "formula_note": "tᵢ = tax on good i; εᵢ = its price elasticity of demand; θ = the same for every good (independent demands)",
+   "points": [
+    {
+     "lead": "The general rule:",
+     "text": "taxes should cut the compensated demand for every good in the same proportion."
+    },
+    {
+     "lead": "The equity problem:",
+     "text": "necessities respond least, so the rule taxes the poor most; Diamond (1975) adds weights for equity."
+    },
+    {
+     "lead": "Corlett and Hague (1953):",
+     "text": "tax goods used with leisure more heavily."
+    },
+    {
+     "lead": "Real-world reading:",
+     "text": "look for bases with near-zero elasticity. Land is the limiting case, and it has no equity problem."
+    }
+   ],
+   "source": "Ramsey (1927); Corlett and Hague (1953); Diamond (1975)."
+  },
+  {
+   "type": "formula",
+   "part": "Tax theory",
+   "title": "Mirrlees (1971) framed the trade-off between equity and effort; its modern form puts top rates at 70–80%",
+   "formula": "τ* = 1 / (1 + a · e)",
+   "formula_note": "τ* = revenue-maximizing top rate; a = Pareto parameter of top incomes (about 1.5 in the US); e = elasticity of taxable income",
+   "points": [
+    {
+     "lead": "Mirrlees (1971):",
+     "text": "government sees income, not ability, so every tax trades equity against effort."
+    },
+    {
+     "lead": "Diamond and Saez (2011):",
+     "text": "with a = 1.5 and e = 0.25, the top rate is 73%."
+    },
+    {
+     "lead": "Piketty, Saez and Stantcheva (2014):",
+     "text": "if top pay is partly bargaining, the rate rises to 83%."
+    },
+    {
+     "lead": "Diamond and Mirrlees (1971):",
+     "text": "do not tax intermediate goods. The Mirrlees Review (2011): exempt the normal return, tax rent."
+    }
+   ],
+   "source": "Mirrlees (1971); Diamond and Mirrlees (1971); Saez (2001); Diamond and Saez (2011); Mirrlees et al. (2011)."
+  },
+  {
+   "type": "cards",
+   "part": "Tax theory",
+   "title": "Kalecki (1937): who bears a tax depends on what the revenue is spent on, and a tax on capital is best for jobs",
+   "cards": [
+    {
+     "head": "Tax on wage goods",
+     "text": "Raises prices, so it cuts real wages; with the revenue spent, employment need not fall, but workers pay."
+    },
+    {
+     "head": "Tax on profits",
+     "text": "If the state spends the revenue, gross profits rise by the tax, so net profits are unchanged and employment rises. But it lowers the net return on new investment."
+    },
+    {
+     "head": "Tax on capital",
+     "text": "Falls on all wealth, whether invested or held as cash, so it leaves the incentive to invest unchanged: Kalecki's best way to raise employment."
+    }
+   ],
+   "text": "Kalecki's profit equation: profits = investment + capitalists' consumption + budget deficit + export surplus − workers' saving. 'Workers spend what they get; capitalists get what they spend.' Incidence is a macroeconomic question, not only a matter of elasticities.",
+   "source": "Kalecki (1937); Kalecki (1971); Laramie and Mair (2000)."
+  },
+  {
+   "type": "twocol",
+   "part": "Tax theory",
+   "title": "Two kinds of elasticity: the real response is set by nature, the avoidance response by the tax code",
+   "left": {
+    "title": "Economic elasticity",
+    "items": [
+     {
+      "lead": "What people actually do:",
+      "text": "work, save, invest, build, buy and pollute."
+     },
+     {
+      "lead": "Often small:",
+      "text": "best estimates of the elasticity of taxable income are about 0.12–0.40."
+     },
+     {
+      "lead": "Smallest in Slemrod's hierarchy:",
+      "text": "timing responses first, then financial and accounting, then real."
+     }
+    ]
+   },
+   "right": {
+    "title": "Avoidance elasticity",
+    "color": "C62828",
+    "items": [
+     {
+      "lead": "What people report:",
+      "text": "relabeling income, shifting profit, timing, paper residence."
+     },
+     {
+      "lead": "Large:",
+      "text": "about 36% of multinational profit is booked in tax havens."
+     },
+     {
+      "lead": "A policy choice:",
+      "text": "base breadth, enforcement and international rules set it (Slemrod and Kopczuk 2002)."
+     }
+    ]
+   },
+   "text": "Optimal rates use the total response. Close the avoidance channel and the optimal rate rises: a broad, unavoidable base buys higher rates at the same cost.",
+   "source": "Slemrod (1995); Slemrod and Kopczuk (2002); Saez, Slemrod and Giertz (2012); Tørsløv, Wier and Zucman (2023)."
+  },
+  {
+   "type": "table",
+   "part": "Tax theory",
+   "title": "What is most inelastic? Land and consumption at destination score low on both kinds of elasticity",
+   "header": [
+    "Base",
+    "Economic elasticity",
+    "Avoidance elasticity",
+    "Verdict"
+   ],
+   "widths": [
+    2.1,
+    2.2,
+    2.6,
+    2.2
+   ],
+   "font_size": 10.5,
+   "row_height": 0.43,
+   "rows": [
+    [
+     "Land value",
+     "Zero: supply is fixed",
+     "Low: cannot move or hide; valuation is the weak point",
+     "Tax heavily"
+    ],
+    [
+     "Natural-resource rent",
+     "Low, if the base is rent",
+     "Medium: transfer pricing",
+     "Tax heavily (Norway)"
+    ],
+    [
+     "Consumption at destination",
+     "Low to medium",
+     "Low: buyers rarely move; VAT is self-enforcing",
+     "Main broad base"
+    ],
+    [
+     "Carbon and pollution",
+     "Should be high: that is the point",
+     "Low if levied upstream",
+     "Price at damage"
+    ],
+    [
+     "Labor income of residents",
+     "Low to medium",
+     "Medium: relabeling; migration at the top",
+     "Progressive rates"
+    ],
+    [
+     "Corporate profit at source",
+     "Medium (investment)",
+     "High: profit shifting",
+     "Tax rent; move to destination"
+    ],
+    [
+     "Mobile financial wealth",
+     "Medium",
+     "Very high without cooperation",
+     "Needs international norms"
+    ]
+   ],
+   "source": "Author's qualitative ranking from the literature cited in the note."
+  },
+  {
+   "type": "table",
+   "part": "Instruments",
+   "title": "The broad taxes each have a weak point; the fix is to tax rent and consumption, not saving and the normal return",
+   "header": [
+    "Tax",
+    "Strength",
+    "Weak point",
+    "Better design"
+   ],
+   "widths": [
+    1.8,
+    2.3,
+    2.4,
+    2.6
+   ],
+   "font_size": 11,
+   "row_height": 0.6,
+   "rows": [
+    [
+     "Personal income tax",
+     "Progressive; large base",
+     "Taxes saving; avoidance at the top",
+     "Dual income tax with a normal-return allowance (Norway)"
+    ],
+    [
+     "Consumption tax (VAT)",
+     "Broad, destination-based, hard to evade",
+     "Regressive on annual income, less so on lifetime",
+     "One rate, broad base; protect the poor through transfers"
+    ],
+    [
+     "Corporate income tax",
+     "Reaches rent and foreign owners",
+     "Profit shifting; taxes the normal return",
+     "Tax only rent (allowance or cash flow); move toward destination"
+    ],
+    [
+     "Comprehensive income tax",
+     "Treats all income alike (Haig 1921; Simons 1938)",
+     "Hard to tax accrued gains; double taxes saving",
+     "Tax all income, but exempt the normal return"
+    ]
+   ],
+   "source": "Mirrlees et al. (2011); Sørensen (1994); OECD Revenue Statistics."
+  },
+  {
+   "type": "cards",
+   "part": "Instruments",
+   "title": "Norway taxes all income on a broad base, exempts the normal return, and taxes resource rent at 78%",
+   "cols": 2,
+   "cards": [
+    {
+     "head": "1992: dual income tax",
+     "text": "A flat 28% on capital and corporate income and on ordinary income, plus a progressive surtax on labor; the base broadened as rates fell."
+    },
+    {
+     "head": "2006: shareholder model",
+     "text": "Dividends and gains above a risk-free return are taxed; the risk-free return is exempt. Today 22% × 1.72 = 37.84% on the excess."
+    },
+    {
+     "head": "Petroleum: 78% on rent",
+     "text": "22% corporate tax plus a 56% special tax, on a cash-flow base since 2022: investment is deducted at once, so only rent is taxed."
+    },
+    {
+     "head": "Other rents and wealth",
+     "text": "Resource rent taxes on hydropower and, since 2023, aquaculture; a net wealth tax of about 1%."
+    }
+   ],
+   "source": "Sørensen (1994, 2005); Norwegian Ministry of Finance; Norwegian Petroleum (2025)."
+  },
+  {
+   "type": "stats",
+   "part": "Instruments",
+   "title": "Carbon taxes are the economists' main climate route, but they cover a minority of emissions at low prices",
+   "stats": [
+    {
+     "value": "~28%",
+     "label": "share of global emissions covered by a carbon tax or emissions trading in 2025"
+    },
+    {
+     "value": "1991",
+     "label": "Sweden's carbon tax: now about US$130 a tonne, the world's highest, and transport emissions fell about 11% (Andersson 2019)"
+    },
+    {
+     "value": "$7 trn",
+     "label": "fossil fuel subsidies in 2022, mostly unpriced damage (IMF)"
+    }
+   ],
+   "text": "Pigou (1920): price each harm at its marginal damage. In practice, visible carbon taxes have repeatedly lost: France's fuel tax rise was cancelled in 2018, Australia repealed its carbon price in 2014, Swiss voters rejected a new CO2 law in 2021 and Canada ended its consumer carbon price in 2025.",
+   "source": "World Bank, State and Trends of Carbon Pricing 2025; Andersson (2019); Black, Parry and Vernon (2023); Pigou (1920)."
+  },
+  {
+   "type": "twocol",
+   "part": "Instruments",
+   "title": "Property taxes on land are green taxes: Singapore and Hong Kong use land value to build compact, transit-based cities",
+   "left": {
+    "title": "Singapore",
+    "items": [
+     {
+      "lead": "The state owns about 90% of land;",
+      "text": "76% of residents live in public flats."
+     },
+     {
+      "lead": "Land Betterment Charge:",
+      "text": "70% of the rise in land value from planning permission (since 2022)."
+     },
+     {
+      "lead": "Progressive property tax:",
+      "text": "0–32% of annual value for owner-occupied homes, 12–36% for others."
+     },
+     {
+      "lead": "Car quotas (1990) and road pricing (1975, 1998)",
+      "text": "price the scarcity of road space."
+     }
+    ]
+   },
+   "right": {
+    "title": "Capturing urban land lift",
+    "items": [
+     {
+      "lead": "Hong Kong:",
+      "text": "the rail company buys station sites at before-rail value; property was about 59% of MTR's underlying profit in 2024."
+     },
+     {
+      "lead": "London:",
+      "text": "a business rate supplement on the firms that gain helped fund Crossrail."
+     },
+     {
+      "lead": "Bogotá and São Paulo:",
+      "text": "betterment levies and auctioned building rights."
+     },
+     {
+      "lead": "Why green:",
+      "text": "the tax makes idle fringe land costly, rewards density and funds transit."
+     }
+    ]
+   },
+   "source": "Paper 2.2 and its sources: Phang and Helble (2016); IRAS (2025); SLA (2022); MTR (2025)."
+  },
+  {
+   "type": "table",
+   "part": "Instruments",
+   "title": "Adam Smith's four maxims still hold; a modern list adds neutrality, pricing harm and resistance to avoidance",
+   "header": [
+    "Smith (1776)",
+    "What he wrote",
+    "Modern version",
+    "What it implies"
+   ],
+   "widths": [
+    1.4,
+    2.6,
+    2.3,
+    2.8
+   ],
+   "font_size": 10.5,
+   "row_height": 0.55,
+   "rows": [
+    [
+     "Equality",
+     "Pay 'in proportion to their respective abilities'",
+     "Fairness over the system as a whole",
+     "Tax rent and top incomes; judge the whole system"
+    ],
+    [
+     "Certainty",
+     "'Certain, and not arbitrary'",
+     "Simple, stable rules",
+     "Few bases and reliefs; legislated rate paths"
+    ],
+    [
+     "Convenience",
+     "At the time and in the manner most convenient",
+     "Low compliance cost",
+     "Withholding, VAT, pre-filled returns"
+    ],
+    [
+     "Economy",
+     "Take out 'as little as possible' beyond what reaches the treasury",
+     "Efficiency: low deadweight and collection cost",
+     "Inelastic bases; no tax on intermediate goods"
+    ],
+    [
+     "(Modern additions)",
+     "—",
+     "Neutrality; pricing harm; unavoidability",
+     "Exempt the normal return; Pigouvian taxes; destination bases"
+    ]
+   ],
+   "source": "Smith (1776), Book V, ch. II, Part II; OECD (1998); Mirrlees et al. (2011)."
+  },
+  {
+   "type": "twocol",
+   "part": "Instruments",
+   "title": "Tax at source what is tied to a place, and at destination what follows the customer",
+   "left": {
+    "title": "Source (origin) basis",
+    "items": [
+     {
+      "lead": "Taxes where production happens",
+      "text": "or where the asset sits."
+     },
+     {
+      "lead": "Right for immobile bases:",
+      "text": "land, natural resources, local labor."
+     },
+     {
+      "lead": "Wrong for mobile capital and intangible profit:",
+      "text": "it invites a race to the bottom in rates."
+     }
+    ]
+   },
+   "right": {
+    "title": "Destination basis",
+    "items": [
+     {
+      "lead": "Taxes where the buyer is:",
+      "text": "imports taxed, exports zero-rated."
+     },
+     {
+      "lead": "VAT works this way",
+      "text": "in about 170 countries, and border adjustment is allowed under WTO rules."
+     },
+     {
+      "lead": "Profit and carbon can follow:",
+      "text": "a destination-based cash-flow tax (Auerbach et al. 2017); destination carbon pricing (paper 1.1)."
+     }
+    ]
+   },
+   "text": "Land and consumers move least; paper profits move most. Put each tax where its base cannot leave.",
+   "source": "Auerbach, Devereux, Keen and Vella (2017); Devereux et al. (2021)."
+  },
+  {
+   "type": "cards",
+   "part": "Political economy",
+   "title": "Olson: reforms that impose concentrated costs are blocked, so tax systems settle into a pact around the status quo",
+   "cols": 2,
+   "cards": [
+    {
+     "head": "Why reform fails",
+     "text": "Small groups with large stakes organize; large groups with small stakes do not (Olson 1965). Each relief has a lobby; its cost is spread thin.",
+     "alert": true
+    },
+    {
+     "head": "The status-quo pact",
+     "text": "'Distributional coalitions' accumulate and defend what they have (Olson 1982). A relief's value is capitalized, so removing it hurts holders who never gained (Tullock 1975).",
+     "alert": true
+    },
+    {
+     "head": "What works: a new social contract",
+     "text": "A moment that resets the whole system, as in 1945 or the US reform of 1986, which cut the top rate from 50% to 28% and closed shelters together."
+    },
+    {
+     "head": "What works: packages",
+     "text": "Changes big enough that most groups gain on net, or that appeal to concentrated interests: Australia's 10% GST (2000) came with income tax cuts and compensation."
+    }
+   ],
+   "source": "Olson (1965, 1982); Tullock (1975); Birnbaum and Murray (1987)."
+  },
+  {
+   "type": "twocol",
+   "part": "Political economy",
+   "title": "Applied to institutions: a general rule of liability can pass where a tax cannot, because its losers are not yet known",
+   "left": {
+    "title": "Economics: a Pigouvian tax",
+    "items": [
+     {
+      "lead": "Sets the price of harm in advance;",
+      "text": "efficient and cheap to collect."
+     },
+     {
+      "lead": "But it is a visible, itemized cost",
+      "text": "on known payers, who mobilize against it."
+     },
+     {
+      "lead": "Each rate rise",
+      "text": "reopens the fight."
+     }
+    ]
+   },
+   "right": {
+    "title": "Law: liability for damages",
+    "items": [
+     {
+      "lead": "A general principle comes first:",
+      "text": "whoever causes harm pays. Its losers emerge later, case by case."
+     },
+     {
+      "lead": "Rules chosen behind a veil of uncertainty",
+      "text": "win wider consent (Buchanan and Tullock 1962)."
+     },
+     {
+      "lead": "Climate examples:",
+      "text": "Vermont's and New York's climate superfund laws (2024); the ICJ advisory opinion (2025)."
+     }
+    ]
+   },
+   "text": "The legal route is slow and uncertain, and fails when defendants cannot pay (Shavell 1984). Its use is to settle the principle; a tax can then implement it.",
+   "source": "Coase (1960); Calabresi (1970); Shavell (1984); Buchanan and Tullock (1962)."
+  },
+  {
+   "type": "cards",
+   "part": "A great tax system",
+   "title": "A great tax system: high tax on rent, the right tax on harm, simple, unavoidable and progressive",
+   "cols": 3,
+   "cards": [
+    {
+     "head": "High tax on rent",
+     "text": "Land, resources and market power, at rates up to the 78% Norway shows is feasible on resource rent."
+    },
+    {
+     "head": "Correct tax on externalities",
+     "text": "Carbon at its damage; congestion and local pollution priced where they occur."
+    },
+    {
+     "head": "Simple",
+     "text": "Few bases, one VAT rate, few reliefs: fewer lobbies to defend them."
+    },
+    {
+     "head": "Unavoidable",
+     "text": "Bases that cannot leave: land at origin, consumption and profit at destination."
+    },
+    {
+     "head": "Progressive",
+     "text": "Allowances for ordinary homes and incomes; rent taxes fall mostly on the rich."
+    },
+    {
+     "head": "But two problems",
+     "text": "Avoidance, as capital and people move; and the transition, as concentrated losers mobilize.",
+     "alert": true
+    }
+   ]
+  },
+  {
+   "type": "twocol",
+   "part": "A great tax system",
+   "title": "Two problems stand in the way: avoidance, since capital was freed to move, and a transition whose losers are concentrated",
+   "left": {
+    "title": "Avoidance",
+    "color": "C62828",
+    "items": [
+     {
+      "lead": "Capital controls ended:",
+      "text": "UK 1979; EU directive 1988, in force 1990; OECD code extended to all capital flows in 1989."
+     },
+     {
+      "lead": "Corporate tax rates fell",
+      "text": "across the OECD from the 1980s onward."
+     },
+     {
+      "lead": "About 36% of multinational profit",
+      "text": "is booked in tax havens."
+     },
+     {
+      "lead": "Wealth taxes:",
+      "text": "12 OECD countries in 1990, 4 in 2017."
+     }
+    ]
+   },
+   "right": {
+    "title": "Transition",
+    "color": "C62828",
+    "items": [
+     {
+      "lead": "Values are capitalized:",
+      "text": "a new land tax cuts land prices once, hitting today's owners."
+     },
+     {
+      "lead": "Losers are concentrated",
+      "text": "and know who they are; winners are diffuse."
+     },
+     {
+      "lead": "Visible new taxes fail:",
+      "text": "France 2018, Australia 2014, Switzerland 2021."
+     },
+     {
+      "lead": "Slow swaps work:",
+      "text": "Canberra has been replacing stamp duty with land tax over 20 years since 2012."
+     }
+    ]
+   },
+   "source": "Council Directive 88/361/EEC; OECD Code of Liberalisation of Capital Movements; Tørsløv, Wier and Zucman (2023); OECD (2018)."
+  },
+  {
+   "type": "cards",
+   "part": "A great tax system",
+   "title": "Internationally the aim is neither full cooperation nor tax nationalism, but norms that make a race to the top pay",
+   "cols": 2,
+   "cards": [
+    {
+     "head": "Floors",
+     "text": "Pillar Two's 15% global minimum (agreed by about 136 jurisdictions in 2021) ended the race to zero, though a 2025 deal exempts US-parented groups."
+    },
+    {
+     "head": "Destination bases",
+     "text": "A tax at destination cannot be undercut by a neighbor's rate; VAT-style border adjustment is WTO-compatible."
+    },
+    {
+     "head": "Clubs and border adjustment",
+     "text": "The EU's carbon border adjustment, definitive from 2026, charges imports for carbon; countries that price at home keep the revenue (Nordhaus 2015)."
+    },
+    {
+     "head": "Trading up",
+     "text": "Big markets set rules others adopt to sell to them: the California effect (Vogel 1995) and the Brussels effect (Bradford 2020)."
+    }
+   ],
+   "source": "OECD (2021); Nordhaus (2015); Vogel (1995); Bradford (2020)."
+  },
+  {
+   "type": "closing",
+   "title": "How to fix it: a simplified system that cannot be avoided, introduced without concentrated losers",
+   "left": {
+    "title": "Avoidance: tax what cannot leave",
+    "items": [
+     {
+      "lead": "Land and property:",
+      "text": "a land value tax above a household allowance, plus capture of planning and infrastructure uplift."
+     },
+     {
+      "lead": "Profit at destination:",
+      "text": "a consumption-based cash-flow tax, investment expensed, so only rent is taxed."
+     },
+     {
+      "lead": "Externalities:",
+      "text": "carbon and other harms priced upstream, with border adjustment."
+     },
+     {
+      "lead": "Norms:",
+      "text": "floors and destination rules that reward a race to the top."
+     }
+    ]
+   },
+   "right": {
+    "title": "Transition: no concentrated losers",
+    "items": [
+     {
+      "lead": "Swap, don't add:",
+      "text": "land tax for stamp duty and business rates."
+     },
+     {
+      "lead": "Phase in slowly;",
+      "text": "defer for the asset-rich and cash-poor; allowances for ordinary homes."
+     },
+     {
+      "lead": "Return the money visibly:",
+      "text": "dividends and lower taxes on work."
+     },
+     {
+      "lead": "Trial and explain:",
+      "text": "Stockholm's congestion charge won its 2006 referendum after people had lived with it."
+     },
+     {
+      "lead": "Set principles first:",
+      "text": "liability for harm, legislated rate paths."
+     }
+    ]
+   },
+   "notes": "The two fixes support each other: a simpler system has fewer reliefs to defend and fewer places to hide income."
+  }
+ ]
+}
