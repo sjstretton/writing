@@ -33,6 +33,7 @@ Order of work. The reason column says why each paper is where it is.
 |---|---|---|
 | 2.1 | Taxing Rent, Not Effort (land above an allowance; corporate rent) | sketch, April 2026 |
 | 2.2 | Let Land Pay for the City: Property Taxes, Public Land and Land Value Capture to Fund Green Urban Infrastructure in Developing Countries | working paper v0.1 (31 Oct), about 8,200 words; figures checked by three research passes; a few bibliography details still marked VERIFY in the `.bib` notes; no brief or deck yet; on the website (ready to deploy) |
+| 2.4 | Real World Tax Theory: Tax Rent and Harm on Bases That Cannot Leave, and Change the System Without Concentrated Losers | note v0.1 (10 Dec 2026), about 10,000 words, 22 pages, with a 26-slide deck; new research awaiting Stephen's review in `B Theory and Research/2.4.RealWorldTaxTheory/`; not on the site; not peer-reviewed. Four paradigms (neoclassical, Georgist, Pigouvian, post-war Keynesian), Ramsey, Mirrlees and Kalecki, economic versus avoidance elasticity, the instruments, Olson's political economy, and a simplified system against avoidance and transition. Sources checked by six research passes (`5.Notes/`) |
 
 ### The finance-and-risk series (section 3)
 

@@ -6,6 +6,8 @@ Format: `- [ ] Task — owner — due — notes`. Owner is **S** (Stephen) or **
 
 ## Now
 
+- [ ] Review note 2.4 *Real World Tax Theory* (`B Theory and Research/2.4.RealWorldTaxTheory/`: note v0.1, Word, PDF and 26-slide deck, 10 Dec). Decide its number and series line, whether it goes to the website, and whether it needs a peer review; open items in its README — S — 18 Dec
+
 ### Priority 1: PhD in climate policy (proposal 1, send ASAP)
 
 Details for each item: `B PhD Application/Oxford/PhD-Application-Status.md`.
