@@ -2,7 +2,7 @@
 
 One repo for two connected jobs. **Planning** decides what to do next: tasks, day and week plans, strategic plans and the master Google Sheet. **Writing** does the work that matters most: papers, the website, PhD proposals and the course. The planning part tracks tasks for every repo, including this one; the writing part holds the outputs.
 
-Since 29 October 2026 the repo combines the former planning repo (`sjstretton/Planning`, earlier `PlanningPPTsAndGeneral`) with the writing repo (`sjstretton/writing`). Numbered folders (1–4) are planning; lettered folders (A–H) are writing. Papers in sections 5–7 (`D Modelling`) are due to move to a repo of their own.
+Since 29 October 2026 the repo combines the former planning repo (`sjstretton/Planning`, earlier `PlanningPPTsAndGeneral`) with the writing repo (`sjstretton/writing`). Numbered folders (1–4) are planning; lettered folders (A–H, J) are writing. Papers in sections 5–7 (`D Modelling`) are due to move to a repo of their own.
 
 ## Start here
 
@@ -30,7 +30,7 @@ Since 29 October 2026 the repo combines the former planning repo (`sjstretton/Pl
 | `2 Strategic Plans` | FY27 work plan, master plan (link to the Sheet and the last Excel copy), planning templates, past years (FY24, FY26) |
 | `3 Archive` | Old versions and retired files, including printable versions |
 
-### Writing (folders A–H)
+### Writing (folders A–H, J)
 
 | Folder | Contents |
 |---|---|
@@ -42,6 +42,7 @@ Since 29 October 2026 the repo combines the former planning repo (`sjstretton/Pl
 | `F Other Writing` | Writing outside the series, not on the website: other fiscal policy, The Sollar, MDB papers, political economy, philosophy and politics |
 | `G Climate Econ Course` | Climate-fiscal economics course materials, topics A–G |
 | `H Writing Instructions` | `README.md`, `AGENTS.md`, `CLAUDE.md`, `NORMS.md`, `STRATEGY.md`, `PAPERS.md`, `NUMBERING.md`, `TODO.md` and the paper status report; `Writing Standards/` (writing principles, writing types, the paper standard, AI tells, exemplars, the briefing-series specification, publishing log, templates); `Templates and Info/` (Word templates); `Claude + Scripts/` (`Setup Claude/_admin/about-me.md` and `voice.md`); `Scripts/` (website scripts and the paper automation engine; see its README) |
+| `J Systemic AI Safety` | *Systemic AI Safety: A Threat Assessment* (master `.qmd`, Word, PDF), the briefing deck, the companion paper *Shrinking the Target*, the probability model, and the website systemicaisafety.org (`website/`, built by `build_site.py`; not yet deployed) |
 
 Folders with their own `README.md` have local conventions; read it first.
 

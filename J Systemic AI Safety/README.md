@@ -1,4 +1,4 @@
-# 8.8 Systemic AI Safety
+# J Systemic AI Safety
 
 *Systemic AI Safety: A Threat Assessment. Short-term event horizons, Congress and what to do now* (version 2.3, 9 December 2026), its briefing deck, its companion paper *Shrinking the Target*, and the website systemicaisafety.org.
 
@@ -13,6 +13,7 @@
 | Figures | `2.Source/fig/` |
 | Probability model (scenarios, Monte Carlo, agency floors) and chart scripts | `2.Source/model/` |
 | Deck builder (pptxgenjs) | `2.Source/deck/build_deck.js` |
+| Word and PDF build pipeline (pandoc, python-docx, LibreOffice) | `2.Source/build/` (see its README) |
 | Website | `website/` (see its README) |
 
 ## Notes
@@ -20,4 +21,3 @@
 - Written in a personal capacity; the house disclaimer is on the title page. Researched, drafted and modelled with substantial help from AI (Claude), as the report says on its first page.
 - The Word and PDF files were built in a cloud session with pandoc and a custom reference document, not with the house working-paper extension. Re-render from the master with the house tools before treating them as final house-format outputs.
 - Figures are the author's subjective estimates. Sources were consulted 7–9 December 2026 and are listed at the end of the report; facts about late-2026 events come from those pages.
-- The number 8.8 is provisional: `H Writing Instructions/NUMBERING.md` lists subsections 8.1–8.7 only.
