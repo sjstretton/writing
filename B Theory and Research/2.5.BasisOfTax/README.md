@@ -55,4 +55,4 @@ After merging, write the author "Kleven, Henrik Jacobsen" as "Kleven, Henrik" th
    - The United Kingdom dropping a charge on leavers in 2025: one trade-press report.
 6. **Left out because unverified:** the content of the UK Budget of October 2026 (one law-firm page), the December 2026 agreement on downstream goods in the border carbon adjustment, and revenue estimates for that mechanism.
 7. **Fairness between countries is not treated.** Destination moves revenue toward consuming countries, and the minimum tax pays its top-up to the low-tax jurisdiction. Section 10 states this and stops there.
-8. **Number and place.** 2.5 fills the number held for Part 2. Decide whether the three notes should become one paper in three parts.
+8. **Number and place.** 2.5 fills the number held for Part 2. The three notes are now also joined as one paper in three parts (`../2.4.RealWorldTaxTheory/RealWorldTaxTheoryParts1to3.docx`, `.pdf`), generated from the three masters; rebuild it after any change here. Decide whether to keep both forms.
