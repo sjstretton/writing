@@ -38,6 +38,7 @@ EXEC-PLACEHOLDER
 **This note sets out that program and reports its first product, a catalogue of cases.** The question is why good taxes fail politically, and what the ones that lasted did differently. A case is one attempt by a government to introduce, raise, reform or remove a tax or a benefit, or one recommendation by an official review that no government took up.
 
 <!-- BEGIN GENERATED: counts -->
+The catalogue holds 104 cases from 22 countries and jurisdictions, 40 of them from the United Kingdom. Of the 104, 28 are coded durable, 11 eroded, 29 reversed, 7 never implemented, 18 withdrawn or defeated, 4 not attempted and 7 too early to tell. Dates and outcomes were checked against a source for 35 cases and partly checked for 32; 37 rest on the coder's knowledge and are marked for checking.
 <!-- END GENERATED: counts -->
 
 **The program covers four families of reform, which together make up the system that Part 1 recommends.** The first is progressive taxes: income tax and its top rates, and taxes on wealth, inheritance and capital gains. The second is taxes on land and rent: property taxes, land value and betterment taxes, and resource rent and windfall taxes. The third is taxes on fuel and other harms: fuel duty, carbon prices, the removal of fuel subsidies, road pricing, and levies on sugar, alcohol, waste and plastic bags. The fourth is integrated reform of taxes and benefits: tax credits, negative income tax, universal credit, pensions and the funding of social care. The fourth belongs because the benefit system is how a government compensates households that lose from the first three, and because attempts to merge the two systems have a long record of failure of their own. A comparison group holds the introduction of value added tax, a tax that most economists rank below land and carbon taxes and that has nonetheless spread across most of the world.
@@ -51,7 +52,7 @@ EXEC-PLACEHOLDER
 **A reform can fail at six different points, and each point has a different cause.** @tbl-funnel sets out the outcome codes used in the catalogue. A reform is durable only if it is in force and working broadly as designed ten years on.
 
 | Code | Outcome | Where the reform died | Example |
-|---|---|---|---|
+|-------|---------------|--------------------------------|------------------------------------|
 | X | Not attempted | An official review recommended it; no government proposed it | Mirrlees Review (2011): replace council tax and stamp duty with a housing services tax |
 | W | Withdrawn or defeated | Proposed in a budget, bill or referendum, then dropped, voted down or struck down | Edinburgh congestion charge (2005 referendum); the 2017 rise in national insurance for the self-employed |
 | N | Never implemented | Enacted, then abandoned before it took effect | Cap on social care costs (legislated 2014, cancelled 2024) |
@@ -65,9 +66,15 @@ EXEC-PLACEHOLDER
 **Each exit has its own typical cause.** Reforms go unattempted when ministers can see the losers in advance. They are withdrawn when a veto point, a revolt or a referendum stops them. They are enacted and never implemented when the start date is set beyond the next election or the administration cannot deliver. They are reversed when the first bills arrive, or when the party that opposed them takes office. They erode when nobody defends an uprating or a revaluation that creates losers every year. A program that studied only the legislative fight would miss the first and last of these.
 
 <!-- BEGIN GENERATED: outcome-by-family -->
+| Family | Cases | D | E | R | N | W | X | T |
+|------------------------|-----:|----:|----:|----:|----:|----:|----:|----:|
+| Progressive taxes | 44 | 16 | 5 | 5 | 3 | 11 | 0 | 4 |
+| Land and rent | 51 | 11 | 4 | 20 | 4 | 6 | 3 | 3 |
+| Fuel and externalities | 7 | 1 | 2 | 2 | 0 | 1 | 1 | 0 |
+| Comparison group | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| **All** | **104** | **28** | **11** | **29** | **7** | **18** | **4** | **7** |
+| *of which United Kingdom* | 40 | 11 | 4 | 13 | 3 | 7 | 2 | 0 |
 <!-- END GENERATED: outcome-by-family -->
-
-: Cases in the first catalogue, by family and outcome {#tbl-outcomes}
 
 **Success here means that a reform survived, which is different from saying that it was good policy.** The catalogue includes bad taxes that failed, such as the poll tax, and regressive taxes that lasted, such as VAT, because both show how visibility, packaging and timing decide survival. It also includes cuts and removals, such as the abolition of inheritance tax in Sweden and Australia, because a tax that disappears is a transition too. The counts in @tbl-outcomes describe the catalogue and not the world: famous fights are over-represented, and @sec-limits explains how the next stage corrects for that.
 
@@ -90,7 +97,7 @@ EXEC-PLACEHOLDER
 **The program turns the theory and the lessons into sixteen hypotheses that the cases can support or contradict.** @tbl-hypotheses groups them by the question they answer: who loses, how the reform is packaged, when it is tried, which institutions carry it, what story is told about it, and what happens afterwards. Each is paired with the cases that test it most sharply.
 
 | | Hypothesis | Sharpest tests in the catalogue |
-|---|-----------------------|------------------|
+|-----|--------------------------------------|------------------------------|
 | | **Who loses** | |
 | H1 | Concentrated, organized losers block or hollow out a reform unless they are bought off, exempted, or lack public sympathy and a threat to leave | UK windfall tax 1997 against Australia's resource super profits tax 2010; Sweden's refunded charge on nitrogen oxides |
 | H2 | A reform that makes many households identifiable cash losers on a known date fails, even when it is progressive on average | Abolition of the 10p rate 2008; tax credit cuts 2015; the poll tax |
@@ -125,7 +132,7 @@ EXEC-PLACEHOLDER
 **The matched pair is the main tool for telling causes from coincidences.** Each pair sets a reform that lasted against one that failed, in the same family and as close as possible in country and period, and differing in one main respect. @tbl-pairs lists the first sixteen.
 
 | Family | Lasted | Failed | Main difference | Tests |
-|---|-------------|-------------|-------------|---|
+|--------------|------------------------|------------------------|--------------------------|--------|
 | Harm | Stockholm congestion charge: seven-month trial, then a referendum (2006) | Edinburgh (2005) and Manchester (2008): referendum first | Whether voters had experienced the charge | H10 |
 | Harm | UK landfill tax (1996) | UK fuel duty escalator (1993–99) | Paid by firms and paired with a tax cut, against paid at the pump with no offset | H3, H4, H7 |
 | Harm | British Columbia carbon tax (2008) | Australia carbon price (2012–14) | Revenue returned through tax cuts and a won election, against a broken promise | H4, H9, H11 |
@@ -148,7 +155,7 @@ EXEC-PLACEHOLDER
 **The twelve UK case studies carry the depth.** @tbl-uk lists them. Each covers a pair or a sequence, so that the same institutions and many of the same people appear on both sides of the comparison.
 
 | | Case study | Period | What it explains |
-|---|---------------------|---|-------------------|
+|-----|----------------------------|-------------|--------------------------------------|
 | P1 | Capital gains tax and the wealth tax that never was | 1965, 1974–76 | Why one new tax on capital lasted and the next was abandoned after a manifesto promise |
 | P2 | The 10p rate and the frozen thresholds | 2007–08, 2021– | Why a small visible loss forced a retreat and a much larger hidden one did not |
 | P3 | Death duties, from Harcourt to the farm relief | 1894–2026 | How reliefs turn a progressive tax into one that the well-advised avoid, and what happens when a government removes one |
@@ -175,16 +182,63 @@ PATTERNS-INTRO
 ![Outcomes of the cases in the first catalogue, by family. Cases too early to tell are counted at the right of each bar. Source: the case catalogue (Annex A).](2.Source/figures/fig1-outcomes.png){#fig-outcomes width=100%}
 
 <!-- BEGIN GENERATED: features -->
+| Design feature | Cases | Durable | Eroded | Failed |
+|--------------------------------------------|------:|--------:|--------:|--------:|
+| **How it was packaged** | | | | |
+| Swap: another tax cut, or revenue returned | 15 | 33% | 7% | 60% |
+| Add: a pure new burden | 57 | 30% | 11% | 60% |
+| Restructure | 11 | 27% | 0% | 73% |
+| Cut | 10 | 30% | 40% | 30% |
+| **Protection for losers** | | | | |
+| Full | 7 | 29% | 14% | 57% |
+| Partial | 51 | 33% | 12% | 55% |
+| None | 35 | 26% | 11% | 63% |
+| **Salience of the payment** | | | | |
+| Low: withheld or embedded | 12 | 50% | 25% | 25% |
+| Medium | 34 | 44% | 6% | 50% |
+| High: bill or pump price | 47 | 15% | 13% | 72% |
+| **Who lost** | | | | |
+| The rich few | 28 | 50% | 7% | 43% |
+| An organized sector | 26 | 15% | 8% | 77% |
+| An identifiable group of households | 10 | 10% | 10% | 80% |
+| Many households, loss hidden | 8 | 62% | 25% | 12% |
+| Many households, loss visible | 21 | 19% | 19% | 62% |
+| **Mandate** | | | | |
+| Cross-party | 5 | 40% | 40% | 20% |
+| Manifesto | 22 | 32% | 5% | 64% |
+| Referendum | 11 | 36% | 9% | 55% |
+| Crisis | 14 | 29% | 14% | 57% |
+| External (IMF, EU, creditors) | 7 | 29% | 0% | 71% |
+| Surprise | 8 | 38% | 0% | 62% |
+| None | 25 | 20% | 20% | 60% |
+| **Administration** | | | | |
+| Ready | 53 | 47% | 19% | 34% |
+| Partly ready | 26 | 12% | 4% | 85% |
+| Not ready | 14 | 0% | 0% | 100% |
 <!-- END GENERATED: features -->
-
-: Share of reforms that lasted, by design feature, among cases that a government tried and whose fate is known {#tbl-features}
 
 PATTERNS-BODY
 
 <!-- BEGIN GENERATED: hypotheses -->
+| Hypothesis | Cases that support it | Cases that contradict it |
+|----------------------------------------|-------------:|-------------:|
+| H1 Concentrated, organized losers | 38 | 10 |
+| H2 Visible mass losers | 24 | 1 |
+| H3 Salience | 29 | 0 |
+| H4 Swap beats add | 12 | 3 |
+| H5 Gradualism and protection | 11 | 12 |
+| H6 Valuation shock | 13 | 1 |
+| H7 Escalators break at price peaks | 6 | 0 |
+| H8 Windows | 37 | 7 |
+| H9 Mandate and trust | 23 | 11 |
+| H10 Experience effect | 4 | 3 |
+| H11 Reversal cycle | 25 | 11 |
+| H12 Administrative readiness | 30 | 5 |
+| H13 Naming | 12 | 2 |
+| H14 Fairness sequencing | 18 | 1 |
+| H15 Revenue use | 10 | 6 |
+| H16 Erosion by neglect | 30 | 2 |
 <!-- END GENERATED: hypotheses -->
-
-: Cases coded as supporting or contradicting each hypothesis {#tbl-tally}
 
 PATTERNS-END
 
@@ -193,7 +247,7 @@ PATTERNS-END
 **The program has five work packages, and the first is done in draft.** @tbl-work sets them out. The order matters: the catalogue has to be made systematic before any count is published, and the UK case studies should start with the cases whose files are open and whose participants can still be interviewed.
 
 | | Work package | Output | Effort |
-|---|-----------------|-----------------------|---|
+|----|----------------|----------------------------------------|--------------------|
 | 1 | Catalogue | This note; then a public dataset with a codebook, built from systematic lists and coded twice | Draft done; 4–6 weeks to complete |
 | 2 | Matched pairs | Forty two-page briefs on one template, in twenty pairs | 8–10 weeks |
 | 3 | UK case studies | Twelve studies of 4,000–6,000 words from the archive and interviews; could form a short book | 6–9 months, part-time |
@@ -224,6 +278,129 @@ PATTERNS-END
 **Each row is one attempt to introduce, raise, reform or remove a tax or benefit, with its outcome and the main reason the sources give.** Outcome codes: D durable, E eroded, R reversed, N never implemented, W withdrawn or defeated, X not attempted, T too early to tell. Years show the period in force; years in brackets show a proposal that never took effect. A dagger (†) marks a case whose dates and outcome were only partly checked against a source, and a double dagger (‡) one that rests on the coder's knowledge and is still to be checked. All coded fields and the sources for each case are in the spreadsheet `CaseCatalogue.xlsx` that accompanies this note.
 
 <!-- BEGIN GENERATED: annex -->
+**Progressive taxes (44 cases)**
+
+| Case | Where | Years | Outcome |
+|----------------------------------------------|----------------|------------|--------:|
+| Pitt's income tax † | UK | 1799–1816 | R |
+| Peel's reintroduction of income tax ‡ | UK | 1842– | D |
+| Gladstone's planned abolition of income tax ‡ | UK | (1853) | N |
+| Harcourt's estate duty ‡ | UK | 1894–1975 | D |
+| People's Budget: super-tax | UK | 1910– | D |
+| Excess Profits Duty (1915 to 1921) and Excess Profits Tax † | UK | 1915–1946 | R |
+| Capital levy debate | UK | (1918) | W |
+| National Defence Contribution, first version † | UK | (1937) | W |
+| Mass income tax and PAYE † | UK | 1944– | D |
+| Special Contribution | UK | 1948–1948 | D |
+| Capital gains tax and corporation tax | UK | 1965– | D |
+| Top rates of 83% and 98% (1974) and Howe's cut to 60% ‡ | UK | 1974–1979 | R |
+| Healey's annual wealth tax | UK | (1974) | W |
+| Capital Transfer Tax (1975), converted to Inheritance Tax † | UK | 1975–1986 | R |
+| Rooker-Wise amendment: statutory indexation of income tax allowances † | UK | 1977– | E |
+| Lawson's 1988 budget: top rate 60% to 40%, gains taxed as income † | UK | 1988– | D |
+| Labour's shadow budget † | UK | (1992) | W |
+| Abolition of payable dividend tax credits for pension funds ‡ | UK | 1997– | D |
+| Capital gains alignment unwound: taper relief (1998) and the 18% flat rate † | UK | 1998– | E |
+| Division 296 tax on large superannuation balances † | Australia | 2026– | T |
+| Securities accounts tax (2018, 2021) and capital gains tax † | Belgium | 2018– | T |
+| Income tax reform: exemption to R\$5,000 funded by a minimum tax on high incomes | Brazil | 2026– | T |
+| Capital gains inclusion rate rise | Canada | (2024–2025) | N |
+| 'Zucman tax': 2% minimum tax on wealth above EUR 100m | France | (2025) | W |
+| JUSO 'Initiative for a Future': 50% federal inheritance tax | Switzerland | (2024) | W |
+| Federal income tax: Civil War tax, Pollock (1895), Sixteenth Amendment ‡ | United States | 1913– | D |
+| Federal estate tax and the 'death tax' repeal campaign † | United States | 1916– | E |
+| Revenue Act of 1935 ('Wealth Tax Act') ‡ | United States | 1936– | D |
+| Wartime mass income tax and 91-94% top rates (1942-63); Kennedy-Johnson cut † | United States | 1942–1964 | D |
+| Minimum tax on high incomes (1969) and the alternative minimum tax ‡ | United States | 1970– | E |
+| Carryover basis at death (1976-80) and the 2021 attempt to tax gains at death ‡ | United States | (1976–1980) | N |
+| Reagan tax cut (1981) and Tax Reform Act of 1986 † | United States | 1987– | E |
+| 1990 budget deal: 'read my lips' broken ‡ | United States | 1991– | D |
+| Federal luxury excise on boats, aircraft, cars, jewelry and furs ‡ | United States | 1991–1993 | R |
+| New Jersey millionaires tax ‡ | United States | 2004– | D |
+| Washington State income tax: 1933 court ruling and Initiative 1098 ‡ | United States | (2010) | W |
+| California Proposition 30 (2012) and Proposition 55 ‡ | United States | 2012– | D |
+| Massachusetts 'Fair Share' millionaires tax † | United States | 2023– | D |
+| Illinois 'Fair Tax' graduated income tax amendment | United States | (2019) | W |
+| Arizona Proposition 208, 'Invest in Education' surcharge | United States | 2021–2022 | W |
+| Federal wealth tax and billionaire minimum tax proposals ‡ | United States | (2021) | W |
+| Washington State capital gains excise | United States | 2022– | D |
+| California Proposition 40, billionaire tax | United States | (2025) | W |
+| Washington State 'millionaires tax' | United States | (2026) | T |
+
+**Land and rent (51 cases)**
+
+| Case | Where | Years | Outcome |
+|----------------------------------------------|----------------|------------|--------:|
+| People's Budget land value duties and the 1910 valuation † | UK | 1910–1920 | R |
+| Snowden's land value tax † | UK | (1931–1934) | N |
+| London County Council site value rating bill 1938-39 | UK | (1938–1939) | W |
+| 1947 development charge | UK | 1948–1952 | R |
+| Site value rating: Simes Committee 1952 and the Whitstable pilots ‡ | UK | (1952) | X |
+| Land Commission and betterment levy 1967 | UK | 1967–1970 | R |
+| Section 106 planning obligations (England and Wales) † | UK | 1971– | D |
+| Development gains tax 1973-76 | UK | 1973–1976 | R |
+| Community Land Act 1975 † | UK | 1976–1980 | R |
+| Development land tax 1976-85 | UK | 1976–1985 | R |
+| Planning-gain Supplement (Barker Review) | UK | (2004–2007) | W |
+| Community Infrastructure Levy (England and Wales) | UK | 2010– | D |
+| Infrastructure Levy (England) | UK | (2020–2024) | N |
+| Alberta Royalty Review 2007 and New Royalty Framework † | Canada | 2009–2010 | R |
+| Vancouver Empty Homes Tax (2017) and British Columbia Speculation and Vacancy Tax ‡ | Canada | 2017– | D |
+| Federal Underused Housing Tax, 2022 to 2025 | Canada | 2022–2025 | R |
+| Property tax postponed 2017; narrower tax on non-primary homes 2025 | Croatia | (2016) | N |
+| Danish land tax (grundskyld) † | Denmark | 1922– | D |
+| Property value tax freeze (skattestop), 2002 † | Denmark | 2002–2024 | E |
+| Housing tax agreement 2017 and new valuation system 2024 | Denmark | 2024– | T |
+| Estonian land tax, 1993 † | Estonia | 1993– | E |
+| General revaluation of residential rental values ‡ | France | (1990) | N |
+| Abolition of the taxe d'habitation on main homes, 2018 to 2023 ‡ | France | 2018–2023 | R |
+| Grundsteuer reform, 2018 to 2025 ‡ | Germany | 2025– | T |
+| Emergency property levy on electricity bills (EETIDE), 2011 ‡ | Greece | 2011–2013 | R |
+| Unified property tax (ENFIA), 2014 † | Greece | 2014– | D |
+| Abolition of domestic rates, 1978 ‡ | Ireland | 1978– | R |
+| Residential Property Tax, 1983 to 1997 ‡ | Ireland | 1983–1997 | R |
+| Household charge, 2012 | Ireland | 2012–2013 | R |
+| Local Property Tax, 2013 | Ireland | 2013– | D |
+| Property tax on main homes: ICI abolished 2008, IMU 2012, abolished again 2013 ‡ | Italy | 2012–2013 | R |
+| Cadastre (valuation) reform, 2014 and 2022 ‡ | Italy | (2014) | W |
+| Extension of the real estate tax to main homes, 2025 | Lithuania | 2026– | T |
+| WOZ valuation system and annual revaluation ‡ | Netherlands | 1995– | D |
+| Value-based (cadastral) property tax never introduced ‡ | Poland | (1995) | X |
+| Additional property tax on high-value holdings (AIMI, the 'Mortagua tax'), 2017 ‡ | Portugal | 2017– | D |
+| Real property tax struck down, 2014 | Slovenia | 2014–2014 | W |
+| Municipal land value gains tax (plusvalia), struck down and re-enacted 2021 ‡ | Spain | 2021– | D |
+| State property tax on homes abolished, 2008 ‡ | Sweden | 2008– | R |
+| Pittsburgh graded (split-rate) tax, 1913 to 2001 | United States | 1914–2001 | R |
+| Hawaii graded property tax, 1963 to 1977 † | United States | 1963–1977 | R |
+| Vermont Land Gains Tax, 1973 † | United States | 1973– | E |
+| Alaska Permanent Fund and dividend ‡ | United States | 1977– | D |
+| California market-value property tax and Proposition 13 ‡ | United States | 1978– | E |
+| Crude Oil Windfall Profit Tax, 1980 to 1988 ‡ | United States | 1980–1988 | R |
+| Massachusetts Proposition 2.5 ‡ | United States | 1981– | D |
+| Altoona, Pennsylvania: land-only city tax, 2011 to 2016 | United States | 2011–2017 | R |
+| Alaska oil production tax: ACES (2007) and SB 21 † | United States | 2007–2013 | R |
+| New York City property tax classes and the 2021 reform commission ‡ | United States | (2018) | X |
+| California Proposition 15 (split roll), 2020 ‡ | United States | (2020) | W |
+| Detroit Land Value Tax Plan, 2023 † | United States | (2023) | W |
+
+**Fuel and externalities (7 cases)**
+
+| Case | Where | Years | Outcome |
+|----------------------------------------------|----------------|------------|--------:|
+| Motor taxes and the Road Fund (earmarking for roads) † | UK | 1910–1937 | R |
+| Smeed Report on road pricing † | UK | (1964) | X |
+| Unleaded petrol duty differential | UK | 1987–2000 | D |
+| Fuel duty escalator 1993-1999 | UK | 1993–1999 | R |
+| VAT on domestic fuel and power | UK | 1994–1997 | W |
+| September 2000 fuel protests and the duty cuts of 2000-01 † | UK | 2001– | E |
+| Fuel duty freeze 2011-2026 and the 'temporary' 5p cut | UK | 2011– | E |
+
+**Comparison group: broad-based taxes (2 cases)**
+
+| Case | Where | Years | Outcome |
+|----------------------------------------------|----------------|------------|--------:|
+| Selective Employment Tax ‡ | UK | 1966–1973 | R |
+| Domestic water charges, 2014 to 2016 † | Ireland | 2014–2016 | R |
 <!-- END GENERATED: annex -->
 
 # Annex B: The coding template {.appendix}
@@ -231,7 +408,7 @@ PATTERNS-END
 **Every case is coded on the same fields, so that cases from different families and countries can be compared.** @tbl-template lists them.
 
 | Field | What is recorded |
-|---|--------------------------------|
+|------------------|------------------------------------------------------------|
 | Family and type | Progressive taxes, land and rent, fuel and externalities, integrated benefits, or comparison; and the type of instrument |
 | Dates | Year first proposed, year in force, year ended |
 | Outcome | One of the seven codes in @tbl-funnel |

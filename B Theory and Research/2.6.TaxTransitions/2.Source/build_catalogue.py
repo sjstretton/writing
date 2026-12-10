@@ -212,10 +212,11 @@ def pct(n, d):
 
 
 def tbl_outcome_by_family(cases):
-    rows = ["| Family | Cases | Durable | Eroded | Reversed | Never implemented | Withdrawn or defeated | Not attempted | Too early |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    rows = ["| Family | Cases | D | E | R | N | W | X | T |",
+            "|------------------------|-----:|----:|----:|----:|----:|----:|----:|----:|"]
+    short = dict(FAMILIES, C="Comparison group")
     tot = Counter()
-    for f, label in FAMILIES.items():
+    for f, label in short.items():
         sub = [c for c in cases if c["family"] == f]
         if not sub:
             continue
@@ -245,8 +246,8 @@ FEATURES = [
 def tbl_features(cases):
     """Among cases a government tried and whose fate is known (D, E, R, N, W)."""
     tried = [c for c in cases if c["outcome"] in "DERNW"]
-    rows = [f"| Design feature | Cases | Durable | Eroded | Failed (reversed, never implemented, withdrawn or defeated) |",
-            "|---|---:|---:|---:|---:|"]
+    rows = ["| Design feature | Cases | Durable | Eroded | Failed |",
+            "|--------------------------------------------|------:|--------:|--------:|--------:|"]
     for key, label, values in FEATURES:
         rows.append(f"| **{label}** | | | | |")
         for v, vlabel in values:
@@ -265,7 +266,8 @@ def tbl_hyp(cases):
         for h in c["hyp"]:
             code = re.match(r"H\d+", h).group()
             (minus if h.endswith("-") else plus)[code] += 1
-    rows = ["| Hypothesis | Cases that support it | Cases that contradict it |", "|---|---:|---:|"]
+    rows = ["| Hypothesis | Cases that support it | Cases that contradict it |",
+            "|----------------------------------------|-------------:|-------------:|"]
     for h, label in HYPS.items():
         rows.append(f"| {h} {label} | {plus[h]} | {minus[h]} |")
     return "\n".join(rows)
@@ -312,7 +314,7 @@ def index(cases):
             continue
         out.append(f"**{label} ({len(sub)} cases)**\n")
         out.append("| Case | Where | Years | Outcome |")
-        out.append("|------------------------------|--------|-----|--|")
+        out.append("|--------------------------------------------|----------------|------------|-----------:|")
         for c in sub:
             out.append(f"| {esc(short_name(c))}{mark(c)} | {esc(where(c))} | {years(c)} | {c['outcome']} |")
         out.append("")
@@ -342,7 +344,7 @@ format:
 
 # How to read the catalogue
 
-**Each entry is one case.** The heading gives the name and the country. The line under it gives the years in force (or, in brackets, the years of a proposal that never took effect) and the outcome: durable, eroded, reversed, never implemented, withdrawn or defeated, not attempted, or too early to tell. Two short paragraphs follow: what happened, and why, as the sources explain it. Within each family the United Kingdom comes first, then other countries in alphabetical order, each in order of date.
+**Each entry is one case.** It opens with the name and the country, then the years in force (or, in brackets, the years of a proposal that never took effect) and the outcome: durable, eroded, reversed, never implemented, withdrawn or defeated, not attempted, or too early to tell. Then it says what happened and why, as the sources explain it. Within each family the United Kingdom comes first, then other countries in alphabetical order, each in order of date.
 
 **The catalogue is a first pass.** A dagger (†) marks a case whose dates and outcome were only partly checked against a source. A double dagger (‡) marks one that rests on the coder's knowledge and is still to be checked. Cases without a mark were checked against at least one source, listed in the spreadsheet.
 
@@ -357,10 +359,9 @@ def catalogue_doc(cases):
             continue
         out.append(f"# {label} ({len(sub)} cases)\n")
         for c in sub:
-            out.append(f"**{esc(c['name'])}** ({esc(where(c))}){mark(c)}  ")
             yrs = years(c)
-            out.append(f"*{yrs + '. ' if yrs else ''}{OUTCOMES.get(c['outcome'], '?')}.* {esc(c['what'])}  ")
-            out.append(f"*Why:* {esc(c['why'])}\n")
+            out.append(f"**{esc(c['name'])}** ({esc(where(c))}){mark(c)}. *{yrs + '. ' if yrs else ''}"
+                       f"{OUTCOMES.get(c['outcome'], '?')}.* {esc(c['what'])} *Why:* {esc(c['why'])}\n")
     path = PAPER / "CaseCatalogue.qmd"
     path.write_text("\n".join(out), encoding="utf-8")
     return path
@@ -511,9 +512,13 @@ def main():
     if QMD.exists():
         inject({
             "counts": counts(cases),
-            "outcome-by-family": tbl_outcome_by_family(cases),
-            "features": feat,
-            "hypotheses": tbl_hyp(cases),
+            "outcome-by-family": tbl_outcome_by_family(cases) + "\n\n: Cases in the first catalogue, by family and outcome. "
+                "D durable, E eroded, R reversed, N never implemented, W withdrawn or defeated, X not attempted, "
+                "T too early to tell {#tbl-outcomes}",
+            "features": feat + f"\n\n: Share of reforms that lasted, by design feature, among the {tried} cases that a government "
+                "tried and whose fate is known. Failed means reversed, never implemented, withdrawn or defeated. "
+                "Features with fewer than three cases are left out {#tbl-features}",
+            "hypotheses": tbl_hyp(cases) + "\n\n: Cases coded as supporting or contradicting each hypothesis {#tbl-tally}",
             "annex": index(cases),
         })
         print(f"updated {QMD.name} ({tried} tried-and-decided cases in the feature table)")
