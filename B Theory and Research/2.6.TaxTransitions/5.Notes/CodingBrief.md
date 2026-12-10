@@ -33,12 +33,12 @@ claim in it as unverified until you check it. Add important cases that are missi
 5. Do not put the author's name, email or project in any search query or request to an outside service.
 6. Facts already checked for Part 1 are in `/home/user/writing/B Theory and Research/2.4.RealWorldTaxTheory/5.Notes/`
    (grep there before searching: Pittsburgh, Proposition 13, Denmark land tax, carbon taxes, Olson, Fernandez–Rodrik, Pillar Two, etc.).
-7. Do not edit anything in `/home/user/writing`. Write only to `/tmp/claude-0/s/734835348036/scratchpad/research3/`.
+7. Do not edit anything in `/home/user/writing`. Write only to `<working folder>/`.
 8. US English. Plain words. No em-dashes in the text fields.
 
 ## Output files (replace AGENT with your agent code, e.g. UK-L)
 
-### 1. `/tmp/claude-0/s/734835348036/scratchpad/research3/AGENT-cases.jsonl`
+### 1. `<working folder>/AGENT-cases.jsonl`
 
 One JSON object per line, one line per case. Fields:
 
@@ -114,7 +114,7 @@ Afterwards
 
 If a case suggests a mechanism not on this list, say so in your notes file.
 
-### 2. `/tmp/claude-0/s/734835348036/scratchpad/research3/AGENT-notes.md`
+### 2. `<working folder>/AGENT-notes.md`
 
 Short (800 words at most):
 - **Matched pairs**: the five best success/failure pairs in your domain, one line each on what differs.
@@ -122,7 +122,7 @@ Short (800 words at most):
 - **Best sources**: the five to eight most useful books, articles or official reports for your domain, checked to exist (full reference).
 - **Gaps**: what you could not verify.
 
-### 3. `/tmp/claude-0/s/734835348036/scratchpad/research3/AGENT.bib`
+### 3. `<working folder>/AGENT.bib`
 
 BibTeX entries for the key literature and official reports you checked (10–25 entries). Keys in the form `Cox1984Adversary`
 (author, year, one word). Add a `note = {verified 10 Dec 2026: ...}` field saying what you checked, or `note = {UNVERIFIED: ...}`.

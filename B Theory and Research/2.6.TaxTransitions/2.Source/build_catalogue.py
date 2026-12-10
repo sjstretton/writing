@@ -1,7 +1,8 @@
 """Build the case catalogue for note 2.6 from the coded case files.
 
 Reads every `2.Source/cases/*.jsonl` (one JSON object per line, one line per case; fields in
-`5.Notes/CodingBrief.md`), cleans the codes, and writes:
+`5.Notes/CodingBrief.md`), applies the editorial changes in `2.Source/overrides.json` (duplicates
+dropped, fields corrected), cleans the codes, and writes:
 
     2.Source/CaseCatalogue.csv     every case and every coded field (the dataset)
     CaseCatalogue.xlsx             the same, as a filterable spreadsheet for reading
@@ -68,6 +69,35 @@ UK = {"united kingdom", "uk", "great britain", "england", "scotland", "wales", "
       "england and wales", "britain"}
 
 
+REGIONS = {
+    "Europe": {"france", "germany", "italy", "ireland", "sweden", "denmark", "switzerland", "norway", "netherlands", "spain",
+               "greece", "russia", "european union", "poland", "hungary", "finland", "austria", "estonia", "lithuania",
+               "portugal", "slovenia", "croatia", "czech republic", "czechoslovakia", "euro area", "cyprus", "iceland",
+               "belgium", "slovakia", "luxembourg", "latvia", "oecd"},
+    "North America": {"united states", "canada"},
+    "Australia and New Zealand": {"australia", "new zealand"},
+    "Asia": {"japan", "india", "south korea", "korea", "singapore", "indonesia", "malaysia", "china", "hong kong", "taiwan",
+             "mongolia", "kazakhstan"},
+    "Latin America and the Caribbean": {"brazil", "chile", "mexico", "bolivia", "ecuador", "colombia", "argentina",
+                                        "nicaragua", "haiti", "venezuela", "jamaica", "peru", "uruguay"},
+    "Africa and the Middle East": {"south africa", "ghana", "nigeria", "iran", "egypt", "jordan", "yemen", "sudan", "morocco",
+                                   "sierra leone", "namibia", "israel", "zambia", "tanzania", "zimbabwe", "kenya",
+                                   "gulf states"},
+}
+REGION_ORDER = ["United Kingdom", "Europe", "North America", "Australia and New Zealand", "Asia",
+                "Latin America and the Caribbean", "Africa and the Middle East", "Several regions"]
+
+
+def region(c):
+    if c["uk"]:
+        return "United Kingdom"
+    parts = [x.strip().lower() for x in re.split(r",| and |\(", c["country"]) if x.strip()]
+    found = {r for r, names in REGIONS.items() for x in parts if any(x.startswith(n) for n in names)}
+    if len(found) == 1:
+        return found.pop()
+    return "Several regions"
+
+
 def year(v):
     if v in (None, "", "null", "n/a"):
         return None
@@ -130,6 +160,8 @@ def clean(rec, problems, src):
 
 def load():
     cases, problems, seen = [], [], set()
+    ov = json.loads((HERE / "overrides.json").read_text(encoding="utf-8")) if (HERE / "overrides.json").exists() else {}
+    drop, fix = ov.get("drop", {}), ov.get("set", {})
     for f in sorted((HERE / "cases").glob("*.jsonl")):
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
@@ -139,6 +171,9 @@ def load():
             except json.JSONDecodeError as e:
                 problems.append(f"{f.name} line {n}: not JSON ({e})")
                 continue
+            if str(rec.get("id")) in drop:
+                continue
+            rec.update(fix.get(str(rec.get("id")), {}))
             c = clean(rec, problems, f.name)
             if c["id"] in seen:
                 problems.append(f"{f.name}: duplicate id {c['id']}")
@@ -276,12 +311,23 @@ def tbl_hyp(cases):
 def years(c):
     a, b, e = c["proposed"], c["in_force"], c["ended"]
     if b and e:
-        return f"{b}–{e}"
+        return f"{b}" if b == e else f"{b}–{e}"
     if b:
         return f"{b}–"
     if a and e and e != a:
         return f"({a}–{e})"
     return f"({a})" if a else ""
+
+
+_GENERIC = re.compile(r"^\(?(from memory|checked from memory only|partly from memory|not checked|treat as unverified|figures from memory)"
+                      r"(; (not checked|not rechecked|figures not checked))?\.?\)?$", re.I)
+
+
+def tidy(s):
+    """For the printed catalogue only: drop bare status notes ("From memory."), which the dagger marks already carry."""
+    s = s.replace(" this session", "")
+    parts = re.split(r"(?<=[.!?)])\s+(?=[A-Z(])", s)
+    return " ".join(x for x in parts if not _GENERIC.match(x.strip()))
 
 
 def esc(s):
@@ -306,19 +352,20 @@ def short_name(c):
 
 
 def index(cases):
-    """Annex A of the note: one short line per case."""
-    out = []
-    for f, label in FAMILIES.items():
-        sub = ordered([c for c in cases if c["family"] == f])
+    """Annex A of the note: where the cases come from (family by region)."""
+    short = {"P": "Progressive", "L": "Land, rent", "E": "Fuel, harms", "B": "Benefits", "C": "Comparison"}
+    fams = [f for f in short if any(c["family"] == f for c in cases)]
+    rows = ["| Region | " + " | ".join(short[f] for f in fams) + " | All |",
+            "|-----------------------|" + "|".join("---------------:" for _ in fams) + "|--------:|"]
+    for r in REGION_ORDER:
+        sub = [c for c in cases if region(c) == r]
         if not sub:
             continue
-        out.append(f"**{label} ({len(sub)} cases)**\n")
-        out.append("| Case | Where | Years | Outcome |")
-        out.append("|--------------------------------------------|----------------|------------|-----------:|")
-        for c in sub:
-            out.append(f"| {esc(short_name(c))}{mark(c)} | {esc(where(c))} | {years(c)} | {c['outcome']} |")
-        out.append("")
-    return "\n".join(out)
+        n = Counter(c["family"] for c in sub)
+        rows.append(f"| {r} | " + " | ".join(str(n.get(f, 0)) for f in fams) + f" | {len(sub)} |")
+    n = Counter(c["family"] for c in cases)
+    rows.append("| **All** | " + " | ".join(f"**{n.get(f, 0)}**" for f in fams) + f" | **{len(cases)}** |")
+    return "\n".join(rows) + "\n\n: Cases in the first catalogue, by region and family {#tbl-regions}"
 
 
 CAT_HEAD = """---
@@ -344,7 +391,7 @@ format:
 
 # How to read the catalogue
 
-**Each entry is one case.** It opens with the name and the country, then the years in force (or, in brackets, the years of a proposal that never took effect) and the outcome: durable, eroded, reversed, never implemented, withdrawn or defeated, not attempted, or too early to tell. Then it says what happened and why, as the sources explain it. Within each family the United Kingdom comes first, then other countries in alphabetical order, each in order of date.
+**Each entry is one case.** It opens with the name and the country, then the years in force (or, in brackets, the years of a proposal that never took effect) and the outcome: durable, eroded, reversed, never implemented, withdrawn or defeated, not attempted, or too early to tell. Then it says what happened and why, as the sources explain it. Within each family the United Kingdom comes first, then other countries in alphabetical order, each in order of date. A few entries summarize several similar cases in one row.
 
 **The catalogue is a first pass.** A dagger (†) marks a case whose dates and outcome were only partly checked against a source. A double dagger (‡) marks one that rests on the coder's knowledge and is still to be checked. Cases without a mark were checked against at least one source, listed in the spreadsheet.
 
@@ -358,10 +405,14 @@ def catalogue_doc(cases):
         if not sub:
             continue
         out.append(f"# {label} ({len(sub)} cases)\n")
-        for c in sub:
-            yrs = years(c)
-            out.append(f"**{esc(c['name'])}** ({esc(where(c))}){mark(c)}. *{yrs + '. ' if yrs else ''}"
-                       f"{OUTCOMES.get(c['outcome'], '?')}.* {esc(c['what'])} *Why:* {esc(c['why'])}\n")
+        for head, part in (("United Kingdom", [c for c in sub if c["uk"]]), ("Other countries", [c for c in sub if not c["uk"]])):
+            if not part:
+                continue
+            out.append(f"## {head} ({len(part)})\n")
+            for c in part:
+                yrs = years(c)
+                out.append(f"**{esc(c['name'])}** ({esc(where(c))}){mark(c)}. *{yrs + '. ' if yrs else ''}"
+                           f"{OUTCOMES.get(c['outcome'], '?')}.* {esc(tidy(c['what']))} *Why:* {esc(tidy(c['why']))}\n")
     path = PAPER / "CaseCatalogue.qmd"
     path.write_text("\n".join(out), encoding="utf-8")
     return path
@@ -462,6 +513,33 @@ def stats(cases):
             sub = [c for c in tried if c[key] == v]
             m = Counter(c["outcome"] for c in sub)
             L.append(f"- {v or '(blank)'}: n={k}; durable {pct(m['D'], k)}, eroded {pct(m['E'], k)}, failed {pct(m['R'] + m['N'] + m['W'], k)}")
+    L.append("\nSalience within each family (tried and decided), share durable:")
+    for f, label in FAMILIES.items():
+        bits = []
+        for v in ("low", "medium", "high"):
+            sub = [c for c in tried if c["family"] == f and c["salience"] == v]
+            bits.append(f"{v} {pct(sum(c['outcome'] == 'D' for c in sub), len(sub))} (n={len(sub)})")
+        L.append(f"- {label}: " + "; ".join(bits))
+    L.append("\nRevenue use within fuel and externalities (tried and decided), share durable:")
+    for v in ("general", "earmarked", "returned"):
+        sub = [c for c in tried if c["family"] == "E" and c["revenue_use"] == v]
+        L.append(f"- {v}: {pct(sum(c['outcome'] == 'D' for c in sub), len(sub))} (n={len(sub)})")
+    L.append("\nMandate, UK and other (tried and decided), share durable:")
+    for v in ("cross-party", "manifesto", "surprise"):
+        a = [c for c in tried if c["mandate"] == v and c["uk"]]
+        b = [c for c in tried if c["mandate"] == v and not c["uk"]]
+        L.append(f"- {v}: UK {pct(sum(c['outcome'] == 'D' for c in a), len(a))} (n={len(a)}); "
+                 f"other {pct(sum(c['outcome'] == 'D' for c in b), len(b))} (n={len(b)})")
+    L.append("\nLife of reversed reforms by family (years in force):")
+    for f, label in FAMILIES.items():
+        lv = sorted(c["ended"] - c["in_force"] for c in cases if c["family"] == f and c["outcome"] == "R"
+                    and c["in_force"] and c["ended"] and c["ended"] >= c["in_force"])
+        if lv:
+            L.append(f"- {label}: n={len(lv)}, median {lv[len(lv) // 2]}, within 2 years {sum(x <= 2 for x in lv)}, more than 10 years {sum(x > 10 for x in lv)}")
+    ver = [c for c in tried if c["status"] in ("verified", "partly")]
+    L.append("\nChecked or partly checked cases only (tried and decided), share durable:")
+    for key, vals in (("salience", ("low", "medium", "high")), ("admin", ("ready", "partial", "not-ready"))):
+        L.append(f"- {key}: " + "; ".join(f"{v} {pct(sum(c['outcome'] == 'D' for c in ver if c[key] == v), sum(1 for c in ver if c[key] == v))}" for v in vals))
     L.append("\nTier: " + ", ".join(f"tier {t}: {k}" for t, k in sorted(Counter(c['tier'] for c in cases).items())))
     L.append("Tier 3 cases: " + "; ".join(f"{c['id']} {c['name']}" for c in cases if c["tier"] == 3))
     out = HERE / "catalogue_stats.md"
@@ -473,8 +551,9 @@ def counts(cases):
     n = Counter(c["outcome"] for c in cases)
     st = Counter(c["status"] for c in cases)
     uk = sum(c["uk"] for c in cases)
-    countries = len({c["country"] for c in cases})
-    return (f"The catalogue holds {len(cases)} cases from {countries} countries and jurisdictions, {uk} of them from the United Kingdom. "
+    countries = len({c["country"].lower() for c in cases if region(c) != "Several regions"
+                     and not re.search(r"union|area|oecd|g20|states$", c["country"].lower())} | {"united states"})
+    return (f"The catalogue holds {len(cases)} cases from {countries} countries, {uk} of them from the United Kingdom. "
             f"Of the {len(cases)}, {n['D']} are coded durable, {n['E']} eroded, {n['R']} reversed, {n['N']} never implemented, "
             f"{n['W']} withdrawn or defeated, {n['X']} not attempted and {n['T']} too early to tell. "
             f"Dates and outcomes were checked against a source for {st['verified']} cases and partly checked for {st['partly']}; "
@@ -488,7 +567,7 @@ def inject(blocks):
         if not pat.search(text):
             print(f"marker not found in qmd: {name}")
             continue
-        text = pat.sub(lambda m: m.group(1) + body.rstrip() + "\n" + m.group(2), text)
+        text = pat.sub(lambda m: m.group(1) + body.rstrip() + "\n\n" + m.group(2), text)
     QMD.write_text(text, encoding="utf-8")
 
 

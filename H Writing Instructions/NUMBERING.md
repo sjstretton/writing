@@ -19,6 +19,7 @@ On 31 Oct 2026 (later the same day) papers 1.3 and 1.4 swapped places so that th
 | | 2.1 | Rent Tax | 1.4 |
 | | 2.2 | Let Land Pay for the City: property taxes, public land and land value capture for green urban infrastructure (new, 31 Oct 2026) | – |
 | | 2.4 | Real World Tax Theory: Tax Rent and Harm on Bases That Cannot Leave, and Change the System Without Concentrated Losers (theory and research note; new, 10 Dec 2026; awaiting review in `B Theory and Research/`; 2.3 is the *Plucked!* folder) | – |
+| | 2.6 | Why Good Taxes Fail, and How Some Succeed: A Research Program on Tax Transitions, With a First Catalogue of Cases (theory and research note; Part 3 of 2.4; new, 10 Dec 2026; awaiting review in `B Theory and Research/`; 2.5 is held for Part 2, on the basis of tax) | – |
 | `3.FinanceAndRisk` | 3.0 | Overview: Make Clean Power an Asset Class | 2.0 |
 | | 3.1 | Guarantee the Contract, Not the Debt (payment intermediary) | 2.1 |
 | | 3.2 | From Projects to Asset Classes | 2.2 |
