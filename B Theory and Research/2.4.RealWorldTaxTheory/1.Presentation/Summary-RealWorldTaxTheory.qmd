@@ -1,0 +1,163 @@
+---
+# MASTER (summary) - this is the file to edit for the short summary. The .docx and .pdf beside it are made from it
+# (house working-paper format). The full paper is a separate master: ../RealWorldTaxTheoryParts1to3.qmd.
+# Every number here is taken from the full paper; change it there first. The figures are drawn by
+# ../2.Source/make_figures_whole.py, which writes this summary's set into figures/summary/.
+# Layout: the sections are second-level headings on purpose. The house format starts a new page before the first two
+# top-level sections and before the references, which suits a long paper and would spread this summary over ten pages.
+# Name: this is not called Brief-RealWorldTaxTheory because the website scripts would then take it for the policy
+# brief of note 2.4 and make it that note's web page.
+title: "Real World Tax Theory: A Summary"
+subtitle: "What to Tax, Who Can Collect It, and How to Get There"
+short-title: "Real World Tax Theory: A Summary"
+series: "Theory and Research Notes Nos. 2.4 to 2.6, Summary"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated."
+date: "December 2026"
+keywords: [economic rent, land value tax, tax avoidance, wealth tax, destination-based taxation, political economy of reform]
+bibliography: Summary-RealWorldTaxTheory.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: false
+wp-unnumbered: true
+filters:
+  - ../2.Source/keypoints.lua
+format:
+  docx: default
+  working-paper-typst: default
+---
+
+```{=typst}
+// Local refinements for this short summary, on top of the house working-paper format (PDF only).
+#let wp-blue = rgb("#1a5490")
+#let wp-sans = ("Source Sans 3", "DejaVu Sans")
+// 1. Section headings. They are second-level in this file (see the note at the top) and reach the typesetter as
+//    first-level ones. This rule drops the house rule that a heading needs 5cm of free page below it, which in a
+//    paper of six pages with seven figures leaves pages part empty.
+#show heading.where(level: 1): it => {
+  set par(justify: false)
+  block(above: 1.7em, below: 0.85em, sticky: true,
+        text(font: wp-sans, size: 13.5pt, weight: "semibold", fill: wp-blue, it.body))
+}
+// 2. Figures go to the top or the foot of a page and the text runs on, so that no page is left part empty.
+#show figure.where(kind: "quarto-float-fig"): set figure(placement: auto)
+#set place(clearance: 1.05em)
+// 3. The first paragraph: a standfirst under the title.
+#let standfirst(body) = block(below: 1.4em, {
+  set par(justify: false, leading: 0.62em)
+  text(size: 11.5pt, fill: rgb("#1f2a37"), body)
+})
+```
+
+```{=typst}
+#standfirst[Tax theory says what to tax. Open borders and politics decide what a government can collect. This summary gives the argument of the full paper in three steps.]
+```
+
+::: {.content-visible when-format="docx"}
+Tax theory says what to tax. Open borders and politics decide what a government can collect. This summary gives the argument of the full paper in three steps.
+:::
+
+:::: {.keygrid title="Key messages"}
+::: {.msg}
+**Tax rent and harm, on bases that cannot leave.** Land, natural resources, consumption where the buyer is, and carbon should carry the main load, beside a simple, progressive income tax.
+:::
+::: {.msg}
+**A tax works where the government that levies it is able and willing.** Able means the base cannot leave or hide. Willing means the government keeps the revenue and loses nothing to a rival by collecting.
+:::
+::: {.msg}
+**For wealth, reverse the usual design.** Tax assets where they sit, land first, whoever owns them, and give each resident a large allowance. Leaving then raises the bill.
+:::
+::: {.msg}
+**Bring the change in without a visible bill.** In a first catalogue of 584 attempts at reform, those collected out of sight, delivered by a ready administration and agreed across parties lasted far more often.
+:::
+::::
+
+::: {.stats}
+- **0.94%** of GDP is raised by recurrent taxes on immovable property, on average in the OECD
+- **21.2%** is the average OECD corporate tax rate in 2025, down from 28.0% in 2000
+- **36%** of multinational profit is booked in tax havens
+- **43%** of the reforms that governments tried are coded durable in the first catalogue
+:::
+
+## Theory's best taxes raise little {#sec-problem}
+
+**Economists largely agree on what a good tax system looks like, and few governments have one.** The average OECD tax take was 34.2 percent of GDP in 2025, of which recurrent taxes on immovable property raised 0.94 percent of GDP [@OECD2026Revenue]. In the United Kingdom the Mirrlees Review proposed in 2011 to replace council tax and stamp duty with a tax on housing value and to price carbon consistently [@Mirrlees2011]. Fifteen years on, almost none of its proposals has been attempted.
+
+**Two problems stand in the way.** The first is avoidance. Once capital was free to move, the rate a country could charge came to depend on how easily the base could leave. The average OECD corporate tax rate fell from 28.0 percent in 2000 to 21.2 percent in 2025 [@OECD2025CTS], about 36 percent of multinational profit is booked in tax havens [@TorslovWierZucman2023], and the number of OECD countries with a net wealth tax fell from 12 in 1990 to 4 in 2017 [@OECD2018Wealth]. The second is the politics of change: a new tax creates losers who know who they are (@fig-argument).
+
+![The argument in three steps. Each step answers a problem that the step before leaves open. The section numbers are those of the full paper.](figures/summary/argument.png){#fig-argument width=90%}
+
+## What to tax: rent and harm {#sec-what}
+
+**Four traditions in economics each get one thing right.** The classical tradition says to tax rent, the income above what is needed to keep an asset in use, because a tax on a surplus changes no decision. Pigou says to price harm at its damage. The post-war Keynesians taxed unspent income and spared reinvestment, and the neoclassical tradition keeps bases broad. A good system borrows from all four.
+
+**The rate a base can bear depends on how it responds.** The more a base shrinks when it is taxed, the lower the rate that raises most revenue: a base with an elasticity of 0.25 can bear a rate of 80 percent, and one with an elasticity of 4 can bear 20 percent. The response has two parts. The economic part is what people really change: how much they work, save, build and pollute. The avoidance part is what they relabel, hide or move, and the tax code sets it [@Slemrod2002].
+
+**Land and consumption at destination score low on both parts.** @fig-map ranks the main bases. Land cannot be moved or relabeled, and the place of a buyer is hard to fake. Carbon is meant to respond, since lower emissions are the aim. Financial wealth and profit taxed where it is booked sit at the other end.
+
+![The main tax bases by economic and avoidance elasticity. Bases in the shaded band are hard to avoid and can carry high rates. Author's qualitative ranking.](figures/summary/elasticity-map.png){#fig-map width=88%}
+
+**The first step therefore points to a simple system.** Tax land and natural-resource rent heavily, as Norway does with its 78 percent tax on petroleum profit. Price carbon and congestion at their damage, tax consumption where the buyer is, and keep a simple, progressive tax on income from work.
+
+## Who can collect it: a government that is able and willing {#sec-who}
+
+**A tax works only where the government that levies it is able to collect it and gains by collecting it.** A government is able when the base cannot leave or hide from it. It is willing when it keeps the revenue and does not hand the base to a rival by taxing it. @fig-cases sorts familiar taxes by the two tests. Ireland was ordered by the European Commission to collect €13 billion from Apple and went to court to avoid receiving it: it was able and unwilling. A country that taxes the worldwide wealth of residents who can leave is willing and unable.
+
+![Familiar taxes sorted by whether the taxing government is able to collect and willing to collect. A tax works in the top left cell only.](figures/summary/able-willing.png){#fig-cases width=82%}
+
+**The connection used to tax a base is a choice, and it decides how much escapes.** A base can be taxed by the owner's residence, by the place of the asset (source), or by the place of the buyer (destination). Under a wealth tax on residents, a house in London leaves the base when its owner moves to Monaco. Under a tax on property where it sits, the house stays in the base whoever owns it. Matching each base to the connection that passes both tests gives land and resources to source, consumption and carbon to destination, and wages to residence.
+
+**For wealth the result is a reverse wealth tax.** A standard wealth tax falls on residents' worldwide wealth, so an owner who leaves takes the whole base away. The reverse design taxes the assets that sit in the country, land first, whoever owns them, and gives each resident a large allowance, an idea that goes back to @StrettonStyles2020. Take a rate of 1 percent and an allowance of \$1 million, as an illustration and not a costed proposal. A resident with \$5 million of holdings pays \$40,000 a year. If she emigrates she pays \$50,000, because the land has stayed and the allowance has gone (@fig-reverse).
+
+![The standard wealth tax falls to zero when the owner leaves; the reverse wealth tax rises. Rate 1 percent, allowance \$1 million. Source: author's calculation.](figures/summary/reverse-wealth-tax.png){#fig-reverse width=92%}
+
+**What has spread since 2010 is a rule that one large jurisdiction applies alone and that others gain by copying.** About 175 countries have a VAT, and none needed a partner's agreement to adopt it [@OECD2024CTT]. The United States required foreign banks to report its residents' accounts in 2010; in 2024, 116 jurisdictions exchanged data on more than 171 million accounts [@OECD2025GlobalForumDelhi]. Under the minimum tax on profit, a top-up that is not collected at home is collected elsewhere, and by May 2026 the OECD had recognized 50 domestic top-up taxes [@EY2026CentralRecord]. The European Union's border carbon adjustment applies the same rule to carbon. Rules that needed consent, such as the reallocation of profit by treaty, are not in force. @fig-timeline dates the four that spread.
+
+![Four rules that spread, 2010 to 2026. Each began with one jurisdiction acting alone, and none needed a treaty to begin.](figures/summary/rules-timeline.png){#fig-timeline width=82%}
+
+**The European Union is the jurisdiction best placed to start such rules.** It is a market of about 450 million consumers, and a directive binds 27 states at once. Its limit is that tax law needs unanimity, which gives each member a veto.
+
+## How to get there: the reforms that last {#sec-how}
+
+**About half of the reforms that governments tried did not last.** The paper's first product on the transition is a catalogue of 584 attempts at reform in 77 countries, 210 of them in the United Kingdom, across taxes on income and wealth, land and rent, fuel and other harms, and the integration of tax and benefits. @fig-funnel shows where the attempts ended. Of the 502 that a government tried and whose fate is known, 43 percent are coded durable, 10 percent eroded and 46 percent failed.
+
+![The reform funnel: where the 584 cases of the first catalogue ended. Of the 431 reforms that took effect, 217 are coded durable. Source: the case catalogue.](figures/summary/funnel.png){#fig-funnel width=88%}
+
+**Three features separate the reforms that lasted.** Reforms whose cost was withheld from pay or built into a price lasted in 66 percent of cases, against 28 percent for those sent as a bill or paid at the pump. Where the tax or benefit office was ready to deliver, 55 percent lasted, against 12 percent where it was not. Where the reform was agreed across parties, 82 percent lasted, against 27 percent where it came as a surprise (@fig-features).
+
+**Two pieces of standard advice did less than expected.** Packaging a reform as a swap, with another tax cut or the revenue returned, made almost no difference: 44 percent lasted, against 43 percent for a pure new burden. Organized industries were also not the main obstacle. Reforms that made many households visible losers lasted in 28 percent of cases, against 42 percent where the loser was an organized sector.
+
+![Share of reforms coded durable, by design feature, among the 502 cases that a government tried and whose fate is known. The dashed line is the share for all such reforms. Source: the case catalogue.](figures/summary/features.png){#fig-features width=82%}
+
+## A system and a path {#sec-design}
+
+**The three steps point to one design.** The taxes that theory prefers are the ones that a single government can collect and has reason to collect: land, resource rent, consumption at destination and carbon. A government can start alone, on its own land and its own customers, and the list left for treaties is short.
+
+**The design also answers the politics.** An annual tax on land is a visible bill, the kind that the catalogue finds lasts least. A resident's allowance takes most households out of the tax, and an owner who is rich in land and poor in cash may defer payment, with interest, until sale or death. The remaining payers are owners abroad and a small number of residents with large holdings.
+
+## What the evidence does not yet show {#sec-limits}
+
+**The evidence is uneven, and @tbl-status says where.** The percentages from the catalogue show where to look and should not be quoted as results.
+
+| Step | What it rests on | What is missing |
+|:----------------------|:----------------------------------|:------------------------------------------|
+| What to tax | Theory; tax systems since 1945 | The ranking of bases is a judgment |
+| Who can collect it | A test, a design, recent rules | Not costed; some figures are from secondary sources |
+| How to get there | 584 cases, each coded once | Half the cases unchecked; one coder |
+
+: What each step rests on, and what is missing {#tbl-status}
+
+**The next steps are to cost the system and to complete the catalogue.** The system needs a revenue estimate for a few countries, with the fall in land prices that a land tax would cause and who would bear it. The catalogue needs systematic lists, a second coder and tests on matched pairs. A transition path for one country would follow.
+
+*The full paper (Real World Tax Theory, 69 pages) gives the source for every number here.*
+
+## References {.unnumbered}
+
+```{=typst}
+#set text(size: 8pt)
+#set par(justify: false, leading: 0.5em, spacing: 0.55em)
+```
+
+::: {#refs}
+:::

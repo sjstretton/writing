@@ -1,83 +1,139 @@
 ---
-# GENERATED FILE - do not edit. This is the three notes of Real World Tax Theory (2.4, 2.5, 2.6) joined into one paper.
-# Masters: RealWorldTaxTheory.qmd (Part 1), ../2.5.BasisOfTax/BasisOfTax.qmd (Part 2), ../2.6.TaxTransitions/TaxTransitions.qmd (Part 3),
-# and 2.Source/parts1to3-front.md (this front matter and the overall summary). Rebuild with: python3 2.Source/build_parts1to3.py
+# MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
+# Real World Tax Theory, the whole paper: one continuous text edited from notes 2.4, 2.5 and 2.6 (Parts 1 to 3).
+# v0.1 (10 Dec 2026) was a mechanical join of the three notes; it and its build scripts are in 8.PreviousVersions/.
+# v0.2 (10 Dec 2026): edited into one text. One summary, one introduction, three sections, one set of conclusions and limits.
+#   From here this file is edited by hand; a change to a note is not carried over automatically.
 title: "Real World Tax Theory"
-subtitle: "What to Tax, Who Can Collect It, and How to Get There (Parts 1 to 3)"
+subtitle: "What to Tax, Who Can Collect It, and How to Get There"
 short-title: "Real World Tax Theory"
 series: "Theory and Research Notes Nos. 2.4 to 2.6"
-version: "0.1"
+version: "0.2"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "December 2026"
 abstract: |
-  Tax theory tells governments what to tax; open borders and politics decide what they can tax. This paper joins three notes. Part 1 reads four traditions in economics against optimal tax theory and the record of real tax systems, and concludes that a good system taxes rent heavily, prices harm at its damage, and is simple and progressive. Two problems stand in the way. Part 2 takes avoidance. It argues that a tax works only where the government that levies it is able to collect it and gains by collecting it, matches each base to the connection (residence, source or destination) under which that holds, proposes a reverse wealth tax on assets where they sit with a large allowance for residents, and shows that the rules which have spread since 2010 are ones that a large jurisdiction applied alone and others gained by copying. Part 3 takes the transition. It sets out a research program and a first catalogue of 584 attempts at reform, of which about half did not last; visibility to households, administrative readiness and cross-party process separate those that did. The findings of Part 3 are a first pass, and much of the recent evidence in Part 2 is only partly verified.
+  Tax theory tells governments what to tax; open borders and politics decide what they can tax. This paper puts the three questions in one argument. It reads four traditions in economics against optimal tax theory and the record of real tax systems, and concludes that a good system taxes rent heavily, prices harm at its damage, and is simple and progressive. Two problems stand in the way. The first is avoidance. A tax works only where the government that levies it is able to collect it and gains by collecting it, so each base should be taxed through the connection (residence, source or destination) under which that holds. For wealth the result is a reverse wealth tax on assets where they sit, with a large allowance for residents. The rules that have spread since 2010 are ones that a large jurisdiction applied alone and that others gained by copying. The second problem is the transition. In a first catalogue of 584 attempts at reform, about half of those tried did not last; visibility to households, administrative readiness and cross-party process separate those that did. The catalogue is a first pass, and much of the recent evidence on avoidance is only partly verified.
 keywords: [optimal taxation, land value tax, economic rent, carbon tax, tax avoidance, tax competition, destination-based taxation, wealth tax, global minimum tax, carbon border adjustment, European Union, political economy of reform, tax transitions]
 jel: [H20, H21, H23, H25, H26, H77, H87, D72, F38, Q58, R38]
 bibliography: RealWorldTaxTheoryParts1to3.bib
 csl: https://www.zotero.org/styles/chicago-author-date
 number-sections: true
+toc: true
+toc-depth: 2
+filters:
+  - 2.Source/keypoints.lua
 format:
   docx: default
+  working-paper-typst:
+    toc: false
 ---
 
-*Theory and Research Notes Nos. 2.4 to 2.6, December 2026. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. A 51-slide deck and a catalogue of 584 cases accompany the paper.*
+```{=typst}
+// Local refinements for this long paper, on top of the house working-paper format (PDF only).
+#let wp-blue = rgb("#1a5490")
+#let wp-grey = rgb("#5f6b7a")
+#let wp-sans = ("Source Sans 3", "DejaVu Sans")
+// 1. Long tables may break across pages; short ones stay whole. Quarto wraps each table in a figure, and a figure
+//    does not break by default, so a table longer than the page would run off it.
+//    The text block is 15.8cm wide (A4 less two 2.6cm margins) and about 24cm high.
+#show figure.where(kind: "quarto-float-tbl"): it => context {
+  let h = measure(block(width: 15.8cm, it)).height
+  if h > 20cm {
+    set block(breakable: true)
+    show figure.caption: set block(sticky: true)   // keep the caption with the first rows
+    it
+  } else { it }
+}
+// 2. Section openings: a label, a larger heading and a rule. Each top-level section starts a new page.
+#show heading.where(level: 1): it => {
+  set par(justify: false, leading: 0.5em)
+  block(width: 100%, above: 0pt, below: 1.5em, sticky: true, {
+    if it.numbering != none {
+      text(font: wp-sans, size: 9pt, weight: "semibold", fill: wp-grey, tracking: 0.08em,
+           upper[Section #counter(heading).display("1")])
+      v(0.45em)
+    }
+    text(font: wp-sans, size: 19pt, weight: "semibold", fill: wp-blue, it.body)
+    v(0.5em)
+    line(length: 100%, stroke: 1.2pt + wp-blue)
+  })
+}
+```
+
+*Theory and Research Notes Nos. 2.4 to 2.6, December 2026. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. This paper is one continuous edition of notes 2.4, 2.5 and 2.6. A short summary, a 51-slide deck and a catalogue of 584 cases accompany it.*
+
+```{=typst}
+// 3. Contents on a page of its own, after the title page.
+#pagebreak(weak: true)
+#block(width: 100%, above: 0pt, below: 1.5em, {
+  text(font: wp-sans, size: 19pt, weight: "semibold", fill: wp-blue)[Contents]
+  v(0.5em)
+  line(length: 100%, stroke: 1.2pt + wp-blue)
+})
+#{
+  set text(font: wp-sans, size: 9.5pt)
+  show outline.entry.where(level: 1): set block(above: 1.15em)
+  show outline.entry.where(level: 1): set text(weight: "semibold", fill: wp-blue)
+  outline(title: none, depth: 2, indent: 1.4em)
+}
+```
 
 # Executive summary {.unnumbered}
 
-**A good tax system taxes rent and harm on bases that cannot leave, through a government that gains by collecting, and is introduced without leaving households a visible loss.** This paper makes that argument in three parts. Each part was written as a separate note and keeps its own summary, evidence and limits.
+**A good tax system taxes rent and harm on bases that cannot leave, through a government that gains by collecting, and is introduced without sending households a visible bill for the change.** This paper makes that argument in three steps: what to tax, who can collect it, and how to get there.
 
-**Part 1 says what to tax.** Four traditions in economics each get one thing right. The neoclassical tradition favors broad bases and low rates. The classical tradition taxes rent, a surplus that a tax cannot shrink. The Pigouvian tradition prices harm. The post-war Keynesian tradition taxed unspent income heavily and spared reinvestment. Optimal tax theory adds that the rate a base can bear depends on how it responds, and that the response has two parts: what people really change, which nature sets, and what they relabel or move, which the tax code sets. Land and consumption at destination score lowest on both. A great tax system would tax rent heavily, price carbon at its damage, and stay simple and progressive. Two problems stand in the way: avoidance, since capital was freed to move, and the politics of transition.
+**Theory says to tax rent heavily and to price harm at its damage.** Four traditions in economics each get one thing right: tax rent, a surplus that a tax cannot shrink (classical); price harm (Pigou); tax unspent income and spare reinvestment (post-war Keynesian); and keep bases broad (neoclassical). Optimal tax theory adds that the rate a base can bear depends on how it responds, and that the response has two parts: what people really change, which nature sets, and what they relabel or move, which the tax code sets. Land and consumption at destination score lowest on both.
 
-**Part 2 says who can collect it.** A tax works only where the government that levies it is able to collect it and gains by collecting it. The avoidance elasticity belongs to a government and the connection it uses (the owner's residence, the place of the asset, or the place of the buyer), and the connection is a choice. Matching each base to the connection that passes both tests gives land and consumption the main load. For wealth it gives a reverse wealth tax: tax assets where they sit, land first, whoever owns them, and give each resident a large allowance, so that leaving raises the bill. What has spread since 2010 are rules that one large jurisdiction applied alone, with relief for the same tax paid at home, so that others gained by copying: VAT at destination, the reporting of bank accounts, the minimum tax on profit and the border carbon adjustment. The European Union is the main actor, and climate policy has the same structure.
+**Two problems stand between that system and any government.** The first is avoidance, which grew once capital was free to move: the average OECD corporate tax rate fell from 28.0 percent in 2000 to 21.2 percent in 2025, and about 36 percent of multinational profit is booked in tax havens. The second is the politics of transition: reforms that official reviews have recommended for decades are still not law.
 
-**Part 3 says how to get there.** In a first catalogue of 584 attempts at reform, about half of those that governments tried did not last: 43 percent are coded durable, 10 percent eroded and 46 percent failed. Reforms whose cost was withheld or embedded in prices lasted in 66 percent of cases, against 28 percent for those sent as a bill. Reforms that the administration was ready to deliver lasted in 55 percent of cases, against 12 percent. Reforms agreed across parties lasted in 82 percent, against 27 percent for a surprise. Households that can see a loss stop more reforms than organized industries do, and swaps and dividends did not protect reforms on their own.
+**A tax works only where the government that levies it is able to collect it and gains by collecting it.** The avoidance elasticity belongs to a government and the connection it uses (the owner's residence, the place of the asset, or the place of the buyer), and the connection is a choice. Taxing each base through the connection that passes both tests gives land and consumption the main load. For wealth it gives a reverse wealth tax: tax assets where they sit, land first, whoever owns them, and give each resident a large allowance, so that leaving raises the bill.
 
-**The three parts support each other.** The taxes that Part 1 chooses for efficiency are the ones that Part 2 finds a government can collect and wants to. The resident's allowance and the deferral in the reverse wealth tax answer the finding of Part 3 that a visible loss to households is what stops reform.
+**What has spread since 2010 is a rule that one large jurisdiction applies alone and that others gain by copying.** VAT at destination, the reporting of bank accounts, the minimum tax on profit and the border carbon adjustment all took this form. The rules that asked for consent did not advance. The European Union is the main actor, and climate policy has the same structure.
 
-**The evidence is uneven, and each part says where.** Part 1 rests in places on judgment: its ranking of elasticities is qualitative. In Part 2 the reverse wealth tax is not costed, measured emigration in response to wealth taxes is smaller than often feared, and several recent figures come from secondary sources. Part 3 is a first pass in which each case was coded once and about half have not been checked against a source; its percentages should not be quoted as results.
+**About half of the reforms that governments tried did not last.** In a first catalogue of 584 attempts at reform, 43 percent of those tried are coded durable, 10 percent eroded and 46 percent failed. Reforms whose cost was withheld or embedded in prices lasted in 66 percent of cases, against 28 percent for those sent as a bill. The figures are 55 against 12 percent for reforms the administration was ready to deliver, and 82 against 27 percent for reforms agreed across parties. Households that can see a loss stop more reforms than organized industries do, and swaps and dividends alone did not protect a reform.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+**The three steps point to one design.** The taxes that theory prefers are the ones that a single government can collect and wants to. A resident's allowance and deferral keep a tax on land from sending most households a bill, which is what the record says stops reform. A government can start alone, and the list left for treaties is short.
 
-# What to tax (theory, history and instruments) {#sec-part1}
+**The evidence is uneven, and @sec-limits says where.** The ranking of elasticities is qualitative, the reverse wealth tax is not costed, and several recent figures come from secondary sources. The catalogue is a first pass: each case was coded once and about half are unchecked, so its percentages should not be quoted as results.
 
-## Summary of Part 1 {.unnumbered}
-
-**Good tax systems cause good outcomes, and the structure of a tax system matters as much as its size.** OECD governments took 34.2 percent of GDP in tax in 2025 [@OECD2026Revenue]. How they take it changes how fast economies grow, who bears the cost and what gets polluted. OECD research ranks corporate income taxes as the most harmful to growth, then personal income taxes, then consumption taxes, with recurrent taxes on immovable property the least harmful [@Johansson2008; @Arnold2011]. On climate, more than 3,600 economists, 28 of them Nobel laureates, signed a 2019 statement calling a carbon tax the most cost-effective way to cut emissions at the scale needed [@CLC2019EconStatement].
-
-**Four traditions in economics disagree about what to tax, and each gets one thing right.** The neoclassical tradition taxes broad bases at low rates to limit distortion. The classical tradition of Ricardo and George taxes rent, the surplus that land and other scarce assets earn, because taxing it changes no decision. The Pigouvian tradition taxes harm at its marginal damage. The post-war Keynesian tradition taxed top incomes and capital heavily while letting firms deduct investment fast. This part takes rent from the classical school, prices from Pigou, broad bases from the neoclassical school and the treatment of investment from the Keynesians.
-
-**Land is the purest case for taxing rent, on three grounds.** Its value is created by others, through public infrastructure and growth, so a tax returns it to those who made it. Its supply is fixed, so the tax has no deadweight loss. And it falls mostly on the wealthy once ordinary homes are protected by an allowance. Land is about half of UK net worth [@ONS2026NBSPrelim].
-
-**The post-war Keynesian system taxed income that was consumed or hoarded, and spared income that was reinvested.** The US top personal rate was 91–92 percent from 1951 to 1963 and the corporate rate 52 percent, alongside accelerated depreciation and, from 1962, a 7 percent investment tax credit. Whether it caused the faster growth of 1948–73 is unproven. Its lasting lesson is about the base: a high rate with full expensing taxes only rent [@Brown1948]. That is a cash-flow tax, the Keynesian structure on a modern base.
-
-**Tax theory agrees more than its reputation suggests.** Ramsey's rule says to tax most what responds least [@Ramsey1927]. Mirrlees framed the trade-off between equity and effort [@Mirrlees1971Exploration], and its modern form puts the revenue-maximizing top rate at 70–80 percent [@DiamondSaez2011Case; @PikettySaezStantcheva2014Optimal]. Kalecki showed that who bears a tax depends on how the revenue is spent, and that a tax on capital is the best for employment [@Kalecki1937].
-
-**Two kinds of elasticity decide which bases can bear high rates.** The economic elasticity, how much people change what they actually do, is set by nature. The avoidance elasticity, how much reported income moves without any real change, is set by the tax code [@Slemrod2002]. Land and consumption at destination score low on both. Corporate profit at source scores high on avoidance: about 36 percent of multinational profit is booked in tax havens [@TorslovWierZucman2023].
-
-**A great tax system taxes rent heavily, prices harm correctly, and is simple, unavoidable and progressive.** Two problems stand in its way. The first is avoidance: once capital was free to move, after the European Community's 1988 directive and the OECD's 1989 extension of its capital code, the average OECD corporate rate fell from 28.0 percent in 2000 to 21.2 percent in 2025 [@OECD2025CTS]. The second is transition: reforms that impose concentrated costs are blocked by the groups that bear them [@Olson1965; @Olson1982].
-
-**The fix is a simplified system that cannot be avoided, introduced without concentrated losers.** Against avoidance: land and property taxes, a consumption-based tax on profit with investment expensed, and taxes on harm levied upstream with border adjustment. Against the politics of transition: swap bad taxes for good ones instead of adding new ones, phase changes in slowly, protect ordinary households with allowances, return revenue visibly, and let people experience a reform before they vote on it. Internationally, the aim is neither full cooperation nor tax nationalism, but norms that make a race to the top pay.
-
-## Good tax systems cause good outcomes {#sec-p1-intro}
+# Introduction {#sec-intro}
 
 **A tax system is the largest price-setting institution in most economies, and its design shapes outcomes well beyond revenue.** The OECD average tax take was 34.2 percent of GDP in 2025, and in 2024 it came from personal income tax (24.0 percent of revenue), social security contributions (25.7 percent), VAT (20.4 percent), other taxes on goods and services (10.6 percent), corporate income tax (11.4 percent) and property taxes (5.1 percent) [@OECD2026Revenue]. Recurrent taxes on immovable property raised only 0.94 percent of GDP. Developing regions collect far less: 15.8 percent of GDP in Africa, 19.7 percent in Asia and the Pacific and 21.7 percent in Latin America and the Caribbean in 2024 [@OECD2026RSA; @OECD2026RSAP; @OECD2026RSLAC].
 
-**The mix of taxes matters for growth.** @Johansson2008 and @Arnold2011 rank taxes by their harm to long-run GDP per person: corporate income taxes first, then personal income taxes, then consumption taxes, with recurrent taxes on immovable property the least harmful. Later work finds that only the shift toward property taxes is robust [@Xing2012], which supports this part's emphasis on land. Capacity matters too: @Gaspar2016TaxCapacity find that growth jumps once tax revenue passes about 12¾ percent of GDP, and @BesleyPersson2014 trace low revenue in poor countries to weak state capacity and large informal sectors.
+**The mix of taxes matters for growth.** @Johansson2008 and @Arnold2011 rank taxes by their harm to long-run GDP per person: corporate income taxes first, then personal income taxes, then consumption taxes, with recurrent taxes on immovable property the least harmful. Later work finds that only the shift toward property taxes is robust [@Xing2012], which supports this paper's emphasis on land. Capacity matters too: @Gaspar2016TaxCapacity find that growth jumps once tax revenue passes about 12¾ percent of GDP, and @BesleyPersson2014 trace low revenue in poor countries to weak state capacity and large informal sectors.
 
 **The mix also matters for fairness and for the environment.** Taxes and transfers reduce income inequality, measured by the Gini coefficient, by about a third in advanced economies, though about three-quarters of that comes from transfers rather than from progressive taxes [@IMF2017FMInequality]. A tax that prices pollution changes what is produced and consumed. Many economists see a carbon tax as the main route on climate: the 2019 Economists' Statement on Carbon Dividends, first published with 45 signatories and now carrying more than 3,600, called it "the most cost-effective lever to reduce carbon emissions at the scale and speed that is necessary" [@CLC2019EconStatement].
 
-**This part asks what a good tax system looks like once theory is read against history and politics, and how to get there.** Its answer has two parts. Tax what cannot move and what does harm, rent and pollution, on bases that cannot leave, and keep the system simple and progressive. Then make the change without concentrated losers, with good communication and under international norms that reward a race to the top. This part builds on papers 2.1 [@StrettonWP21] and 2.2 in this series, which design a land and corporate rent tax and a land value capture code for cities, and on paper 1.1 on destination-based carbon pricing.
+**This paper asks what a good tax system looks like once theory is read against history and politics, who can collect it once borders are open, and how to get there.** Its answer has three parts. Tax rent and harm, on bases that cannot leave, and keep the system simple and progressive. Tax each base through the connection under which the government that levies the tax can collect it and gains by collecting it. And make the change so that no large group of households sees a cash loss on a known date, with an administration that is ready and a process that the next government has reason to keep.
+
+**The argument runs in three steps, and each depends on the one before.** @fig-argument sets them out. @sec-part1 reads four traditions in economics against optimal tax theory and the record of real tax systems, and ends with two problems that theory alone does not solve: avoidance and the transition. @sec-part2 takes avoidance. It states a test of which government can collect which tax and applies it to wealth, profit and carbon. @sec-part3 takes the transition, with a first catalogue of 584 attempts at reform. @sec-conclusions puts the three together and states what the evidence does not yet show.
+
+![The argument in three steps. Each step answers a problem that the step before leaves open.](2.Source/figures/whole/argument.png){#fig-argument width=100%}
+
+**The paper builds on earlier work in this series.** Papers 2.1 [@StrettonWP21] and 2.2 design a land and corporate rent tax and a land value capture code for cities, paper 1.1 sets out destination-based carbon pricing [@StrettonWP11], and the companion book *Plucked!* proposes a simplified tax and benefit system for the United Kingdom [@StrettonStyles2020]. What is added here is a single test for which taxes survive open borders, and a single frame for which reforms survive politics.
+
+{{< pagebreak >}}
+
+# What to tax: rent and harm, on bases that cannot leave {#sec-part1}
+
+::: {.keypoints}
+**Four traditions disagree about what to tax, and each gets one thing right.** Tax rent (the classical tradition), price harm (Pigou), spare reinvestment (the post-war Keynesians) and keep bases broad (the neoclassical tradition).
+
+**Land is the purest case for taxing rent.** Its value is created by others, its supply is fixed, and it is held mostly by the rich.
+
+**The rate a base can bear depends on two elasticities.** Nature sets the economic one and the tax code sets the avoidance one. Land and consumption at destination score low on both.
+
+**A great tax system taxes rent heavily, prices harm correctly, and is simple, unavoidable and progressive.** Avoidance and the politics of transition stand in the way.
+:::
 
 ## Four paradigms disagree about what to tax {#sec-p1-paradigms}
 
 **Each paradigm answers a different problem, and a good system borrows from all four.** @tbl-p1-paradigms sets them side by side.
 
 | Paradigm | Core idea | What to tax | Exemplar |
-|---|---|---|---|
+|:--|:--|:--|:--|
 | Neoclassical | Minimize distortion: low rates on a broad base | Broad income and consumption bases, few reliefs | US Tax Reform Act 1986; New Zealand's broad GST (1986) |
 | Classical: Ricardo, George | Rent is a surplus; taxing it changes no decision | Land and natural-resource rent | Pennsylvania split-rate cities; Norway's 78 percent petroleum tax |
 | Pigouvian | Price each harm at its marginal damage | Carbon, pollution, congestion | Sweden's carbon tax (1991); Stockholm congestion charge (2006) |
@@ -89,7 +145,7 @@ format:
 
 **The classical paradigm taxes rent, because rent is a surplus that a tax cannot shrink.** Ricardo showed that rent arises from differences in the quality of land [@Ricardo1817Principles]. @George1879Progress proposed a single tax on the value of land. @sec-p1-rent develops the argument.
 
-**The Pigouvian paradigm taxes harm.** @Pigou1920 argued that where private and social costs diverge, a tax or bounty can align them. A tax set at marginal damage corrects the harm and raises revenue at the same time. @sec-p1-carbon applies it to carbon.
+**The Pigouvian paradigm taxes harm.** @Pigou1920 argued that where private and social costs diverge, a tax or bounty can align them. A tax set at marginal damage corrects the harm and raises revenue at the same time. @sec-p1-instruments applies it to carbon.
 
 **The post-war Keynesian paradigm taxed unspent income heavily and spared reinvestment.** Its high statutory rates on top incomes, estates and corporate profit sat alongside fast write-offs for investment and capital controls that kept the base at home. @sec-p1-postwar examines whether it worked better.
 
@@ -97,7 +153,7 @@ format:
 
 **Rent is income above what is needed to keep an asset in use, and a tax on it changes no decision.** Ricardo defined the rent of land as "that portion of the produce of the earth, which is paid to the landlord for the use of the original and indestructible powers of the soil" [@Ricardo1817Principles, ch. 2]. With the same labor and capital applied to each plot, the best plots produce more than the worst plot in use, the margin. Competition sets wages and the return on capital at what they earn at the margin, so the surplus on better land goes to its owner as rent (@fig-p1-rent). A tax on that surplus leaves the margin, output and wages unchanged. Ricardo credited Malthus and West with the same discovery in 1815; Torrens published it that year too [@Pasinetti2015Rent].
 
-![The law of rent. Illustrative output on five plots of equal size worked with the same labor and capital. Wages and normal profit are set by output on the marginal plot (E); the surplus on better land is rent.](2.Source/figures/fig2-ricardian-rent.png){#fig-p1-rent width=90%}
+![The law of rent. Illustrative output on five plots of equal size worked with the same labor and capital. Wages and normal profit are set by output on the marginal plot (E); the surplus on better land is rent.](2.Source/figures/whole/rent.png){#fig-p1-rent width=100%}
 
 **The same logic covers every asset whose supply is fixed or whose return exceeds what it needs.** Location, minerals, radio spectrum, monopoly licenses and market power all earn rent. Adam Smith thought "ground-rents are a still more proper subject of taxation than the rent of houses", because a tax on them "would not raise the rents of houses" and would fall on owners who "enjoy a revenue which costs them neither labour nor care" [@Smith1776Wealth, Book V, ch. II]. Mill wrote that landlords "grow richer, as it were in their sleep, without working, risking, or economizing" [@Mill1848Principles, Book V, ch. II, §5]. Even Milton Friedman called the property tax on the unimproved value of land "the least bad tax" [@TimesHerald1978Friedman].
 
@@ -113,7 +169,7 @@ format:
 
 **After 1945 the United States taxed top incomes and corporate profit at rates that now seem impossible.** The top personal rate was 91 or 92 percent from 1951 to 1963 and about 70 percent until 1981, reaching 77 percent with the 1968–70 surcharge (@fig-p1-toprates). The corporate rate was 52 percent from 1952 to 1963 [@IRSSOI2021HistTable23; @TPC2024CorpTopRate]. The top estate tax rate was 77 percent from 1941 to 1976 [@Jacobson2007Estate]. Corporate tax raised 27.6 percent of federal receipts, 4.6 percent of GDP, in the 1950s, against 8.2 percent of receipts and 1.4 percent of GDP in fiscal 2018–25 [@OMB2026HistTables].
 
-![Statutory top US federal income tax rates, 1940–2025. Sources: IRS Statistics of Income, Historical Table 23; Taylor (2003); Tax Policy Center. Data in 2.Source/us_top_rates.csv.](2.Source/figures/fig1-us-top-rates.png){#fig-p1-toprates width=95%}
+![Statutory top US federal income tax rates, 1940–2025. Sources: IRS Statistics of Income, Historical Table 23; Taylor (2003); Tax Policy Center.](2.Source/figures/whole/top-rates.png){#fig-p1-toprates width=100%}
 
 **Few people paid the top rate.** The 91 percent bracket began at \$400,000 of taxable income for a married couple from 1948 to 1963, about \$4.8 million in 2025 dollars, and fewer than 500 returns paid it in 1962 [@IRSSOI2021HistTable23]. Overall caps held the effective maximum at 87 percent in 1954–63.
 
@@ -121,7 +177,7 @@ format:
 
 **A high rate combined with fast write-offs taxes rent, not investment.** @Brown1948 showed that a profits tax with immediate expensing of investment, and with losses refunded at the same rate, makes the state a silent partner that shares costs and returns equally. Such a tax does not change which investments pay, so it falls only on rent. "Neither adjustment taken alone is sufficient," Brown wrote. The post-war system was a rough version of this: high rates, generous deductions, and no refunds for losses.
 
-**Was it better? Growth was faster, but the evidence that taxes caused it is weak in both directions.** US labor productivity grew 2.80 percent a year in 1948–73, against 1.88 percent in 1973–2007 and 1.71 percent in 2007–24 [@BLS2026OPHNFB]. Across 18 OECD countries, cuts in top rates since 1960 were not followed by faster growth [@PikettySaezStantcheva2014Optimal], and a Congressional Research Service study found the same for the United States [@Hungerford2012Taxes]. Against this, @Gordon2016Rise credits the post-war boom to a wave of technology, not tax, and post-war catch-up and demography played their part. @MertensMontielOlea2018Marginal find that cuts in marginal rates raise output in the short run.
+**Growth was faster under the post-war system, but the evidence that taxes caused it is weak in both directions.** US labor productivity grew 2.80 percent a year in 1948–73, against 1.88 percent in 1973–2007 and 1.71 percent in 2007–24 [@BLS2026OPHNFB]. Across 18 OECD countries, cuts in top rates since 1960 were not followed by faster growth [@PikettySaezStantcheva2014Optimal], and a Congressional Research Service study found the same for the United States [@Hungerford2012Taxes]. Against this, @Gordon2016Rise credits the post-war boom to a wave of technology, not tax, and post-war catch-up and demography played their part. @MertensMontielOlea2018Marginal find that cuts in marginal rates raise output in the short run.
 
 **How much the rich actually paid is disputed.** @SaezZucman2019Triumph estimate that the 400 richest Americans paid 70.2 percent of their income in tax in 1950 and 23.0 percent in 2018. @AutenSplinter2024Income find that the average federal rate of the top 1 percent has stayed at about 38–42 percent since 1960, because few paid the statutory top rates.
 
@@ -131,9 +187,9 @@ format:
 
 **Ramsey's rule says that to raise revenue at least cost, tax goods in inverse proportion to how much they respond.** @Ramsey1927 wrote at Pigou's suggestion. His general result is that taxes should reduce the compensated demand for every good in the same proportion. With independent demands and perfectly elastic supply this becomes the inverse elasticity rule:
 
-*t*~i~ / (1 + *t*~i~) = θ / *ε*~i~
+$$\frac{t_i}{1+t_i} = \frac{\theta}{\varepsilon_i}$$
 
-where *t*~i~ is the tax on good *i*, *ε*~i~ its price elasticity of demand and θ a constant common to all goods. Ramsey's own formula also includes supply elasticities. @CorlettHague1953Complementarity added that goods used with leisure should be taxed more heavily.
+where $t_i$ is the tax on good $i$, $\varepsilon_i$ its price elasticity of demand and $\theta$ a constant common to all goods. Ramsey's own formula also includes supply elasticities. @CorlettHague1953Complementarity added that goods used with leisure should be taxed more heavily.
 
 **The rule has an equity problem, and land escapes it.** Necessities have the lowest elasticities, so the rule taxes the poor most. @Diamond1975ManyPerson added weights for equity. The real-world reading is to look for bases with near-zero elasticity that do not fall on the poor. Land is the limiting case: its supply elasticity is zero and, with an allowance, it falls on the rich.
 
@@ -141,9 +197,9 @@ where *t*~i~ is the tax on good *i*, *ε*~i~ its price elasticity of demand and 
 
 **The modern form of Mirrlees's model puts the revenue-maximizing top rate at 70–80 percent.** The rate is
 
-*τ*\* = 1 / (1 + *a* · *e*)
+$$\tau^{*} = \frac{1}{1 + a\,e}$$
 
-where *a* is the Pareto parameter of the top of the income distribution, about 1.5 in the United States, and *e* is the elasticity of taxable income [@Saez2001Using]. With *e* = 0.25 and *a* = 1.5 the rate is 73 percent [@DiamondSaez2011Case]. If part of top pay is bargaining over rents rather than effort, the rate rises to 83 percent [@PikettySaezStantcheva2014Optimal]. The Mirrlees Review drew the practical lessons: judge progressivity across the system as a whole, exempt the normal return to saving, tax rent, and tax land and carbon [@Mirrlees2011].
+where $a$ is the Pareto parameter of the top of the income distribution, about 1.5 in the United States, and $e$ is the elasticity of taxable income [@Saez2001Using]. With $e = 0.25$ and $a = 1.5$ the rate is 73 percent [@DiamondSaez2011Case]. If part of top pay is bargaining over rents rather than effort, the rate rises to 83 percent [@PikettySaezStantcheva2014Optimal]. The Mirrlees Review drew the practical lessons: judge progressivity across the system as a whole, exempt the normal return to saving, tax rent, and tax land and carbon [@Mirrlees2011].
 
 **Kalecki showed that who bears a tax depends on how the revenue is spent.** In "A Theory of Commodity, Income and Capital Taxation" [@Kalecki1937], the government spends what it raises. A tax on wage goods raises prices and cuts real wages. A tax on profits, spent by the state, raises gross profits by about the amount of the tax, so net profits fall little and employment rises; in his 1971 revision they are unchanged. But a profits tax lowers the net return on new investment. A tax on capital falls on all wealth, invested or held as cash, so it does not change the incentive to invest. Kalecki called it "perhaps the best way to stimulate business and reduce unemployment" [@Kalecki1990CollectedWorksI, 325]. These are short-run results under strong assumptions: spare capacity and investment fixed within the period.
 
@@ -159,10 +215,10 @@ where *a* is the Pareto parameter of the top of the income distribution, about 1
 
 **Migration responses are large only for foreigners.** Footballers and inventors respond strongly to tax when choosing where to live abroad, with elasticities around 1, but residents barely move [@KlevenLandaisSaezSchultz2014Migration; @AkcigitBaslandzeStantcheva2016Taxation]. Mobility caps the rates on the internationally footloose, not on most taxpayers.
 
-**Land and consumption at destination score low on both kinds of elasticity.** @tbl-p1-elasticities ranks the main bases. The ranking is qualitative and draws on the literature cited in this part.
+**Land and consumption at destination score low on both kinds of elasticity.** @tbl-p1-elasticities ranks the main bases, and @fig-p1-map shows the same ranking as a map. The ranking is qualitative and draws on the literature cited in this section.
 
 | Base | Economic elasticity | Avoidance elasticity | Verdict |
-|---|---|---|---|
+|:--|:--|:--|:--|
 | Land value | Zero: supply is fixed | Low: land cannot move or hide; valuation is the weak point | Tax heavily |
 | Natural-resource rent | Low, if the base is rent | Medium: transfer pricing | Tax heavily (Norway) |
 | Consumption at destination | Low to medium | Low: buyers rarely move; VAT is self-enforcing | Main broad base |
@@ -172,6 +228,8 @@ where *a* is the Pareto parameter of the top of the income distribution, about 1
 | Mobile financial wealth | Medium | Very high without cooperation | Needs international norms |
 
 : Economic and avoidance elasticities of the main tax bases. Author's qualitative ranking {#tbl-p1-elasticities}
+
+![The main tax bases by economic and avoidance elasticity. Bases in the shaded band are hard to avoid and can carry high rates. Author's qualitative ranking, as in @tbl-p1-elasticities.](2.Source/figures/whole/elasticity-map.png){#fig-p1-map width=100%}
 
 ## The instruments {#sec-p1-instruments}
 
@@ -203,10 +261,10 @@ where *a* is the Pareto parameter of the top of the income distribution, about 1
 
 ### Adam Smith's maxims, restated {.unnumbered}
 
-**Adam Smith's four maxims still hold, and a modern list adds three more.** Smith asked that taxes be equal, "in proportion to their respective abilities"; certain, "and not arbitrary"; convenient in time and manner; and economical, taking out of people's pockets "as little as possible over and above what it brings into the public treasury" [@Smith1776Wealth, Book V, ch. II, Part II]. The OECD's framework for electronic commerce restated them as neutrality, efficiency, certainty and simplicity, effectiveness and fairness, and flexibility [@OECD1998Ottawa]. @tbl-p1-maxims adds what the theory in this part implies.
+**Adam Smith's four maxims still hold, and a modern list adds three more.** Smith asked that taxes be equal, "in proportion to their respective abilities"; certain, "and not arbitrary"; convenient in time and manner; and economical, taking out of people's pockets "as little as possible over and above what it brings into the public treasury" [@Smith1776Wealth, Book V, ch. II, Part II]. The OECD's framework for electronic commerce restated them as neutrality, efficiency, certainty and simplicity, effectiveness and fairness, and flexibility [@OECD1998Ottawa]. @tbl-p1-maxims adds what the theory in this section implies.
 
 | Smith (1776) | Modern version | What it implies |
-|---|---|---|
+|:--|:--|:--|
 | Equality | Fairness over the system as a whole | Tax rent and top incomes; judge the whole system |
 | Certainty | Simple, stable rules | Few bases and reliefs; legislated rate paths |
 | Convenience | Low compliance cost | Withholding, VAT, pre-filled returns |
@@ -241,74 +299,56 @@ where *a* is the Pareto parameter of the top of the income distribution, about 1
 
 **The second problem is the transition, whose losers are concentrated.** A new land tax lowers land prices once and hits today's owners, who know who they are, while the winners are diffuse. Visible new taxes fail, as the carbon tax record shows. Slow swaps work better: the Australian Capital Territory has been replacing stamp duty with land-based general rates over 20 years since 2012, and from 1 July 2026 abolished stamp duty for first home buyers [@ACTTreasury2012TaxReform; @GrantThornton2026ACT]. New South Wales tried an opt-in land tax for first home buyers in 2023 and closed it after six months.
 
-**Internationally, the aim is neither full cooperation nor tax nationalism, but norms that make a race to the top pay.** Full cooperation is unattainable and full nationalism leads to a race to the bottom. Between them lie norms that change the payoffs. Floors work: the OECD's two-pillar agreement of October 2021 set a 15 percent global minimum tax [@OECD2021TwoPillar], though the G7 agreed in June 2025 to exclude US-parented groups [@G72025]. Destination bases work, because a tax at destination cannot be undercut by a neighbor's rate. Clubs and border adjustments work: the EU's carbon border adjustment mechanism, definitive from 1 January 2026, charges imports for their carbon, and countries that price carbon at home keep the revenue [@EUTaxudCBAM2026; @Nordhaus2015]. Large markets also pull others up: the California effect [@Vogel1995] and the Brussels effect [@Bradford2020] show that firms adopt a large market's standards to sell to it. @Rodrik2011 frames the underlying trilemma of global integration, national sovereignty and democratic politics.
+## A first answer to each problem {#sec-p1-fix}
 
-## How to fix it {#sec-p1-fix}
+**Against avoidance, theory's first answer is to tax what cannot leave, with a simplified system.** Three parts do most of the work. First, land and property: a land value tax above a household allowance, plus capture of the uplift that planning and infrastructure create [@StrettonWP21]. Second, profit at destination: a consumption-based cash-flow tax on profit with investment expensed, so that only rent is taxed and it cannot be shifted by booking profit elsewhere [@ADKV2017]. Third, externalities: carbon and other harms priced upstream, at few points of collection, with border adjustment. Income from labor stays taxed progressively, with the normal return to saving exempt. @sec-part2 turns this answer into a test of which government can collect which tax.
 
-**Against avoidance, tax what cannot leave, with a simplified system.** Four parts do most of the work. First, land and property: a land value tax above a household allowance, plus capture of the uplift that planning and infrastructure create [@StrettonWP21]. Second, profit at destination: a consumption-based cash-flow tax on profit with investment expensed, so that only rent is taxed and it cannot be shifted by booking profit elsewhere [@ADKV2017]. Third, externalities: carbon and other harms priced upstream, at few points of collection, with border adjustment. Fourth, norms: floors and destination rules that reward a race to the top. Income from labor stays taxed progressively, with the normal return to saving exempt.
+**Internationally, the aim is neither full cooperation nor tax nationalism, but norms that make a race to the top pay.** Full cooperation is unattainable and full nationalism leads to a race to the bottom. Between them lie norms that change the payoffs: floors such as the 15 percent minimum tax agreed in October 2021 [@OECD2021TwoPillar], destination bases that a neighbor's rate cannot undercut, and border adjustments such as the European Union's for carbon [@EUTaxudCBAM2026; @Nordhaus2015]. Large markets also pull others up: the California effect [@Vogel1995] and the Brussels effect [@Bradford2020] show that firms adopt a large market's standards to sell to it. @Rodrik2011 frames the underlying trilemma of global integration, national sovereignty and democratic politics. @sec-p2-worked reviews which of these rules spread after 2010, and why.
 
-**Against the politics of transition, adopt the simplified approach without concentrated losers and with good communication.** Swap bad taxes for good ones rather than adding new ones: land tax for stamp duty and business rates, a destination cash-flow tax for the corporate income tax. Phase changes in slowly, defer payment for owners who are rich in assets but poor in cash, and use allowances so that ordinary homes pay nothing. Return the money visibly, as dividends or lower taxes on work; Switzerland refunds its CO2 levy per person [@FOEN2026Levy]. Let people experience a reform before they vote on it: Stockholm's congestion charge was trialed for seven months in 2006, won a referendum with 53 percent, and had the support of 72 percent of residents by 2013 [@Eliasson2014CTS]. And set principles before the payers are known: liability for harm, and legislated rate paths.
+**Against the politics of transition, the standard advice is to avoid concentrated losers and to communicate well.** Swap bad taxes for good ones rather than adding new ones: land tax for stamp duty and business rates, a destination cash-flow tax for the corporate income tax. Phase changes in slowly, defer payment for owners who are rich in assets but poor in cash, and use allowances so that ordinary homes pay nothing. Return the money visibly, as dividends or lower taxes on work; Switzerland refunds its CO2 levy per person [@FOEN2026Levy]. Let people experience a reform before they vote on it: Stockholm's congestion charge was trialed for seven months in 2006, won a referendum with 53 percent, and had the support of 72 percent of residents by 2013 [@Eliasson2014CTS]. And set principles before the payers are known: liability for harm, and legislated rate paths. @sec-part3 checks this advice against 584 attempts at reform and finds it incomplete. Protection for losers and experience of a reform hold up; swaps and dividends protect a reform less than the advice claims.
 
-**The two fixes support each other.** A simpler system has fewer reliefs to defend and fewer places to hide income. A system that cannot be avoided can charge higher rates on rent and harm and lower rates on work and investment, which is how it can leave few people worse off.
+{{< pagebreak >}}
 
-## Limits and next steps {.unnumbered}
+# Who can collect it: a government that is able and willing {#sec-part2}
 
-**Several parts of the argument rest on judgment rather than measurement.** The ranking of elasticities in @tbl-p1-elasticities is qualitative. The effect of the post-war tax system on growth cannot be separated from technology and catch-up. Land valuation remains the practical weak point of land taxes, and Singapore's model rested on land acquisition that most democracies would not accept. The next steps are to estimate the revenue of the simplified system for a few countries, building on paper 2.1, and to set out a transition path with its winners and losers by group.
+::: {.keypoints}
+**A tax works where the government that levies it is able to collect it and gains by collecting it.** Most failures of modern taxation fail one of the two tests.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+**The avoidance elasticity belongs to a government and a connection, and the connection is a choice.** The same house leaves a tax on residents when its owner moves abroad, and stays in a tax on property.
 
-# Who can collect it (avoidance and the basis of tax) {#sec-part2}
+**For wealth the test leads to a reverse wealth tax.** Assets are taxed where they sit, land first, and each resident has a large allowance, so that leaving raises the bill.
 
-## Summary of Part 2 {.unnumbered}
-
-**A tax works where the government that levies it is able to collect it and gains by collecting it.** A government is able when the base cannot leave or hide from it: a plot of land, a customer, a mineral deposit. It is willing when it keeps the revenue, does not lose the base to a rival, and the people who decide gain from the tax. Most failures of modern taxation fail one of the two tests. A country that taxes the worldwide wealth of residents who can leave is willing and unable. A haven that books another country's profit is able and unwilling.
-
-**The avoidance elasticity belongs to a government and a connection, and the connection is a choice.** The rate that raises most revenue is 1/(1 + *e*), where *e* adds the real response, avoidance at home and exit. The last two depend on design. The same house in London has a high elasticity under a tax on its owner's worldwide wealth and none under a tax on property where it sits. There are three connections: where the owner lives, where the asset sits or the profit is made, and where the buyer is. @tbl-p2-match matches each base to the connection under which both tests are met.
-
-**For wealth the test leads to a reverse wealth tax.** Tax the assets that sit in the country, land first, whoever owns them. Give each resident a large allowance, for illustration \$1 million, and give an owner abroad none. Leaving then raises the bill, where under a standard wealth tax it removes it. The allowance has to be claimed, so owners disclose themselves. Each part exists somewhere: the US estate tax exempts \$15 million for residents and \$60,000 for non-residents. The combination does not, and it is not costed here.
-
-**What has spread since 2010 is unilateral cooperation.** One large jurisdiction applies a rule to its own customers, banks or land, and builds in relief for the same tax paid at home, so that other governments gain by collecting it themselves. The rule says: if you do not tax this, I will. VAT at destination reached about 175 countries without a treaty. A US threat of 2010 led to the exchange of data on 171 million accounts in 2024. The minimum tax led Ireland, Switzerland, Singapore and Bermuda to raise their own rates. In each case a norm followed the rule, and jurisdictions began to compete to comply. What failed asked for consent: the reallocation of profit, the financial transaction tax and the charge on shipping fuel.
-
-**The European Union is best placed to start such rules, and its power is that of a market.** It has about 450 million consumers, one law for 27 states and a Commission that made Ireland collect €14 billion from Apple. It is strongest where the connection is the customer. Its limits are unanimity on tax and the ground it gave to the United States in 2025 and 2026.
-
-**Climate policy has the same structure.** A carbon price at origin is a source tax on a mobile base. The border carbon adjustment applies to carbon the rule that the minimum tax applies to profit, and an exporter's best reply is to price carbon at home. The United Kingdom has linked its system to the Union's, and Türkiye, China and Vietnam have widened theirs. The measured effect is small so far, and the first payment is due in 2027.
-
-**The limits are stated in @sec-p2-limits.** Measured exit is smaller than feared: Norway lost about 2 percent of its wealth tax revenue to leavers. Destination moves revenue toward consuming countries. Only large markets can start such rules, and the largest has exempted itself from two of them. Much of the recent evidence is new and only partly verified.
+**What has spread since 2010 is unilateral cooperation.** One large jurisdiction applies a rule alone, and others gain by copying it. The European Union is best placed to start such rules, and climate policy has the same structure.
+:::
 
 ## Avoidance is a question of who taxes what {#sec-p2-question}
 
-**Part 1 ended with two problems, and this part takes the first.** Part 1 concluded that a good tax system taxes rent heavily, prices harm at its damage, and is simple and progressive. It named two obstacles. The first is avoidance: since capital was freed to move, in the United Kingdom in 1979 and across the European Community by 1990, the rate a country can charge has depended on how easily the base can leave. The second is the politics of transition, which Part 3 takes up. This part asks what a tax system has to look like if it is to survive open borders.
-
-**Its claim is that a tax works only where the government that levies it is both able to collect it and better off for collecting it.** A government is able when the base cannot leave or hide from it. It is willing when it keeps the revenue and does not hand the base to a rival by taxing it. Most failures of modern taxation fail one of the two tests. A country that taxes the worldwide wealth of its residents is willing and unable, because the residents can leave. A haven that books another country's profit is able and unwilling, because the low rate is its business. Where both tests are met, governments charge 20 percent on consumption and take 78 percent of petroleum profit, year after year.
+**A tax works only where the government that levies it is both able to collect it and better off for collecting it.** A government is able when the base cannot leave or hide from it. It is willing when it keeps the revenue and does not hand the base to a rival by taxing it. Most failures of modern taxation fail one of the two tests. A country that taxes the worldwide wealth of its residents is willing and unable, because the residents can leave. A haven that books another country's profit is able and unwilling, because the low rate is its business. Where both tests are met, governments charge 20 percent on consumption and take 78 percent of petroleum profit, year after year.
 
 **The "basis of tax" has two meanings, and the second now matters more.** The base is the thing taxed: income, wealth, land, sales or carbon. The basis is the connection that gives one government the claim to tax it. There are three: the place where the owner lives (residence), the place where the asset sits or the profit is produced (source), and the place where the buyer is (destination). Textbook optimal tax theory chooses bases and rates for one government in a closed economy. Since capital was liberalized, the choice of connection has decided what can be taxed at all.
 
-**This part makes the argument in five steps.** It shows that the avoidance elasticity belongs to a government and a connection, and not to a base (@sec-p2-elasticity). It states the two tests and shows that the choice of connection decides which game governments play against each other (@sec-p2-test and @sec-p2-connections). It applies the tests to wealth and arrives at a reverse wealth tax: tax assets that sit in the country, land first, whoever owns them, and give each resident a large allowance (@sec-p2-reverse). It reviews what has worked since 2010, which is a short list of rules that one large jurisdiction applied alone and that others gained by copying, with the European Union as the main actor (@sec-p2-worked and @sec-p2-eu). And it shows that climate policy has the same structure, with the carbon border adjustment as the counterpart of the destination-based tax (@sec-p2-climate).
-
-**The parts are not new; the single test is.** The assignment of taxes to the level of government that cannot lose the base goes back to @Musgrave1983 and @Oates1972. The theory of tax competition explains why rates on mobile bases fall [@ZodrowMieszkowski1986; @Wilson1986; @KeenKonrad2013]. The case for taxing profit at destination is made by @ADKV2017 and @Devereux2021, the logic of a minimum tax by @Johannesen2022 and @HebousKeen2023, and the logic of climate clubs by @Nordhaus2015. This part puts land, consumption, profit, wealth and carbon under one test. It also joins three designs that earlier work in this series proposed separately: land taxed above a household allowance [@StrettonWP21], a residency allowance in the companion book *Plucked!* [@StrettonStyles2020], and carbon priced at destination [@StrettonWP11; @CFPB13; @CFPB14].
+**The parts are not new; the single test is.** The assignment of taxes to the level of government that cannot lose the base goes back to @Musgrave1983 and @Oates1972. The theory of tax competition explains why rates on mobile bases fall [@ZodrowMieszkowski1986; @Wilson1986; @KeenKonrad2013]. The case for taxing profit at destination is made by @ADKV2017 and @Devereux2021, the logic of a minimum tax by @Johannesen2022 and @HebousKeen2023, and the logic of climate clubs by @Nordhaus2015. This section puts land, consumption, profit, wealth and carbon under one test. It also joins three designs that earlier work in this series proposed separately: land taxed above a household allowance [@StrettonWP21], a residency allowance in the companion book *Plucked!* [@StrettonStyles2020], and carbon priced at destination [@StrettonWP11; @CFPB13; @CFPB14].
 
 ## The avoidance elasticity belongs to a government, not to a base {#sec-p2-elasticity}
 
-**An elasticity is always measured against one government's rate.** Part 1 separated two responses to a tax. The economic elasticity measures how much people change what they do: work, save, build, buy and pollute. The avoidance elasticity measures how much the reported base moves without real change. For a government that wants revenue, the two add, and a third term has to be separated from them: the base that leaves for another government's territory. If the taxed base responds to the share that the taxpayer keeps with an elasticity *e*, the rate that raises most revenue is
+**An elasticity is always measured against one government's rate.** @sec-p1-elasticity separated two responses to a tax. The economic elasticity measures how much people change what they do: work, save, build, buy and pollute. The avoidance elasticity measures how much the reported base moves without real change. For a government that wants revenue, the two add, and a third term has to be separated from them: the base that leaves for another government's territory. If the taxed base responds to the share that the taxpayer keeps with an elasticity $e$, the rate that raises most revenue is
 
-> *t*\* = 1 / (1 + *e*), where *e* = *e*~R~ + *e*~A~ + *e*~X~.
+$$t^{*} = \frac{1}{1+e}, \qquad \text{where } e = e_R + e_A + e_X .$$
 
-Here *e*~R~ is the real response, *e*~A~ is avoidance within the country (relabeling, retiming and hiding), and *e*~X~ is exit: the owner, the asset or the booked profit moves to where this government cannot reach it. The three add because the base that a government finally taxes is the product of what exists, the share of it that is reported, and the share that stays within reach. With *e* = 0.25 the revenue-maximizing rate is 80 percent; with *e* = 1 it is 50 percent; with *e* = 4 it is 20 percent. For top incomes the same formula holds with *e* multiplied by the thinness of the top tail [@Saez2001Using].
+Here $e_R$ is the real response, $e_A$ is avoidance within the country (relabeling, retiming and hiding), and $e_X$ is exit: the owner, the asset or the booked profit moves to where this government cannot reach it. The three add because the base that a government finally taxes is the product of what exists, the share of it that is reported, and the share that stays within reach. With $e = 0.25$ the revenue-maximizing rate is 80 percent; with $e = 1$ it is 50 percent; with $e = 4$ it is 20 percent. For top incomes the same formula holds with $e$ multiplied by the thinness of the top tail [@Saez2001Using].
 
 **The first term is set by nature, and the other two by the choice of base and connection.** @Slemrod2002 showed that the avoidance term is a policy instrument: a broader base and better enforcement lower it, and the best rate rises as they do. @PikettySaezStantcheva2014Optimal took the point further: once the channel is closed, avoidance is irrelevant to the best rate. The exit term depends in the same way on the connection the government uses. Take a house in London. Under a wealth tax on residents, the house leaves the base when its owner moves to Monaco. Under a tax on property where it sits, the house stays in the base whoever owns it and wherever they live. The asset and the owner's behavior are the same; the elasticity that the Treasury faces is different.
 
-**For land taxed where it sits, all three terms are close to zero.** The supply of land is fixed, so there is no real response. Land cannot be relabeled as something else or moved to a filing cabinet in another country, so avoidance is confined to disputes about valuation. And it cannot leave. The formula then puts no limit on the rate. The limit on land taxes is political, which is the subject of Part 3.
+**For land taxed where it sits, all three terms are close to zero.** The supply of land is fixed, so there is no real response. Land cannot be relabeled as something else or moved to a filing cabinet in another country, so avoidance is confined to disputes about valuation. And it cannot leave. The formula then puts no limit on the rate. The limit on land taxes is political, which is the subject of @sec-part3.
 
-**What leaves one government's base arrives in another's, and that is why the second government is unwilling.** The theory of tax competition starts here. A government that raises its rate on a mobile base ignores the gain to the governments that receive what leaves, so in equilibrium rates on mobile bases are too low [@ZodrowMieszkowski1986; @Wilson1986; @KeenKonrad2013]. Small countries gain most from undercutting, because the base they can attract is large relative to the base they already have [@KanburKeen1993]. Tax havens are small and well governed, as that theory predicts [@DharmapalaHines2009]. Seen from the haven, the same elasticity appears on the other side of the ledger: the profit booked there is so sensitive to the haven's own rate that the rate which raises most revenue for the haven is very low. An unwilling government is one that faces a high *e*~X~ in its own favor.
+**What leaves one government's base arrives in another's, and that is why the second government is unwilling.** The theory of tax competition starts here. A government that raises its rate on a mobile base ignores the gain to the governments that receive what leaves, so in equilibrium rates on mobile bases are too low [@ZodrowMieszkowski1986; @Wilson1986; @KeenKonrad2013]. Small countries gain most from undercutting, because the base they can attract is large relative to the base they already have [@KanburKeen1993]. Tax havens are small and well governed, as that theory predicts [@DharmapalaHines2009]. Seen from the haven, the same elasticity appears on the other side of the ledger: the profit booked there is so sensitive to the haven's own rate that the rate which raises most revenue for the haven is very low. An unwilling government is one that faces a high $e_X$ in its own favor.
 
 **The studies of wealth taxes show the two avoidable terms doing most of the work.** Across Swiss cantons, a cut of one point in the wealth tax rate raises reported wealth by at least 43 percent after six years. About a quarter of that is taxpayers moving between cantons and about a fifth is house prices; saving explains little, and the authors read much of the rest as wealth that had not been reported [@Brulhart2022Wealth]. In Sweden the response was in what people reported and not in what they saved [@Seim2017Wealth]. In Colombia about two-fifths of the richest 0.01 percent evade the wealth tax and hide about a third of their wealth offshore [@LondonoVelez2021Enforcing]. A review for the United Kingdom's Wealth Tax Commission finds that estimates differ by a factor of 800 and that the design of the tax explains most of the difference: the response is large where values are self-reported and exemptions are many [@Advani2021Behavioural]. The elasticity of a wealth tax is therefore mostly a property of how and by whom it is levied.
 
-**@tbl-p2-terms sets out the three terms for the main bases under each connection.** It extends the ranking in Part 1 by adding who does the taxing. The entries are qualitative and draw on the literature cited in this part and in Part 1.
+**@tbl-p2-terms sets out the three terms for the main bases under each connection.** It extends the ranking in @tbl-p1-elasticities by adding who does the taxing. The entries are qualitative and draw on the literature cited in this part and in Part 1.
 
 | Base, and the connection used | Real response | Avoidance at home | Exit | Where the base goes |
-|--------------------------|----------------|--------------------|--------------|----------------|
+|:-------------------------|:---------------|:-------------------|:-------------|:---------------|
 | Land, taxed where it sits | None: supply is fixed | Low: valuation disputes | None | Nowhere |
 | Natural-resource rent, taxed at source | Low, if the base is rent | Medium: transfer prices | None | Nowhere |
 | Consumption, taxed where the buyer is | Low to medium | Low: the VAT chain checks itself | Low: cross-border shopping | Neighbors, a little |
@@ -326,12 +366,12 @@ Here *e*~R~ is the real response, *e*~A~ is avoidance within the country (relabe
 
 **A government is able to tax a base when three things hold.** The base is tied to its territory: a plot of land, a mineral deposit, a building, a customer. The government can see the base without relying on the owner's word, through a land registry or a report from a third party such as an employer, a bank or a customs post; third-party reporting is the main reason modern states can raise as much as they do [@KlevenKreinerSaez2016]. And it can enforce payment without the owner's cooperation: a charge on the land itself, a sum withheld by a local payer, or the refusal of access to its market.
 
-**A government is willing when three other things hold.** The revenue comes to it and not to another treasury. Taxing the base does not send the base to a rival. And the people who decide gain from the tax: resident voters who are mostly spared, a finance ministry that wants the money, or a local council that keeps it. The third condition is where this part meets Part 3, which found that the same charge lived or died by who collected it and that a tax lasted where a ministry or a lower tier of government had a stake in the revenue.
+**A government is willing when three other things hold.** The revenue comes to it and not to another treasury. Taxing the base does not send the base to a rival. And the people who decide gain from the tax: resident voters who are mostly spared, a finance ministry that wants the money, or a local council that keeps it. The third condition anticipates a finding of @sec-part3: the same charge lived or died by who collected it, and a tax lasted where a ministry or a lower tier of government had a stake in the revenue.
 
 **@tbl-p2-cases sorts familiar taxes by the two tests.** The examples are documented in the sections that follow.
 
 | | Willing | Unwilling |
-|----------------|-----------------------------------------------|-----------------------------------------------|
+|:---------------|:----------------------------------------------|:----------------------------------------------|
 | **Able** | Land taxed by the jurisdiction where it lies. VAT charged where the buyer is. Norway's 78 percent tax on petroleum profit. Fuel duty at the pump. | Ireland, ordered by the European Commission to collect €13 billion from Apple, went to court to avoid receiving it. The United Kingdom chose from 1799 to 2025 not to tax the foreign income of residents with a foreign domicile. England still taxes homes on 1991 values. |
 | **Unable** | A country taxing the worldwide wealth of residents who can leave. A country taxing at source the profit that a multinational books elsewhere. | Fuel for international shipping and aviation. Offshore accounts before automatic exchange of information began in 2017. |
 
@@ -343,13 +383,13 @@ Here *e*~R~ is the real response, *e*~A~ is avoidance within the country (relabe
 
 **@fig-p2-floor shows the reversal for a low-tax jurisdiction.** Without the rule, the profit booked in the jurisdiction falls steeply as its rate rises, and its revenue peaks at a rate of 5 percent. With a rule under which other countries collect any shortfall below 15 percent, a company pays 15 percent wherever it books its profit. The amount booked no longer depends on the jurisdiction's own rate below that level, so its revenue rises in step with its rate and peaks at 15 percent. The jurisdiction earns less than it did before the rule existed, which is why it would not have agreed to the rule in advance. Once the rule exists, it adopts the higher rate. @Johannesen2022 and @HebousKeen2023 derive this result for the global minimum tax, and Hebous and Keen show that a minimum set within a certain range can leave even the low-tax country better off.
 
-![A rule that collects the shortfall elsewhere moves a low-tax jurisdiction's best rate to the floor. Stylized: booked profit falls by about 18 percent for each point of the jurisdiction's own rate (a semi-elasticity of 20); with the rule, a company pays the higher of that rate and 15 percent wherever it books. Source: author's calculation, `../2.5.BasisOfTax/2.Source/make_figures.py`.](../2.5.BasisOfTax/2.Source/figures/fig1-floor.png){#fig-p2-floor width=92%}
+![A rule that collects the shortfall elsewhere moves a low-tax jurisdiction's best rate to the floor. Stylized: booked profit falls by about 18 percent for each point of the jurisdiction's own rate (a semi-elasticity of 20); with the rule, a company pays the higher of that rate and 15 percent wherever it books. Source: author's calculation.](2.Source/figures/whole/floor.png){#fig-p2-floor width=100%}
 
 **Competition between governments is worth keeping where it disciplines them, and the test keeps it there.** One tradition holds that the mobility of the base protects citizens from a state that would otherwise tax too much [@Tiebout1956; @BrennanBuchanan1980]. The argument is strongest for local taxes that pay for local services, where residents can compare what they pay with what they get, and where the value of their homes rises with good government [@Fischel2001]. It is weakest for redistribution and for global harms, where competition removes the tax without improving any service. Under the test, governments still compete for residents and for real activity. They stop competing for entries in a ledger.
 
 ## Three connections, and what each can carry {#sec-p2-connections}
 
-**Residence can carry the wages of ordinary people and little else at the top.** Most people do not move country for tax. Part 1 reported that migration responds strongly to tax only among the internationally footloose: foreign footballers and star inventors, with elasticities near 1 [@KlevenLandaisSaezSchultz2014Migration; @AkcigitBaslandzeStantcheva2016Taxation]. Residence is therefore a sound connection for income tax on employment, and it is the natural connection for allowances and benefits. It fails where the taxpayer is rich, mobile and owns assets that have no location.
+**Residence can carry the wages of ordinary people and little else at the top.** Most people do not move country for tax. @sec-p1-elasticity reported that migration responds strongly to tax only among the internationally footloose: foreign footballers and star inventors, with elasticities near 1 [@KlevenLandaisSaezSchultz2014Migration; @AkcigitBaslandzeStantcheva2016Taxation]. Residence is therefore a sound connection for income tax on employment, and it is the natural connection for allowances and benefits. It fails where the taxpayer is rich, mobile and owns assets that have no location.
 
 **Measured exit is smaller than the public debate suggests, and the fear of it still decides policy.** In Scandinavia a rise of one point in the top wealth tax rate lowers the stock of wealthy taxpayers by about 2 percent [@Jakobsen2024Migration]. Norway raised its rates in 2022. The number of residents with more than NOK 10 million who left more than doubled, to 261 in 2022 and 254 in 2023 [@Reuters2025Norway]. One study puts the departures caused by the reforms at no more than 100 people and the revenue lost at about 2 percent of a yield that rose by 71.5 percent between 2021 and 2024 [@Ring2026Norway]. Norway then taxed unrealized gains on departure. A residence tax can therefore raise money when the state is prepared to follow the leaver. Few are. Most of the countries that had a wealth tax in 1990 have repealed it (@sec-p2-reverse), and press reports say the United Kingdom considered and dropped a charge on leavers in 2025 [@IntAdviser2025Exit].
 
@@ -362,7 +402,7 @@ Here *e*~R~ is the real response, *e*~A~ is avoidance within the country (relabe
 **The rule that follows is to match each base to the connection under which its government passes both tests.** @tbl-p2-match does this for the bases of a modern tax system.
 
 | Base | Connection that passes both tests | Instrument | Who collects, and why it is willing |
-|-----------------|------------------------|--------------------------|------------------------------------|
+|:----------------|:-----------------------|:-------------------------|:-----------------------------------|
 | Land and natural resources | Source: where the asset sits | Land value tax; resource rent tax | The country or locality where it lies. It keeps the revenue and the base cannot move |
 | Wealth | Source for what has a place; nothing direct for what has none | Reverse wealth tax (@sec-p2-reverse) | The country where the asset sits. Its resident voters are mostly spared |
 | Consumption | Destination | VAT | The country of the buyer. Its exporters are not disadvantaged |
@@ -376,35 +416,35 @@ Here *e*~R~ is the real response, *e*~A~ is avoidance within the country (relabe
 
 **A standard wealth tax uses the one connection that fails for wealth.** It taxes residents on their net wealth worldwide, above a threshold. A resident who leaves takes the whole base with him, apart from any local property. The tax therefore pays the richest residents to go, and it gives the foreign owner of a house an advantage over the neighbor who lives in the country and pays tax there. The number of OECD countries with a net wealth tax fell from 12 in 1990 to 4 in 2017 [@OECD2018Wealth].
 
-**The reverse wealth tax turns the design round in two ways.** First, the base is the assets that sit in the country, taxed whoever owns them and wherever the owner lives. Land comes first, because it passes every test in @tbl-p2-terms; buildings, mineral rights and other property with a fixed place can follow. Second, every adult who is resident receives a large allowance against the tax, for illustration \$1 million. A non-resident owner receives none. The annual tax on holdings worth *V* at a rate τ is
+**The reverse wealth tax turns the design round in two ways.** First, the base is the assets that sit in the country, taxed whoever owns them and wherever the owner lives. Land comes first, because it passes every test in @tbl-p2-terms; buildings, mineral rights and other property with a fixed place can follow. Second, every adult who is resident receives a large allowance against the tax, for illustration \$1 million. A non-resident owner receives none. The annual tax on holdings worth $V$ at a rate $\tau$ is
 
-> *T* = τ × max(0, *V* − *A*) for a resident, and *T* = τ × *V* for a non-resident,
+$$T = \tau \cdot \max(0,\; V - A) \;\text{ for a resident, and }\; T = \tau \cdot V \;\text{ for a non-resident,}$$
 
-where *A* is the allowance. The liability attaches to the asset, as a charge on the title, so it can be collected from whoever owns the asset at the time.
+where $A$ is the allowance. The liability attaches to the asset, as a charge on the title, so it can be collected from whoever owns the asset at the time.
 
 **Leaving now raises the tax bill, where under the standard tax it removed it.** @fig-p2-reverse compares the two at a rate of 1 percent and an allowance of \$1 million. A resident with \$5 million of holdings pays \$40,000 a year under either tax. If she emigrates under the standard tax she pays nothing on wealth that has no location. If she emigrates under the reverse tax she pays \$50,000, because the land has stayed and the allowance has gone. She can escape the tax only by selling, and then the buyer pays it. In the terms of the formula in @sec-p2-elasticity, the exit elasticity of the base is zero, and the exit elasticity of the owner has changed sign: the tax rewards arriving and penalizes leaving.
 
-![The standard wealth tax falls to zero when the owner leaves; the reverse wealth tax rises. Rate 1 percent, allowance \$1 million. The standard tax is shown for wealth with no fixed location; many such taxes keep a claim on a leaver's local property. Source: author's calculation, `../2.5.BasisOfTax/2.Source/make_figures.py`.](../2.5.BasisOfTax/2.Source/figures/fig2-reverse-wealth-tax.png){#fig-p2-reverse width=95%}
+![The standard wealth tax falls to zero when the owner leaves; the reverse wealth tax rises. Rate 1 percent, allowance \$1 million. The standard tax is shown for wealth with no fixed location; many such taxes keep a claim on a leaver's local property. Source: author's calculation.](2.Source/figures/whole/reverse-wealth-tax.png){#fig-p2-reverse width=100%}
 
 **The design treats residents as shareholders and owners as paying customers.** That is how *Plucked!* described it: citizens are akin to "shareholders" of the country, and the paying customers of the tax system are "the property owners, particularly the owners of UK land", including those who live abroad. Under the proposal, "one would receive tax benefits from residing in the UK", and non-resident owners "will be treated in an equivalent way to the UK super rich" [@StrettonStyles2020]. A later paper in this series kept the land tax and the allowance and noted its main property: "the owner can leave, but the tax stays" [@StrettonWP21]. In those earlier versions the allowance could be paid out to residents whose holdings fell below it, which made the tax negative for them, by analogy with a negative income tax; that is the origin of the name. With an allowance as large as \$1 million a payment of that kind would be expensive, so here the allowance is a threshold and the payment is an option.
 
 **The allowance has to be claimed, which turns disclosure into something owners want.** Property held through a company or a trust is taxed in full unless a resident comes forward as its owner and claims an allowance against it. Today a government has to prove who owns a property behind a chain of companies. Under this rule the owner has to prove it, because anonymity costs the full rate. A register of beneficial owners fills itself.
 
-**Three further choices keep the tax collectable and fair.** An owner who is rich in land and poor in cash, often a pensioner, may defer the tax, with interest, until sale or death, secured on the title [@StrettonWP21]. The allowance is tied by law to an index of land prices, because Part 3 found that taxes on the rich lose their defenders when unindexed thresholds pull ordinary households into them. And the distinction is by residence and never by nationality: a foreign citizen who lives in the country gets the allowance, and a citizen who lives abroad does not.
+**Three further choices keep the tax collectable and fair.** An owner who is rich in land and poor in cash, often a pensioner, may defer the tax, with interest, until sale or death, secured on the title [@StrettonWP21]. The allowance is tied by law to an index of land prices, because the catalogue of @sec-part3 shows that taxes on the rich lose their defenders when unindexed thresholds pull ordinary households into them. And the distinction is by residence and never by nationality: a foreign citizen who lives in the country gets the allowance, and a citizen who lives abroad does not.
 
-**Each part of the design already exists somewhere.** The federal estate tax of the United States exempts \$15 million in 2026 for a citizen or resident and \$60,000 for a non-resident who is not a citizen, on assets located in the United States [@IRS2026Estate]. British Columbia's speculation and vacancy tax charges foreign owners 3 percent and Canadian owners 1 percent in 2026, and exempts main homes [@BC2026SVT]. Singapore charges foreign buyers of homes a stamp duty of 60 percent and taxes owner-occupied homes at lower annual rates than other homes [@IRAS2023ABSD]. The Australian states add a surcharge to land tax for absentee and foreign owners [@HCA2025GGlobal]. England adds two points to stamp duty for buyers who are not resident. France taxes the French real estate of non-residents under the tax described in @sec-p2-connections. In the case catalogue of Part 3, Namibia's land tax, which has charged foreign owners a higher rate since 2004, is among the durable cases. No country has yet combined the parts into a broad annual tax on land with a large allowance for residents.
+**Each part of the design already exists somewhere.** The federal estate tax of the United States exempts \$15 million in 2026 for a citizen or resident and \$60,000 for a non-resident who is not a citizen, on assets located in the United States [@IRS2026Estate]. British Columbia's speculation and vacancy tax charges foreign owners 3 percent and Canadian owners 1 percent in 2026, and exempts main homes [@BC2026SVT]. Singapore charges foreign buyers of homes a stamp duty of 60 percent and taxes owner-occupied homes at lower annual rates than other homes [@IRAS2023ABSD]. The Australian states add a surcharge to land tax for absentee and foreign owners [@HCA2025GGlobal]. England adds two points to stamp duty for buyers who are not resident. France taxes the French real estate of non-residents under the tax described in @sec-p2-connections. In the case catalogue of @sec-part3, Namibia's land tax, which has charged foreign owners a higher rate since 2004, is among the durable cases. No country has yet combined the parts into a broad annual tax on land with a large allowance for residents.
 
-**An allowance of \$1 million would spare nearly all owner-occupiers.** The average house in the United Kingdom sold for £273,000 in July 2026 [@HMLR2026HPI], and that price includes the building, which a tax on land would leave out. The rate, the allowance and the revenue have not been costed for any country in this part; that is the first item of further work.
+**An allowance of \$1 million would spare nearly all owner-occupiers.** The average house in the United Kingdom sold for £273,000 in July 2026 [@HMLR2026HPI], and that price includes the building, which a tax on land would leave out. The rate, the allowance and the revenue have not been costed for any country in this paper; that is the first item of further work.
 
 **The law allows the distinction where it follows residence, and its limits are known.** Tax treaties forbid discrimination by nationality, and the OECD model treats a resident and a non-resident as being in different circumstances [@OECD2017Model]. In *D.*, the Court of Justice of the European Union accepted that the Netherlands could refuse its wealth tax allowance to a resident of Germany who held a tenth of his wealth in Dutch property [@CJEU2005D], following its earlier view that personal allowances are for the state where a person lives to give [@CJEU1995Schumacker]. In *Welte* the same court struck down a German inheritance tax allowance of €2,000 for non-residents against €500,000 for residents [@CJEU2013Welte]. The line between the two cases is contested, and a design for a member state of the European Union would have to be tested against both. Australia's surcharges turned on being foreign, conflicted with its treaties, and survive because the federal parliament overrode the treaties in 2024, which the High Court upheld in October 2025 [@HCA2025GGlobal]. The design here takes the safer course. The test is where a person lives. Each person can hold one allowance, in one country. A partner country that gives the same allowance to its residents can be recognized by treaty.
 
-**The tax gives up the part of wealth that a single country cannot reach, and says so.** It does not tax a resident's shares and bonds. Those are reached in other ways: the profit of the companies behind them is taxed where they sell and where their land lies (@tbl-p2-match), and the income is taxed when a resident receives it. What the reverse tax offers in exchange is a base that is large and cannot be moved. In the United Kingdom land accounts for about £6.9 trillion of a national net worth of £13.3 trillion (Part 1).
+**The tax gives up the part of wealth that a single country cannot reach, and says so.** It does not tax a resident's shares and bonds. Those are reached in other ways: the profit of the companies behind them is taxed where they sell and where their land lies (@tbl-p2-match), and the income is taxed when a resident receives it. What the reverse tax offers in exchange is a base that is large and cannot be moved. In the United Kingdom land accounts for about £6.9 trillion of a national net worth of £13.3 trillion (@sec-p1-rent).
 
-**The design passes both tests, and it passes the political one that Part 3 added.** The government is able: the land is on its register and the tax is a charge on the title. It is willing: it keeps the revenue, no rival can attract the base, and most resident voters pay nothing because their homes fall under the allowance. Those who do pay are owners abroad, who do not vote, and the few residents with holdings above the allowance. If every country adopted the rule, each person would hold an allowance in the one country where they live and pay the full rate on land elsewhere, and no country could gain by cutting its rate. It is a rule that still works when everyone copies it.
+**The design passes both tests, and it passes a political one as well.** The government is able: the land is on its register and the tax is a charge on the title. It is willing: it keeps the revenue, no rival can attract the base, and most resident voters pay nothing because their homes fall under the allowance. Those who do pay are owners abroad, who do not vote, and the few residents with holdings above the allowance. If every country adopted the rule, each person would hold an allowance in the one country where they live and pay the full rate on land elsewhere, and no country could gain by cutting its rate. It is a rule that still works when everyone copies it.
 
 ## What has worked: acting alone in a way that others gain by copying {#sec-p2-worked}
 
-**Since 2010 the taxes that advanced were rules that one large jurisdiction applied alone and that others then gained by copying.** This part calls the method unilateral cooperation. The rule needs nobody's consent, because it applies to whatever touches the first mover's own territory: sales in its market, payments through its banks, assets on its land. It does not ask another government to change its law. It changes what that government gains from its own choices, so that its best reply is to adopt the same rule or one that fits with it. The outcome looks like the result of a treaty, and no treaty was needed to begin. Four cases follow, and then the failures.
+**Since 2010 the taxes that advanced were rules that one large jurisdiction applied alone and that others then gained by copying.** This paper calls the method unilateral cooperation. The rule needs nobody's consent, because it applies to whatever touches the first mover's own territory: sales in its market, payments through its banks, assets on its land. It does not ask another government to change its law. It changes what that government gains from its own choices, so that its best reply is to adopt the same rule or one that fits with it. The outcome looks like the result of a treaty, and no treaty was needed to begin. Four cases follow, and then the failures.
 
 **Value-added tax at destination is the oldest case and the largest.** About 175 countries have a VAT, and none needed a partner's agreement to adopt it [@OECD2024CTT; @KeenLockwood2010]. When sales moved online the rule moved with them: more than 116 countries now tax digital services where the customer is [@OECD2026TaxReforms]. The European Union's one-stop shop, through which a seller in any country accounts for VAT in the customer's country, took in €38.8 billion in 2025 [@EC2026OSS]. The US states did the same for sales tax once the Supreme Court allowed it in 2018 [@USSC2018Wayfair].
 
@@ -416,10 +456,10 @@ where *A* is the allowance. The liability attaches to the asset, as a charge on 
 
 **In each case a norm followed the rule, and the direction of competition turned.** The OECD wrote the first mover's rule into a standard: the common reporting standard for accounts in 2014, the guidelines on VAT in 2017 [@OECD2017VAT], the model rules for the minimum tax in 2021. Peer review and lists of jurisdictions that do not comply came next. A norm changes what a hold-out has to explain. Bank secrecy was an ordinary national policy in 2008 and a reason to be listed in 2017. Jurisdictions then compete to be judged compliant, because their access to the large markets depends on it. The contest that used to lower rates now raises standards, which is what an earlier paper in this series meant by designing a race to the top [@Stretton2025RaceToTop].
 
-**What failed asked for consent.** The reallocation of taxing rights over the largest multinationals, the first pillar of the 2021 agreement, needed a treaty that the United States would have to ratify, and it was never signed [@OECD2021TwoPillar]. Digital services taxes were unilateral, but they taxed turnover, fell mainly on another country's firms and gave that country nothing to gain by copying. Its reply was the threat of tariffs, and Canada rescinded its tax in June 2025 [@Canada2025DST]. The European Union's financial transaction tax has been blocked by its own members since 2011 [@EU2013FTT]. The United Nations tax convention has been under negotiation since 2025 without an adopted text [@EY2026UNINC5]. The G20 endorsed the aim of a minimum tax on billionaires in 2024 and adopted no rule [@Zucman2024Blueprint]. A charge on shipping fuel has failed twice at the International Maritime Organization (@sec-p2-climate). @tbl-p2-worked sets the two groups side by side.
+**What failed asked for consent.** The reallocation of taxing rights over the largest multinationals, the first pillar of the 2021 agreement, needed a treaty that the United States would have to ratify, and it was never signed [@OECD2021TwoPillar]. Digital services taxes were unilateral, but they taxed turnover, fell mainly on another country's firms and gave that country nothing to gain by copying. Its reply was the threat of tariffs, and Canada rescinded its tax in June 2025 [@Canada2025DST]. The European Union's financial transaction tax has been blocked by its own members since 2011 [@EU2013FTT]. The United Nations tax convention has been under negotiation since 2025 without an adopted text [@EY2026UNINC5]. The G20 endorsed the aim of a minimum tax on billionaires in 2024 and adopted no rule [@Zucman2024Blueprint]. A charge on shipping fuel has failed twice at the International Maritime Organization (@sec-p2-climate). @tbl-p2-worked sets the two groups side by side, and @fig-p2-timeline dates the four rules that spread.
 
 | Rule | Who moved first, and with what lever | Why others copy | Result by 2026 |
-|-------------------|--------------------------|----------------------|----------------------------|
+|:------------------|:-------------------------|:---------------------|:---------------------------|
 | VAT at destination | Any country, on its own customers | The gain does not depend on partners | About 175 countries; digital sales in more than 116 |
 | Reporting of accounts | United States, 2010: access to US payments | Each wants the data on its own residents | 171 million accounts exchanged in 2024. The United States is outside the standard |
 | Minimum tax on profit | OECD design; EU directive, 2022: the top-up is charged elsewhere | To keep the top-up revenue | 50 domestic top-up taxes. US groups exempt from the backstop since 2026 |
@@ -430,6 +470,8 @@ where *A* is the allowance. The liability attaches to the asset, as a charge on 
 | Charge on shipping fuel | Nobody: needs a vote at the IMO | No reason | Not adopted in 2025 or 2026 |
 
 : Rules that spread and rules that did not, 2010 to 2026. Sources are given in the text {#tbl-p2-worked}
+
+![Four rules that spread, 2010 to 2028. Each began with one jurisdiction acting on its own market, its own banks or its own border, and none needed a treaty to begin. Dates and sources are given in the text.](2.Source/figures/whole/rules-timeline.png){#fig-p2-timeline width=100%}
 
 **The successes have limits, and the limits teach the same lesson.** The United States never joined the reporting standard that it provoked, and deposits moved there [@Casi2020Cross]. About a quarter of offshore financial wealth is still untaxed, and real estate is outside the standard [@Alstadsaeter2023Global]. In January 2026 the countries behind the minimum tax agreed that groups with a US parent need not face its two backstop rules, though domestic top-up taxes still apply to them [@G72025; @EY2026SideBySide]. The same package counts some tax incentives as tax paid, which moves the contest from rates to credits [@Devereux2023Impact]. And the top-up is paid in the low-tax jurisdiction, not in the country where the profit was earned [@Johannesen2022]. A rule of this kind is as strong as the market behind it, and the largest market can exempt itself.
 
@@ -459,10 +501,10 @@ where *A* is the allowance. The liability attaches to the asset, as a charge on 
 
 **Priced where the product is consumed, carbon behaves like VAT.** The oldest and largest carbon price is of this kind. Fuel duty is charged where the fuel is sold to the driver, and no country needs a treaty to levy it. On the OECD's count, 27 percent of emissions in 79 countries faced a carbon tax or a trading system in 2023, and 44 percent once duties on fuel are included [@OECD2025ECR]. Direct carbon pricing now covers just over 29 percent of world emissions through 87 instruments and raised more than \$107 billion in 2025 [@WorldBank2026Carbon].
 
-**The border carbon adjustment applies to carbon the rule that the minimum tax applies to profit.** Importers of steel, aluminum, cement, fertilizer, hydrogen and electricity into the European Union pay the Union's carbon price on the emissions embodied in the goods, less any carbon price already paid where the goods were made [@EU2023, Article 9]. The exporting country then faces the choice that a haven faces under the minimum tax. The carbon will be paid for in either case, and it can leave the money to the Union or collect it at home. @tbl-p2-parallel sets the four rules of this part side by side.
+**The border carbon adjustment applies to carbon the rule that the minimum tax applies to profit.** Importers of steel, aluminum, cement, fertilizer, hydrogen and electricity into the European Union pay the Union's carbon price on the emissions embodied in the goods, less any carbon price already paid where the goods were made [@EU2023, Article 9]. The exporting country then faces the choice that a haven faces under the minimum tax. The carbon will be paid for in either case, and it can leave the money to the Union or collect it at home. @tbl-p2-parallel sets the four rules of this section side by side.
 
 | | VAT | Minimum tax on profit | Border carbon adjustment | Reverse wealth tax |
-|----------------|----------------|------------------|------------------|------------------|
+|:---------------|:---------------|:-----------------|:-----------------|:-----------------|
 | Base | Consumption | Profit of large groups | Carbon in traded goods | Land and assets with a place |
 | Connection that enforces | The customer | Where the group operates | The customer, through the importer | Where the asset sits |
 | Charged if the home government does not tax | Full VAT on imports | Top-up to 15 percent | The Union's carbon price | Full rate, no allowance |
@@ -482,17 +524,15 @@ where *A* is the allowance. The liability attaches to the asset, as a charge on 
 
 ## A system built on the test {#sec-p2-system}
 
-**The bases that cannot leave should carry the most.** These are land above a resident's allowance, natural-resource rent at source, consumption at destination with a carbon component, and fuel. They are the taxes that Part 1 chose on grounds of efficiency. The test adds the reason they survive open borders: for each, the government that collects is the one the base cannot escape, and it keeps the money.
+**The bases that cannot leave should carry the most.** These are land above a resident's allowance, natural-resource rent at source, consumption at destination with a carbon component, and fuel. They are the taxes that @sec-part1 chose on grounds of efficiency. The test adds the reason they survive open borders: for each, the government that collects is the one the base cannot escape, and it keeps the money.
 
 **The bases that can leave should be taxed through a connection that holds them.** For profit, a country keeps its domestic top-up tax, applies the backstop rules where it still can, and moves its own corporate tax toward the place of sale. Wages stay with the country of residence, which also gives the allowances. Financial wealth is reached through the income that residents receive, through the automatic exchange of information, and through a charge on unrealized gains at departure of the kind Norway applies. @tbl-p2-match in @sec-p2-connections is the summary.
 
 **The list that is left for treaties is short.** Three things need agreement between governments. Countries need to recognize each other's allowances and credits, so that a person holds one allowance and a tonne of carbon pays one price. The automatic exchange of information needs to cover real estate, which the claimed allowance of @sec-p2-reverse would begin from the other end. And fuel burned on the high seas and in the air needs a collector. Everything else on the list can be started by one large jurisdiction acting on its own customers and its own land.
 
-**The design also answers the politics that Part 3 documented.** In the catalogue of Part 3, taxes that sent a visible bill to a mass of households lasted in 28 percent of cases, and taxes collected out of sight lasted in 71 percent. An annual tax on land is a visible bill. The resident's allowance removes most households from it, deferral removes the pensioner with no cash, and the remaining payers are owners abroad and a small number of residents with large holdings.
+## Objections {#sec-p2-objections}
 
-## Objections and limits {#sec-p2-limits}
-
-**The evidence on exit cuts against the strongest form of the claim.** Norway lost about 2 percent of its wealth tax revenue to leavers [@Ring2026Norway]. The United Kingdom's reform of 2017 to the taxation of residents with a foreign domicile produced little emigration, and those who stayed paid more [@Advani2023SuperRich]. Across countries, migration responds strongly to tax only in narrow groups [@Kleven2020Migration]. A tax on residents' wealth is therefore possible. It needs a charge on leavers and reporting by third parties, and a tax on land needs neither. The claim of this part is about which connection asks least of the state.
+**The evidence on exit cuts against the strongest form of the claim.** Norway lost about 2 percent of its wealth tax revenue to leavers [@Ring2026Norway]. The United Kingdom's reform of 2017 to the taxation of residents with a foreign domicile produced little emigration, and those who stayed paid more [@Advani2023SuperRich]. Across countries, migration responds strongly to tax only in narrow groups [@Kleven2020Migration]. A tax on residents' wealth is therefore possible. It needs a charge on leavers and reporting by third parties, and a tax on land needs neither. The claim of this section is about which connection asks least of the state.
 
 **A tax by location can be wrapped in a company, and a surcharge on foreigners alone raises little.** Owners abroad hold US assets through foreign companies to stay outside the estate tax, and the United Kingdom needed a separate annual tax on homes held by companies. Canada's 1 percent tax on underused homes owned from abroad began in 2022, and the Budget of November 2025 proposed to repeal it [@Canada2025Budget]. The claimed allowance of @sec-p2-reverse answers the first problem. The breadth of the base answers the second: the tax falls on all land, and residents pay it above the allowance.
 
@@ -500,48 +540,31 @@ where *A* is the allowance. The liability attaches to the asset, as a charge on 
 
 **A rule backed by access to a market can be used for protection, and it invites retaliation.** The US ambassador to the European Union has called the border carbon adjustment a tariff [@USEU2026OpEd], and Canada withdrew its digital services tax under the threat of one. Two features separate the rules defended here from a tariff. Producers at home pay the same charge, and the foreign producer's government can clear the charge by collecting it. The power to start such a rule still belongs to large markets. A small country can join one and cannot start one.
 
-**The reverse wealth tax is a design and not yet a costed proposal.** This part gives no estimate of revenue, of the fall in land prices that the tax would cause, or of who would bear it. The allowance invites false claims of residence, though the gain is capped: at a rate of 1 percent an allowance of \$1 million is worth \$10,000 a year. The legal position differs by country and would need testing against tax treaties, European Union law and rights of property.
+{{< pagebreak >}}
 
-**Much of the recent record is too new to judge.** The border carbon adjustment has not yet collected a payment, the minimum tax was amended in January 2026, and the first official count of departures since the United Kingdom ended its regime for residents with a foreign domicile is due in 2027. Several figures in this part come from secondary sources read in December 2026, and some dates and legal details were not rechecked. The evidence files kept with this part mark each figure as verified, partly verified or recalled from memory.
+# How to get there: the reforms that last {#sec-part3}
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: {.keypoints}
+**Economists largely agree on where the tax system should go, and governments rarely get there.** This section sets out a research program on why, and reports its first product: a catalogue of 584 attempts at reform in four families.
 
-# How to get there (the politics of transition) {#sec-part3}
+**A reform can fail at six points, and about half of those tried did not last.** Of the reforms that governments tried, 43 percent are coded durable, 10 percent eroded and 46 percent failed.
 
-## Summary of Part 3 {.unnumbered}
+**Visibility, administration and process separate the reforms that lasted.** Households that can see a loss stop more reforms than organized industries do, and swaps and dividends protect a reform less than the standard advice claims.
 
-**Economists largely agree on what a good tax system looks like, and governments rarely get there.** Part 1 concluded that a good system taxes rent heavily, prices harm at its damage, and is simple, hard to avoid and progressive. Official reviews such as the Mirrlees Review in the United Kingdom said much the same, and almost none of their proposals has been attempted. The obstacle is the transition. This part sets out a research program on why good taxes fail politically and what the ones that lasted did differently.
-
-**Its first product is a catalogue of 584 cases in four families.** A case is one attempt to introduce, raise, reform or remove a tax or a benefit, or one official recommendation that no government took up. The families are progressive taxes, taxes on land and rent, taxes on fuel and other harms, and integrated reform of taxes and benefits, with a comparison group of broad-based taxes such as VAT. The United Kingdom supplies 210 cases, from the income tax of 1799 to the mileage charge on electric cars due in 2028; 76 other countries supply the rest.
-
-**A reform can fail at six points, and about half of those tried did not last.** It can be recommended and never attempted, proposed and withdrawn, enacted and never implemented, implemented and reversed, or kept on the statute book while freezes and reliefs hollow it out. Among the reforms that governments tried and whose fate is known, 43 percent are coded durable, 10 percent eroded and 46 percent failed. The shares are almost the same in the UK as elsewhere.
-
-**The first pass points to visibility, administration and process.** Reforms whose cost was withheld or embedded in prices lasted in 66 percent of cases; reforms paid as a bill, at the pump or as a cut in a benefit already in payment lasted in 28 percent. Reforms that the administration was ready to deliver lasted in 55 percent of cases, against 12 percent for those it was not. Reforms agreed across parties lasted in 82 percent of cases, against 40 percent for those promised in a manifesto and 27 percent for those sprung as a surprise.
-
-**Households that can see a loss stop more reforms than organized industries do.** Reforms that hit an organized sector lasted about as often as the average, because sectors more often negotiate a tax down than defeat it. Reforms that made many households visible losers lasted least. The rule from Part 1, to change the system without concentrated losers, needs a second clause: leave no household with a visible cash loss on the first day.
-
-**Some standard advice does less than claimed.** Reforms packaged as a swap for another tax lasted no more often than pure additions. Carbon taxes that returned their revenue to households lasted less often than those that earmarked it: Canada's fuel charge and British Columbia's revenue-neutral carbon tax both ended in April 2025. A swap helped where the same household could see both sides on the same day.
-
-**The program tests these patterns at three depths.** The catalogue gives breadth. Forty short briefs, written as matched pairs of a reform that lasted and one that failed, test whether the feature that the catalogue points to was the cause. Twelve UK case studies from the archives show how ministers weighed the losers at the time. Twenty-three hypotheses organize the work, and a final stage turns the results into a transition plan for the UK system proposed in Part 1.
-
-**These are first-pass findings and should not be quoted as results.** The cases were chosen because they are well known, each was coded once and with the outcome in view, and about half have not yet been checked against a source. The next stage replaces the list of famous cases with systematic ones and codes each case twice.
+**These are first-pass findings and should not be quoted as results.** Each case was coded once, with the outcome in view, and about half have not been checked against a source.
+:::
 
 ## The transition is the binding constraint {#sec-p3-question}
 
-**Economists largely agree on where the tax system should go, and governments rarely get there.** Part 1 concluded that a good system taxes rent heavily, prices harm at its damage, and is simple, hard to avoid and progressive. Official reviews say much the same. In the United Kingdom the Mirrlees Review proposed in 2011 to replace council tax and stamp duty with a tax on housing value, to replace business rates with a land value tax, to price congestion and carbon consistently, and to merge income tax with national insurance [@Mirrlees2011]. In Australia the Henry Review made 138 recommendations in 2010, a broad land tax and a resource rent tax among them [@Henry2010]. Fifteen years on, almost none of the Mirrlees proposals has been attempted. The one large Henry proposal that was tried, the resource rent tax, helped to bring down a prime minister within eight weeks, and its weaker replacement was repealed four years later.
+**Economists largely agree on where the tax system should go, and governments rarely get there.** Official reviews recommend much the same system as @sec-part1. In the United Kingdom the Mirrlees Review proposed in 2011 to replace council tax and stamp duty with a tax on housing value, to replace business rates with a land value tax, to price congestion and carbon consistently, and to merge income tax with national insurance [@Mirrlees2011]. In Australia the Henry Review made 138 recommendations in 2010, a broad land tax and a resource rent tax among them [@Henry2010]. Fifteen years on, almost none of the Mirrlees proposals has been attempted. The one large Henry proposal that was tried, the resource rent tax, helped to bring down a prime minister within eight weeks, and its weaker replacement was repealed four years later.
 
-**The failure is rarely one of design.** Labour governments legislated three times to capture the rise in land value that comes with planning permission, in 1947, 1967 and 1975–76, and each scheme was repealed within ten years. England still taxes homes on their 1991 values because no government has dared to revalue them. Fuel duty has not risen in cash terms since 2011. France lost its carbon tax path to the gilets jaunes in 2018, Australia repealed its carbon price in 2014, and Canada ended its consumer carbon charge in 2025. In each case the economics was settled and the politics was not. Part 1 called this the transition problem and gave it one section. It deserves a program of its own.
+**The failure is rarely one of design.** Labour governments legislated three times to capture the rise in land value that comes with planning permission, in 1947, 1967 and 1975–76, and each scheme was repealed within ten years. England still taxes homes on their 1991 values because no government has dared to revalue them. Fuel duty has not risen in cash terms since 2011. France lost its carbon tax path to the gilets jaunes in 2018, Australia repealed its carbon price in 2014, and Canada ended its consumer carbon charge in 2025. In each case the economics was settled and the politics was not. @sec-p1-problems called this the transition problem. It needs a research program of its own.
 
-**This part sets out that program and reports its first product, a catalogue of cases.** The question is why good taxes fail politically, and what the ones that lasted did differently. A case is one attempt by a government to introduce, raise, reform or remove a tax or a benefit, or one recommendation by an official review that no government took up.
+**This section sets out that program and reports its first product, a catalogue of cases.** The question is why good taxes fail politically, and what the ones that lasted did differently. A case is one attempt by a government to introduce, raise, reform or remove a tax or a benefit, or one recommendation by an official review that no government took up.
 
-<!-- BEGIN GENERATED: counts -->
 The catalogue holds 584 cases from 77 countries, 210 of them from the United Kingdom. Of the 584, 217 are coded durable, 52 eroded, 116 reversed, 26 never implemented, 91 withdrawn or defeated, 36 not attempted and 46 too early to tell. Dates and outcomes were checked against a source for 129 cases and partly checked for 175; 280 rest on the coder's knowledge and are marked for checking.
 
-<!-- END GENERATED: counts -->
-
-**The program covers four families of reform, which together make up the system that Part 1 recommends.** The first is progressive taxes: income tax and its top rates, and taxes on wealth, inheritance and capital gains. The second is taxes on land and rent: property taxes, land value and betterment taxes, and resource rent and windfall taxes. The third is taxes on fuel and other harms: fuel duty, carbon prices, the removal of fuel subsidies, road pricing, and levies on sugar, alcohol, waste and plastic bags. The fourth is integrated reform of taxes and benefits: tax credits, negative income tax, universal credit, pensions and the funding of social care. The fourth belongs because the benefit system is how a government compensates households that lose from the first three, and because attempts to merge the two systems have a long record of failure of their own. A comparison group holds the introduction of value added tax, a tax that most economists rank below land and carbon taxes and that has nonetheless spread across most of the world.
+**The program covers four families of reform, which together make up the system that @sec-part1 recommends.** The first is progressive taxes: income tax and its top rates, and taxes on wealth, inheritance and capital gains. The second is taxes on land and rent: property taxes, land value and betterment taxes, and resource rent and windfall taxes. The third is taxes on fuel and other harms: fuel duty, carbon prices, the removal of fuel subsidies, road pricing, and levies on sugar, alcohol, waste and plastic bags. The fourth is integrated reform of taxes and benefits: tax credits, negative income tax, universal credit, pensions and the funding of social care. The fourth belongs because the benefit system is how a government compensates households that lose from the first three, and because attempts to merge the two systems have a long record of failure of their own. A comparison group holds the introduction of value added tax, a tax that most economists rank below land and carbon taxes and that has nonetheless spread across most of the world.
 
 **What is new is the single frame.** Good studies exist for one family at a time: carbon taxes [@Carattini2018; @Klenert2018], fuel subsidies [@Clements2013], property tax [@SlackBird2014], wealth taxes [@OECD2018Wealth], the welfare state [@Pierson1994] and the process of tax reform in general [@OECD2010Reform; @Brys2011]. I have not found one that codes all four families on one template, counts the reforms that were recommended and never tried, and separates reforms that were repealed from reforms that were left to erode. Those two ends of the story, the proposal never made and the tax quietly frozen, turn out to hold a large share of the failures.
 
@@ -552,7 +575,7 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 **A reform can fail at six different points, and each point has a different cause.** @tbl-p3-funnel sets out the outcome codes used in the catalogue. A reform is durable only if it is in force and working broadly as designed ten years on.
 
 | Code | Outcome | Where the reform died | Example |
-|-------|---------------|--------------------------------|------------------------------------|
+|:------|:--------------|:-------------------------------|:-----------------------------------|
 | X | Not attempted | An official review recommended it; no government proposed it | Mirrlees Review (2011): replace council tax and stamp duty with a housing services tax |
 | W | Withdrawn or defeated | Proposed in a budget, bill or referendum, then dropped, voted down or struck down | Edinburgh congestion charge (2005 referendum); the 2017 rise in national insurance for the self-employed |
 | N | Never implemented | Enacted, then abandoned before it took effect | Cap on social care costs (legislated in 2014 and again in 2022; never started); England's council tax revaluation (legislated for 2007) |
@@ -563,11 +586,10 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Outcome codes: the six exits from the reform funnel, and survival {#tbl-p3-funnel}
 
-**Each exit has its own typical cause.** Reforms go unattempted when ministers can see the losers in advance. They are withdrawn when a veto point, a revolt or a referendum stops them. They are enacted and never implemented when the start date is set beyond the next election or the administration cannot deliver. They are reversed when the first bills arrive, or when the party that opposed them takes office. They erode when nobody defends an uprating or a revaluation that creates losers every year. A program that studied only the legislative fight would miss the first and last of these.
+**Each exit has its own typical cause.** Reforms go unattempted when ministers can see the losers in advance. They are withdrawn when a veto point, a revolt or a referendum stops them. They are enacted and never implemented when the start date is set beyond the next election or the administration cannot deliver. They are reversed when the first bills arrive, or when the party that opposed them takes office. They erode when nobody defends an uprating or a revaluation that creates losers every year. A program that studied only the legislative fight would miss the first and last of these. @fig-p3-funnel shows how many of the 584 cases left at each point.
 
-<!-- BEGIN GENERATED: outcome-by-family -->
 | Family | Cases | D | E | R | N | W | X | T |
-|------------------------|-----:|----:|----:|----:|----:|----:|----:|----:|
+|:-----------------------|-----:|----:|----:|----:|----:|----:|----:|----:|
 | Progressive taxes | 117 | 35 | 10 | 29 | 4 | 23 | 6 | 10 |
 | Land and rent | 145 | 51 | 15 | 36 | 5 | 13 | 12 | 13 |
 | Fuel and externalities | 148 | 48 | 17 | 29 | 11 | 22 | 4 | 17 |
@@ -578,9 +600,9 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Cases in the first catalogue, by family and outcome. D durable, E eroded, R reversed, N never implemented, W withdrawn or defeated, X not attempted, T too early to tell {#tbl-p3-outcomes}
 
-<!-- END GENERATED: outcome-by-family -->
+![The reform funnel: where the 584 cases of the first catalogue left it. Of the 431 reforms that took effect, 217 are coded durable. Source: the case catalogue (Annex A).](2.Source/figures/whole/funnel.png){#fig-p3-funnel width=100%}
 
-**Success here means that a reform survived, which is different from saying that it was good policy.** The catalogue includes bad taxes that failed, such as the poll tax, and regressive taxes that lasted, such as VAT, because both show how visibility, packaging and timing decide survival. It also includes cuts and removals, such as the abolition of inheritance tax in Sweden and Australia, because a tax that disappears is a transition too. The counts in @tbl-p3-outcomes describe the catalogue and not the world: famous fights are over-represented, and @sec-p3-limits explains how the next stage corrects for that.
+**Success here means that a reform survived, which is different from saying that it was good policy.** The catalogue includes bad taxes that failed, such as the poll tax, and regressive taxes that lasted, such as VAT, because both show how visibility, packaging and timing decide survival. It also includes cuts and removals, such as the abolition of inheritance tax in Sweden and Australia, because a tax that disappears is a transition too. The counts in @tbl-p3-outcomes describe the catalogue and not the world: famous fights are over-represented, and @sec-p3-outputs explains how the next stage corrects for that.
 
 ## What is already known {#sec-p3-literature}
 
@@ -601,7 +623,7 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 **The program turns the theory and the lessons into sixteen hypotheses that the cases can support or contradict.** @tbl-p3-hypotheses groups them by the question they answer: who loses, how the reform is packaged, when it is tried, which institutions carry it, what story is told about it, and what happens afterwards. Each is paired with the cases that test it most sharply.
 
 | | Hypothesis | Sharpest tests in the catalogue |
-|-----|--------------------------------------|------------------------------|
+|:----|:-------------------------------------|:-----------------------------|
 | | **Who loses** | |
 | H1 | Concentrated, organized losers block or hollow out a reform unless they are bought off, exempted, or lack public sympathy and a threat to leave | UK windfall tax 1997 against Australia's resource super profits tax 2010; Sweden's refunded charge on nitrogen oxides |
 | H2 | A reform that makes many households identifiable cash losers on a known date fails, even when it is progressive on average | Abolition of the 10p rate 2008; tax credit cuts 2015; the poll tax |
@@ -636,7 +658,7 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 **The matched pair is the main tool for telling causes from coincidences.** Each pair sets a reform that lasted against one that failed, in the same family and as close as possible in country and period, and differing in one main respect. @tbl-p3-pairs lists the first sixteen.
 
 | Family | Lasted | Failed | Main difference | Tests |
-|--------------|------------------------|------------------------|--------------------------|--------|
+|:-------------|:-----------------------|:-----------------------|:-------------------------|:-------|
 | Harm | Stockholm congestion charge: seven-month trial, then a referendum (2006) | Edinburgh (2005) and Manchester (2008): referendum first | Whether voters had experienced the charge | H10 |
 | Harm | UK landfill tax (1996) | UK fuel duty escalator (1993–99) | Paid by firms and paired with a tax cut, against paid at the pump with no offset | H3, H4, H7 |
 | Harm | Switzerland's levy on heating fuel (2008): rises by a pre-set trigger, revenue returned per head | Switzerland's wider carbon law (2021): put to a referendum and lost | Same country and same refund; a rise without a vote, against a visible surcharge on petrol and flights put to one | H3, H10, H15 |
@@ -659,7 +681,7 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 **The twelve UK case studies carry the depth.** @tbl-p3-uk lists them. Each covers a pair or a sequence, so that the same institutions and many of the same people appear on both sides of the comparison.
 
 | | Case study | Period | What it explains |
-|-----|----------------------------|-------------|--------------------------------------|
+|:----|:---------------------------|:------------|:-------------------------------------|
 | P1 | Capital gains tax and the wealth tax that never was | 1965, 1974–76 | Why one new tax on capital lasted and the next was abandoned after a manifesto promise |
 | P2 | The 10p rate and the frozen thresholds | 2007–08, 2021– | Why a small visible loss forced a retreat and a much larger hidden one did not |
 | P3 | Death duties, from Harcourt to the farm relief | 1894–2026 | How reliefs turn a progressive tax into one that the well-advised avoid, and what happens when a government removes one |
@@ -683,11 +705,10 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 **About half of the reforms that governments tried did not last, in the United Kingdom as elsewhere.** Among the cases that a government tried and whose fate is known, 43 percent are coded durable, 10 percent eroded and 46 percent failed. The shares for the UK cases and for the rest are within two points of each other. @fig-p3-outcomes shows the outcomes by family. Progressive taxes did worst, with 35 percent durable. Benefit reforms did better, at 52 percent, and the comparison group of VAT and similar taxes better still, at 61 percent. These shares are one coder's judgments on a list of well-known cases, made with the outcome in view. They show where to look, and the briefs and case studies have to test them.
 
-![Outcomes of the cases in the first catalogue, by family. Cases too early to tell are counted at the right of each bar. Source: the case catalogue (Annex A).](../2.6.TaxTransitions/2.Source/figures/fig1-outcomes.png){#fig-p3-outcomes width=100%}
+![Outcomes of the cases in the first catalogue, by family. Cases too early to tell are counted at the right of each bar. Source: the case catalogue (Annex A).](2.Source/figures/whole/outcomes.png){#fig-p3-outcomes width=100%}
 
-<!-- BEGIN GENERATED: features -->
 | Design feature | Cases | Durable | Eroded | Failed |
-|--------------------------------------------|------:|--------:|--------:|--------:|
+|:-------------------------------------------|------:|--------:|--------:|--------:|
 | **How it was packaged** | | | | |
 | Swap: another tax cut, or revenue returned | 98 | 44% | 12% | 44% |
 | Add: a pure new burden | 254 | 43% | 9% | 48% |
@@ -722,11 +743,11 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Share of reforms that lasted, by design feature, among the 502 cases that a government tried and whose fate is known. Failed means reversed, never implemented, withdrawn or defeated. Features with fewer than three cases are left out {#tbl-p3-features}
 
-<!-- END GENERATED: features -->
+![Share of reforms coded durable, by selected design features, among the 502 cases that a government tried and whose fate is known. The dashed line is the share for all such reforms. Source: @tbl-p3-features.](2.Source/figures/whole/features.png){#fig-p3-features width=100%}
 
-**Visibility is the strongest pattern, and it holds in every family.** Reforms whose cost was withheld from pay or embedded in prices were coded durable in 66 percent of cases. Reforms paid as an annual bill, at the pump or as a cut in a benefit already in payment were durable in 28 percent (@tbl-p3-features). The gradient appears in each family, and among the cases that were checked against sources. Two UK comparisons show it at work. Abolishing the 10p rate of income tax in 2008 took up to £232 a year from 5.3 million households on a known date, and the government spent £2.7 billion undoing the loss. The freeze in income tax thresholds since 2021 will raise £56 billion a year by 2030–31, and both main parties have extended it [@OBR2025Outlook]. In 2015 a cut in tax credits, of which claimants would have been told by letter, was withdrawn after a defeat in the Lords; the matching cut inside Universal Credit, which fell on future claimants, stayed [@Timmins2026Disaster].
+**Visibility is the strongest pattern, and it holds in every family.** Reforms whose cost was withheld from pay or embedded in prices were coded durable in 66 percent of cases. Reforms paid as an annual bill, at the pump or as a cut in a benefit already in payment were durable in 28 percent (@tbl-p3-features and @fig-p3-features). The gradient appears in each family, and among the cases that were checked against sources. Two UK comparisons show it at work. Abolishing the 10p rate of income tax in 2008 took up to £232 a year from 5.3 million households on a known date, and the government spent £2.7 billion undoing the loss. The freeze in income tax thresholds since 2021 will raise £56 billion a year by 2030–31, and both main parties have extended it [@OBR2025Outlook]. In 2015 a cut in tax credits, of which claimants would have been told by letter, was withdrawn after a defeat in the Lords; the matching cut inside Universal Credit, which fell on future claimants, stayed [@Timmins2026Disaster].
 
-**Households that can see a loss stop more reforms than organized industries do.** Part 1 followed Olson in treating concentrated, organized losers as the main obstacle. In the catalogue, reforms whose losers were an organized sector lasted about as often as the average, at 42 percent. Reforms that made many households visible losers lasted least, at 28 percent, and those whose loss to households was hidden lasted most, at 71 percent. Organized sectors more often reshape a tax than kill it. Britain's climate change levy passed with an 80 percent discount for heavy industry. Australia's mining tax, renegotiated with three companies, raised about A\$200 million against a forecast of A\$3 billion. Norway's tax on salmon farming was proposed at 40 percent and passed at 25. A reform that survives in this way counts as durable in the catalogue, which overstates its success. The rule from Part 1 therefore needs two clauses: negotiate with organized sectors, and leave no household with a visible cash loss on the first day.
+**Households that can see a loss stop more reforms than organized industries do.** @sec-p1-politics followed Olson in treating concentrated, organized losers as the main obstacle. In the catalogue, reforms whose losers were an organized sector lasted about as often as the average, at 42 percent. Reforms that made many households visible losers lasted least, at 28 percent, and those whose loss to households was hidden lasted most, at 71 percent. Organized sectors more often reshape a tax than kill it. Britain's climate change levy passed with an 80 percent discount for heavy industry. Australia's mining tax, renegotiated with three companies, raised about A\$200 million against a forecast of A\$3 billion. Norway's tax on salmon farming was proposed at 40 percent and passed at 25. A reform that survives in this way counts as durable in the catalogue, which overstates its success. The standard rule of @sec-p1-fix therefore needs two clauses: negotiate with organized sectors, and leave no household with a visible cash loss on the first day.
 
 **Administration matters more than the standard advice suggests.** Reforms that the tax or benefit administration was ready to deliver were durable in 55 percent of cases, and those it was not ready for in 12 percent. This is the code most exposed to hindsight, but the cases behind it are concrete. The Valuation Office set up for the land valuation of 1910 had cost about £6 million by 1924, and the three land duties it served, repealed in 1920, yielded about £1.3 million. Tax credits overpaid about £2.2 billion in their first year. Ireland's local property tax of 2013, collected by the revenue service with power to deduct it from pay and pensions, reached compliance above 96 percent; the household charge and the water charges of the same years, collected by new bodies with no such power, were abandoned. Readiness is not the same as accurate valuation: California's tax revolt of 1978 followed the modernization of assessment, which ended the informal relief that under-assessment had given homeowners [@Martin2008Revolt]. Current values survive where bills are smoothed or rates fall as values rise, as in the Netherlands.
 
@@ -745,7 +766,7 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 **The first pass added seven mechanisms that were not on the list.** @tbl-p3-new states them as hypotheses for the next stage.
 
 | | Hypothesis | Cases that suggested it |
-|-----|--------------------------------------|------------------------------|
+|:----|:-------------------------------------|:-----------------------------|
 | H17 | A way out for the payer: a charge that the payer can avoid by changing behavior makes few losers | Lower duty on unleaded petrol 1987; the tiers of the soft drinks levy 2018; bag charges |
 | H18 | The collector decides: the same charge lives or dies by who collects it and with what powers | Ireland's property tax against its water charges; the betterment levy under a new Land Commission (three years) against development land tax under the Inland Revenue (nine) |
 | H19 | Tax what is not yet owned: charges on a new right, or cuts for future claimants, meet little resistance | Sale of building rights in São Paulo; spectrum auctions; Israel's levy on gas fields not yet producing; benefit cuts confined to new claims |
@@ -756,9 +777,8 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Seven hypotheses added by the first pass {#tbl-p3-new}
 
-<!-- BEGIN GENERATED: hypotheses -->
 | Hypothesis | Cases that support it | Cases that contradict it |
-|----------------------------------------|-------------:|-------------:|
+|:---------------------------------------|-------------:|-------------:|
 | H1 Concentrated, organized losers | 192 | 58 |
 | H2 Visible mass losers | 149 | 26 |
 | H3 Salience | 142 | 8 |
@@ -778,21 +798,19 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Cases coded as supporting or contradicting each hypothesis {#tbl-p3-tally}
 
-<!-- END GENERATED: hypotheses -->
-
 **The tally in @tbl-p3-tally shows where the standard advice is least secure.** It counts the coder's judgment of which hypotheses each case supports or contradicts. Swap beats add (H4), the experience effect (H10), mandate (H9) and gradualism (H5) have the most contradicting cases for each supporting one. Salience, administration, valuation shock, escalators and erosion have almost none, which means either that they are strong regularities or that a coder finds them easy to confirm. Only the matched pairs can tell which.
 
-## Outputs and sequence {#sec-p3-outputs}
+## The program from here {#sec-p3-outputs}
 
 **The program has five work packages, and the first is done in draft.** @tbl-p3-work sets them out. The order matters: the catalogue has to be made systematic before any count is published, and the UK case studies should start with the cases whose files are open and whose participants can still be interviewed.
 
 | | Work package | Output | Effort |
-|----|----------------|----------------------------------------|--------------------|
-| 1 | Catalogue | This part; then a public dataset with a codebook, built from systematic lists and coded twice | Draft done; 4–6 weeks to complete |
+|:---|:---------------|:---------------------------------------|:-------------------|
+| 1 | Catalogue | The first catalogue, reported here; then a public dataset with a codebook, built from systematic lists and coded twice | Draft done; 4–6 weeks to complete |
 | 2 | Matched pairs | Forty two-page briefs on one template, in twenty pairs | 8–10 weeks |
 | 3 | UK case studies | Twelve studies of 4,000–6,000 words from the archive and interviews; could form a short book | 6–9 months, part-time |
 | 4 | Synthesis | A paper testing the hypotheses, and a paper on the funnel: where good taxes die | 6–8 weeks after packages 1 and 2 |
-| 5 | Application | A transition plan for the UK system proposed in Part 1 and in *Plucked!*, with each step checked against the cases | 4 weeks after package 4 |
+| 5 | Application | A transition plan for the UK system proposed in @sec-part1 and in *Plucked!*, with each step checked against the cases | 4 weeks after package 4 |
 
 : Work packages {#tbl-p3-work}
 
@@ -800,13 +818,37 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 **The synthesis should be written so that it can be shown wrong.** Each hypothesis will be stated with the result that would count against it, before the briefs are written. Some will fail. The first pass already suggests that swaps and dividends do less than the standard advice claims, and that visibility, administration and process do more.
 
-**The application is the reason for the program.** Part 1 ended with a rule: change the system without concentrated losers, with good communication. The fifth work package turns that rule into a sequence of steps for one country, with a reason from the cases for each step and a named precedent for each risk.
+**The application is the reason for the program.** @sec-p1-fix gave the standard rule: change the system without concentrated losers, with good communication. The fifth work package turns that rule into a sequence of steps for one country, with a reason from the cases for each step and a named precedent for each risk.
 
-## Limits {#sec-p3-limits}
+{{< pagebreak >}}
+
+# Conclusions: a system and a path {#sec-conclusions}
+
+## What the three steps imply together {#sec-synthesis}
+
+**The taxes that theory prefers are the taxes that a single government can collect.** @sec-part1 chose land, natural-resource rent, consumption at destination and carbon on grounds of efficiency: their bases respond little to the tax, or respond in the way intended. @sec-part2 found that for each of them the government that collects is the one the base cannot escape, and that it keeps the money. The overlap has a cause. Land and buyers respond little to a tax for the same reason that they cannot leave for another government's territory. Each of these taxes can also be started by one government acting on its own land and its own customers, so none has to wait for a treaty.
+
+**The transition rule needs a second clause.** @sec-p1-fix gave the standard rule: change the system without concentrated losers. In the catalogue of @sec-part3, reforms whose losers were an organized sector lasted about as often as the average, at 42 percent, and reforms that made many households visible losers lasted least, at 28 percent. The amended rule is to negotiate with organized sectors and to leave no household with a visible cash loss on the first day. Three things did more than the standard advice expects: collecting the tax out of sight, having the administration ready before the start, and agreeing the reform across parties. Two did less: swaps and dividends.
+
+**The reverse wealth tax is where the three steps meet.** It taxes land, the base that @sec-part1 ranks first. It taxes by location, the connection under which @sec-part2 finds the government both able and willing. And it answers the politics of @sec-part3. An annual tax on land is a visible bill, and in the catalogue taxes that sent a visible bill to a mass of households lasted in 28 percent of cases, against 71 percent for taxes collected out of sight. The resident's allowance removes most households from the tax, deferral removes the pensioner with no cash, and the remaining payers are owners abroad and a small number of residents with large holdings.
+
+**The two fixes support each other.** A simpler system has fewer reliefs to defend and fewer places to hide income. A system that cannot be avoided can charge higher rates on rent and harm and lower rates on work and investment, which is how it can leave few people worse off.
+
+## What the evidence does not yet show {#sec-limits}
+
+**Parts of @sec-part1 rest on judgment rather than measurement.** The ranking of elasticities in @tbl-p1-elasticities is qualitative. The effect of the post-war tax system on growth cannot be separated from technology and catch-up. Land valuation remains the practical weak point of land taxes, and Singapore's model rested on land acquisition that most democracies would not accept.
+
+**The reverse wealth tax is a design and not yet a costed proposal.** This paper gives no estimate of revenue, of the fall in land prices that the tax would cause, or of who would bear it. The allowance invites false claims of residence, though the gain is capped: at a rate of 1 percent an allowance of \$1 million is worth \$10,000 a year. The legal position differs by country and would need testing against tax treaties, European Union law and rights of property.
+
+**Much of the recent record is too new to judge.** The border carbon adjustment has not yet collected a payment, the minimum tax was amended in January 2026, and the first official count of departures since the United Kingdom ended its regime for residents with a foreign domicile is due in 2027. Several figures in @sec-part2 come from secondary sources read in December 2026, and some dates and legal details were not rechecked. The evidence files kept with note 2.5 mark each figure as verified, partly verified or recalled from memory.
 
 **The catalogue is a first pass and its counts should not be quoted as findings.** It was compiled in a single pass, with AI research assistance, from secondary sources. Cases were chosen because they are well known, which favors dramatic failures over quiet successes and rich English-speaking countries over the rest. One coder assigned each code, and did so knowing the outcome, so a reform that failed is more likely to have been coded as badly administered or highly visible. About half of the cases have not yet been checked against a source; *The Case Catalogue* marks them.
 
-**Three further limits apply to the method itself.** The reasons given for an outcome are those of historians, auditors and participants, and they may be rationalizations after the event. Survival is not merit: a reform can last because it is bad policy that suits a lobby. And recent cases are coded on little evidence, since a reform needs a change of government and a downturn before anyone can call it durable.
+**Three further limits apply to the method of the catalogue.** The reasons given for an outcome are those of historians, auditors and participants, and they may be rationalizations after the event. Survival is not merit: a reform can last because it is bad policy that suits a lobby. And recent cases are coded on little evidence, since a reform needs a change of government and a downturn before anyone can call it durable.
+
+## Next steps {#sec-next}
+
+**The next steps are to cost the system and to complete the catalogue.** The first is to estimate the revenue of the simplified system for a few countries, building on paper 2.1, with the fall in land prices that a land tax would cause and who would bear it. The second is to rebuild the catalogue from systematic lists, coded twice, and to test the hypotheses on matched pairs (@sec-p3-outputs). The third is a transition path for one country, with its winners and losers by group and a precedent from the cases for each step.
 
 # References {.unnumbered}
 
@@ -817,9 +859,8 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 **The full catalogue is a separate document, because it is long.** *The Case Catalogue* lists every case with its years, its outcome, what happened and why, family by family, with the United Kingdom first. The spreadsheet `CaseCatalogue.xlsx` holds every coded field and the sources for each case, and can be filtered by family, country, outcome or hypothesis. @tbl-p3-regions shows where the cases come from. The spread is uneven: the United Kingdom was covered on purpose, the other rich English-speaking countries and western Europe are well covered, and Asia, Africa and Latin America are thin outside fuel subsidies and mining.
 
-<!-- BEGIN GENERATED: annex -->
 | Region | Progressive | Land, rent | Fuel, harms | Benefits | Comparison | All |
-|-----------------------|---------------:|---------------:|---------------:|---------------:|---------------:|--------:|
+|:----------------------|---------------:|---------------:|---------------:|---------------:|---------------:|--------:|
 | United Kingdom | 38 | 52 | 58 | 57 | 5 | 210 |
 | Europe | 36 | 34 | 36 | 30 | 7 | 143 |
 | North America | 20 | 15 | 16 | 22 | 5 | 78 |
@@ -832,14 +873,12 @@ The catalogue holds 584 cases from 77 countries, 210 of them from the United Kin
 
 : Cases in the first catalogue, by region and family {#tbl-p3-regions}
 
-<!-- END GENERATED: annex -->
-
 # Annex B: The coding template {.appendix}
 
 **Every case is coded on the same fields, so that cases from different families and countries can be compared.** @tbl-p3-template lists them.
 
 | Field | What is recorded |
-|------------------|------------------------------------------------------------|
+|:-----------------|:-----------------------------------------------------------|
 | Family and type | Progressive taxes, land and rent, fuel and externalities, integrated benefits, or comparison; and the type of instrument |
 | Dates | Year first proposed, year in force, year ended |
 | Outcome | One of the seven codes in @tbl-p3-funnel |
