@@ -1,0 +1,252 @@
+---
+# MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
+# Note 2.6, new research awaiting review in B Theory and Research. Part 3 of Real World Tax Theory (note 2.4); 2.5 is held for Part 2, on the basis of tax.
+# v0.1 (10 Dec 2026): research program and first case catalogue. The blocks between "BEGIN GENERATED" and "END GENERATED"
+# are written by 2.Source/build_catalogue.py from 2.Source/cases/*.jsonl: edit the case files, not those blocks.
+title: "Why Good Taxes Fail, and How Some Succeed"
+subtitle: "A Research Program on Tax Transitions, With a First Catalogue of Cases (Real World Tax Theory, Part 3)"
+short-title: "Why Good Taxes Fail"
+series: "Theory and Research Note No. 2.6"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "December 2026"
+abstract: |
+  ABSTRACT-PLACEHOLDER
+keywords: [tax reform, political economy of reform, transition, land value tax, property tax, carbon tax, progressive taxation, tax and benefit integration, case studies, United Kingdom]
+jel: [H20, H23, H24, H53, D72, N40, P16]
+bibliography: TaxTransitions.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: true
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 2.6, December 2026. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The case catalogue is a first pass: see the limits in @sec-limits.*
+
+# Executive summary {.unnumbered}
+
+EXEC-PLACEHOLDER
+
+# The transition is the binding constraint {#sec-question}
+
+**Economists largely agree on where the tax system should go, and governments rarely get there.** Part 1 of this series concluded that a good system taxes rent heavily, prices harm at its damage, and is simple, hard to avoid and progressive [@StrettonRN24]. Official reviews say much the same. In the United Kingdom the Mirrlees Review proposed in 2011 to replace council tax and stamp duty with a tax on housing value, to replace business rates with a land value tax, to price congestion and carbon consistently, and to merge income tax with national insurance [@Mirrlees2011]. In Australia the Henry Review made 138 recommendations in 2010, a broad land tax and a resource rent tax among them [@Henry2010]. Fifteen years on, almost none of the Mirrlees proposals has been attempted. The one large Henry proposal that was tried, the resource rent tax, helped to bring down a prime minister within eight weeks and was repealed four years later.
+
+**The failure is rarely one of design.** Britain legislated three times to tax the rise in land value that comes with planning permission, in 1947, 1967 and 1976, and repealed the tax three times. England still taxes homes on their 1991 values because no government has dared to revalue them. Fuel duty has been frozen in cash terms since 2011. France lost its carbon tax path to the gilets jaunes in 2018, Australia repealed its carbon price in 2014, and Canada ended its consumer carbon charge in 2025. In each case the economics was settled and the politics was not. Part 1 called this the transition problem and gave it one section. It deserves a program of its own.
+
+**This note sets out that program and reports its first product, a catalogue of cases.** The question is why good taxes fail politically, and what the ones that lasted did differently. A case is one attempt by a government to introduce, raise, reform or remove a tax or a benefit, or one recommendation by an official review that no government took up.
+
+<!-- BEGIN GENERATED: counts -->
+<!-- END GENERATED: counts -->
+
+**The program covers four families of reform, which together make up the system that Part 1 recommends.** The first is progressive taxes: income tax and its top rates, and taxes on wealth, inheritance and capital gains. The second is taxes on land and rent: property taxes, land value and betterment taxes, and resource rent and windfall taxes. The third is taxes on fuel and other harms: fuel duty, carbon prices, the removal of fuel subsidies, road pricing, and levies on sugar, alcohol, waste and plastic bags. The fourth is integrated reform of taxes and benefits: tax credits, negative income tax, universal credit, pensions and the funding of social care. The fourth belongs because the benefit system is how a government compensates households that lose from the first three, and because attempts to merge the two systems have a long record of failure of their own. A comparison group holds the introduction of value added tax, a tax that most economists rank below land and carbon taxes and that has nonetheless spread across most of the world.
+
+**What is new is the single frame.** Good studies exist for one family at a time: carbon taxes [@Carattini2018; @Klenert2018], fuel subsidies [@Clements2013], property tax [@SlackBird2014], wealth taxes [@OECD2018Wealth], the welfare state [@Pierson1994] and the process of tax reform in general [@OECD2010Reform; @Brys2011]. I have not found one that codes all four families on one template, counts the reforms that were recommended and never tried, and separates reforms that were repealed from reforms that were left to erode. Those two ends of the story, the proposal never made and the tax quietly frozen, turn out to hold a large share of the failures.
+
+**The United Kingdom gets the most depth, for three reasons.** Its constitution has few veto points, so a government with a majority can enact almost any tax, and the next government can repeal it: the variation is in what lasts, which is the thing to explain. Its record is unusually open, through Hansard, Cabinet and Treasury papers released after twenty years, and the reports of the Institute for Fiscal Studies, the Office for Budget Responsibility and the National Audit Office. And its four nations run natural experiments: Wales revalued homes for council tax in 2005 and England did not; Scotland set a minimum price for alcohol and England dropped the idea. The companion book *Plucked!* proposes a simplified tax and benefit system for the UK, and its claim to be politically feasible needs this evidence.
+
+# What counts as success: a funnel with six exits {#sec-funnel}
+
+**A reform can fail at six different points, and each point has a different cause.** @tbl-funnel sets out the outcome codes used in the catalogue. A reform is durable only if it is in force and working broadly as designed ten years on.
+
+| Code | Outcome | Where the reform died | Example |
+|---|---|---|---|
+| X | Not attempted | An official review recommended it; no government proposed it | Mirrlees Review (2011): replace council tax and stamp duty with a housing services tax |
+| W | Withdrawn or defeated | Proposed in a budget, bill or referendum, then dropped, voted down or struck down | Edinburgh congestion charge (2005 referendum); the 2017 rise in national insurance for the self-employed |
+| N | Never implemented | Enacted, then abandoned before it took effect | Cap on social care costs (legislated 2014, cancelled 2024) |
+| R | Reversed | Implemented, then repealed or replaced | Community charge, the "poll tax" (1989–93); Australia's carbon price (2012–14) |
+| E | Eroded | Still law, but hollowed out by freezes, lapsed indexation and reliefs | Council tax in England on 1991 values; fuel duty frozen since 2011 |
+| D | Durable | In force and working as designed ten years on | Landfill tax (1996); London congestion charge (2003); automatic enrolment in pensions (2012) |
+| T | Too early to tell | In force for under five years, or still contested | VAT on private school fees (2025) |
+
+: Outcome codes: the six exits from the reform funnel, and survival {#tbl-funnel}
+
+**Each exit has its own typical cause.** Reforms go unattempted when ministers can see the losers in advance. They are withdrawn when a veto point, a revolt or a referendum stops them. They are enacted and never implemented when the start date is set beyond the next election or the administration cannot deliver. They are reversed when the first bills arrive, or when the party that opposed them takes office. They erode when nobody defends an uprating or a revaluation that creates losers every year. A program that studied only the legislative fight would miss the first and last of these.
+
+<!-- BEGIN GENERATED: outcome-by-family -->
+<!-- END GENERATED: outcome-by-family -->
+
+: Cases in the first catalogue, by family and outcome {#tbl-outcomes}
+
+**Success here means that a reform survived, which is different from saying that it was good policy.** The catalogue includes bad taxes that failed, such as the poll tax, and regressive taxes that lasted, such as VAT, because both show how visibility, packaging and timing decide survival. It also includes cuts and removals, such as the abolition of inheritance tax in Sweden and Australia, because a tax that disappears is a transition too. The counts in @tbl-outcomes describe the catalogue and not the world: famous fights are over-represented, and @sec-limits explains how the next stage corrects for that.
+
+# What is already known {#sec-literature}
+
+**Five bodies of theory each predict part of the pattern.** The first is collective action. Small groups with large stakes organize, and large groups with small stakes do not [@Olson1965]. A tax relief, once granted, is priced into assets, so that removing it hurts owners who never gained from it [@Tullock1975]. Reforms with concentrated costs and diffuse benefits are the hardest kind [@Wilson1980], and most good taxes are of that kind.
+
+**The second is uncertainty and loss.** When people cannot tell in advance whether they will gain, a majority can oppose a reform that would benefit a majority, and support it once it is in place [@FernandezRodrik1991]. People weigh losses about twice as heavily as equal gains [@TverskyKahneman1991]. Together these predict that opposition peaks just before a reform starts and that reforms which survive their first years become hard to remove.
+
+**The third is visibility.** People respond less to taxes they do not see: shoppers underreact to a sales tax added at the till [@ChettyLooneyKroft2009], toll rates rose faster where electronic collection made them less noticeable [@Finkelstein2009], and property taxes are lower and revolts more common where owners pay the bill directly [@CabralHoxby2012]. Politicians know this, and choose instruments whose costs are hard to trace to them [@Arnold1990; @Weaver1986].
+
+**The fourth is timing.** Reforms pass through windows that open when a problem, a ready policy and a political opportunity coincide [@Kingdon1984]. Crises and the first months of a new government are the usual windows [@Williamson1994; @DrazenGrilli1993]. Heavy taxes on the rich were mostly the product of mass-mobilization wars, when the argument that the rich must share the sacrifice was accepted [@ScheveStasavage2016].
+
+**The fifth is institutions.** More veto players mean fewer reforms and fewer reversals [@Tsebelis2002], and countries' tax systems reflect how their constitutions distribute power [@Steinmo1993]. Reforms in the general interest last when they create a constituency that would lose from repeal, and unravel when they do not [@Patashnik2008]. Benefits create such constituencies easily; taxes rarely do [@Pierson1994].
+
+**The applied literature gives lists of lessons, drawn mostly from one family and mostly from successes.** For fuel subsidies the International Monetary Fund stresses a clear plan, communication, phasing and targeted compensation [@Clements2013]. For carbon taxes the advice is to phase in, to earmark or return the revenue and to explain it [@Carattini2018; @Klenert2018], though evidence from Canada and Switzerland suggests that dividends buy less support than hoped [@Mildenberger2022]. For property tax the advice is to revalue often and to phase in changes [@SlackBird2014]. The OECD's review of reforms across policy areas stresses an electoral mandate, communication, strong institutions and leadership [@OECD2010Reform; @Brys2011]. These lists are plausible. They have not been tested against a common set of cases that includes the failures, and they do not say which lesson matters most when two conflict.
+
+# Sixteen hypotheses in six groups {#sec-hypotheses}
+
+**The program turns the theory and the lessons into sixteen hypotheses that the cases can support or contradict.** @tbl-hypotheses groups them by the question they answer: who loses, how the reform is packaged, when it is tried, which institutions carry it, what story is told about it, and what happens afterwards. Each is paired with the cases that test it most sharply.
+
+| | Hypothesis | Sharpest tests in the catalogue |
+|---|-----------------------|------------------|
+| | **Who loses** | |
+| H1 | Concentrated, organized losers block or hollow out a reform unless they are bought off, exempted, or lack public sympathy and a threat to leave | UK windfall tax 1997 against Australia's resource super profits tax 2010; Sweden's refunded charge on nitrogen oxides |
+| H2 | A reform that makes many households identifiable cash losers on a known date fails, even when it is progressive on average | Abolition of the 10p rate 2008; tax credit cuts 2015; the poll tax |
+| H3 | A tax paid in a visible lump is more fragile than a tax withheld or embedded in prices | Income tax under PAYE against council tax bills and pump prices; Canada's 1991 swap of a hidden tax for a visible one |
+| | **How it is packaged** | |
+| H4 | A swap beats an addition: reforms that visibly cut another tax, or return the revenue, last longer | Landfill tax 1996 and climate change levy 2001 (both paired with cuts in employers' national insurance) against the fuel duty escalator |
+| H5 | Phasing and protection help, and cliff edges fail; but a long phase-in exposes a reform to repeal before it is complete | India's monthly diesel price steps 2013–14 against Bolivia's overnight rise 2010; the cap on care costs, never reached |
+| H6 | Property and land taxes fail at revaluation; frequent, automatic revaluation survives, and postponed revaluation ends in erosion or revolt | Scotland 1985, California 1978 and Pittsburgh 2001 against the annual revaluation in the Netherlands; Wales 2005 against England |
+| H7 | Automatic escalators are suspended when the underlying price spikes | UK fuel duty escalator 2000; France 2018; fuel tax cuts across Europe in 2022 |
+| | **When** | |
+| H8 | War, fiscal crisis, outside conditions and the first year of a government open windows; reforms tried outside them fail | Ireland's carbon tax 2010 and property tax 2013 under its bailout; wartime income taxes |
+| H9 | A manifesto mandate or a won referendum protects a reform; a surprise or a broken promise dooms it | Windfall tax 1997 and Australia's 1998 election on a goods and services tax against Australia's carbon price 2012 |
+| H10 | Opposition peaks just before implementation and falls afterwards, so a trial followed by a vote beats a vote followed by a trial | Stockholm 2006 against Edinburgh 2005 and Manchester 2008 |
+| | **Institutions** | |
+| H11 | A reform passed by one party over the other's opposition is repealed at the next change of government unless it has bedded in; cross-party processes produce durable reform | UK taxes on development value 1947–85 against the Pensions Commission 2002–06 |
+| H12 | A reform that outruns the state's capacity to value, compute or pay fails whatever its merits | The 1910 land valuation; tax credits 2003; Universal Credit 2013; against Ireland's property tax, collected by its revenue service |
+| | **The story** | |
+| H13 | The opponents' name for a reform sticks and frames the fight | "Poll tax", "death tax", "dementia tax", "bedroom tax" |
+| H14 | Burdens on the many are accepted only when the top is seen to pay too | France 2018, when a fuel tax rise followed a wealth tax cut; the UK budgets of 2012 and September 2022 |
+| H15 | Visible local earmarking wins support; national dividends win less than economists expect | London's charge and Nottingham's parking levy, both tied to transport spending, against carbon dividends in Canada and Switzerland |
+| | **Afterwards** | |
+| H16 | The commonest failure is freeze, not repeal: thresholds left unindexed, values left frozen, reliefs left to grow | Council tax on 1991 values; UK fuel duty since 2011; the US federal gasoline tax, unchanged since 1993 |
+
+: The hypotheses and their sharpest tests {#tbl-hypotheses}
+
+**Several of these hypotheses conflict, and the conflicts are where the program can add most.** Gradual phasing (H5) protects losers and also hands the next government an unfinished reform to cancel (H11). Low visibility (H3) helps a tax to survive and works against the mandate and trust that H9 says it needs. Buying off organized losers (H1) can leave a tax with so many exemptions that it erodes (H16). The matched pairs in @sec-design are chosen to show which force wins when two pull apart.
+
+# Design: three tiers and matched pairs {#sec-design}
+
+**The program works at three depths, because breadth and depth answer different questions.** Tier 1 is the catalogue: every case on one row, coded on the template in Annex B. It shows where in the funnel reforms die and which features go with survival. Tier 2 is about forty structured briefs of two pages each, written in matched pairs. They test whether the feature that the catalogue points to was in fact the cause. Tier 3 is twelve UK case studies from primary sources. They show how ministers and officials weighed the losers at the time, which secondary sources often reconstruct after the fact.
+
+**The matched pair is the main tool for telling causes from coincidences.** Each pair sets a reform that lasted against one that failed, in the same family and as close as possible in country and period, and differing in one main respect. @tbl-pairs lists the first sixteen.
+
+| Family | Lasted | Failed | Main difference | Tests |
+|---|-------------|-------------|-------------|---|
+| Harm | Stockholm congestion charge: seven-month trial, then a referendum (2006) | Edinburgh (2005) and Manchester (2008): referendum first | Whether voters had experienced the charge | H10 |
+| Harm | UK landfill tax (1996) | UK fuel duty escalator (1993–99) | Paid by firms and paired with a tax cut, against paid at the pump with no offset | H3, H4, H7 |
+| Harm | British Columbia carbon tax (2008) | Australia carbon price (2012–14) | Revenue returned through tax cuts and a won election, against a broken promise | H4, H9, H11 |
+| Harm | India: diesel price raised in small monthly steps (2013–14) | Bolivia (2010) and Nigeria (2012): large overnight rises, reversed | Step size and warning | H2, H5 |
+| Harm | Ireland's plastic bag levy (2002) | Denmark's tax on saturated fat (2011–13) | A cheap substitute and a simple base, against cross-border shopping and a complex base | H1, H12 |
+| Rent | Ireland's local property tax (2013) | Ireland's water charges (2014–16) | Collected by the revenue service with deduction at source, against a new utility and a new bill | H3, H12 |
+| Rent | UK windfall tax on privatized utilities (1997) | Australia's resource super profits tax (2010) | Manifesto, one-off and unpopular payers, against a surprise in an election year and an industry able to advertise | H1, H9 |
+| Rent | Planning obligations negotiated site by site (since 1990) | Development charge (1947), betterment levy (1967), development land tax (1976) | Local, negotiated and bipartisan, against national, in cash and partisan | H11 |
+| Rent | Wales: council tax revaluation (2005) | England: revaluation cancelled (2005), none since | Whether government accepted visible losers once | H6, H16 |
+| Rent | Australian Capital Territory: stamp duty to land tax over twenty years (from 2012) | New South Wales: opt-in property tax (2022), repealed 2023 | Bedded in before a change of government, against repealed after one | H5, H11 |
+| Progressive | UK capital gains tax (1965) | UK wealth tax (1974–76) | Administration ready and the Treasury behind it, against neither | H8, H12 |
+| Progressive | Germany's equalization of burdens levy (1952) | Germany's emergency levy (1919) | Paid over thirty years on agreed values, against a lump sum overtaken by inflation | H5, H14 |
+| Progressive | UK freeze of income tax thresholds (2021–) | UK abolition of the 10p rate (2008) | Losers invisible, against losers who could name their loss | H2, H3 |
+| Benefits | Pensions Commission and automatic enrolment (2002–12) | Funding of social care (1999–2024) | A cross-party process with a default, against repeated solo attempts that named who would pay | H11, H13 |
+| Benefits | Cuts to work allowances inside Universal Credit (2016) | The same cuts to tax credits (2015) | Future claimants, against current claimants told of their loss by letter | H2 |
+| Comparison | New Zealand's goods and services tax (1986) | Canada's (1991): the tax survived and the governing party did not | One rate with income tax cuts and compensation, against a visible tax replacing a hidden one | H3, H4 |
+
+: The first sixteen matched pairs {#tbl-pairs}
+
+**The twelve UK case studies carry the depth.** @tbl-uk lists them. Each covers a pair or a sequence, so that the same institutions and many of the same people appear on both sides of the comparison.
+
+| | Case study | Period | What it explains |
+|---|---------------------|---|-------------------|
+| P1 | Capital gains tax and the wealth tax that never was | 1965, 1974–76 | Why one new tax on capital lasted and the next was abandoned after a manifesto promise |
+| P2 | The 10p rate and the frozen thresholds | 2007–08, 2021– | Why a small visible loss forced a retreat and a much larger hidden one did not |
+| P3 | Death duties, from Harcourt to the farm relief | 1894–2026 | How reliefs turn a progressive tax into one that the well-advised avoid, and what happens when a government removes one |
+| L1 | Three taxes on development value and the negotiated survivor | 1947–85, 1990– | The reversal cycle: why owners withheld land and waited for repeal, and why planning obligations lasted |
+| L2 | Rates, poll tax, council tax and the revaluation that never came | 1985–2028 | Revaluation shock in Scotland, the collapse of a visible flat tax, and thirty years of frozen values |
+| L3 | Windfall and resource rent taxes | 1981, 1997, 2002–11, 2022– | When a government can tax a rent in one move, and how the North Sea regime lost and regained stability |
+| E1 | Fuel duty: the escalator, the protests and the long freeze | 1993–2026 | How an automatic rise broke at a price peak and never recovered |
+| E2 | VAT on domestic fuel against the landfill tax and climate change levy | 1993–2001 | Why a tax on household energy was defeated and taxes on business energy and waste were not |
+| E3 | Road pricing | 1964–2028 | London's success, the lost referendums, the national scheme dropped in 2007, the expansion of the emissions zone, and the charge on electric cars |
+| B1 | Three attempts to integrate tax and benefits | 1972, 2003, 2010– | Why the 1972 tax credit scheme fell, why tax credits overpaid, and what Universal Credit cost to deliver |
+| B2 | Pensions against social care | 1999–2025 | Why one commission produced a durable settlement and six attempts at the other did not |
+| B3 | Child benefit and its partial withdrawal | 1975–79, 2013, 2015 | Paying mothers instead of fathers, the leak that saved it, and the politics of taking a universal benefit away |
+
+: The twelve UK case studies {#tbl-uk}
+
+**Each case study uses the same four kinds of source.** The first is the public record: Hansard, budget documents, and the reports of the Institute for Fiscal Studies, the Office for Budget Responsibility, the National Audit Office and the House of Commons Library. The second is the archive: Cabinet, Treasury, Inland Revenue and Prime Minister's files at the National Archives, open after twenty years and so available to about 2005. The third is testimony: memoirs, diaries, the Institute for Government's interviews with former ministers, and new interviews for the cases since 2005. The fourth is measurement: the published tables of gainers and losers, the revenue raised, and opinion polls before and after, which test the experience effect directly.
+
+**The methods are those of structured, focused comparison.** Every case answers the same questions in the same order [@GeorgeBennett2005]. Within a case, process tracing checks whether the feature that distinguishes a pair did the work that the hypothesis says. Across cases, simple tables and qualitative comparative analysis [@Ragin1987] look for the combinations of features that go with survival, since the hypotheses are unlikely to work one at a time.
+
+# First patterns from the catalogue {#sec-patterns}
+
+PATTERNS-INTRO
+
+![Outcomes of the cases in the first catalogue, by family. Cases too early to tell are counted at the right of each bar. Source: the case catalogue (Annex A).](2.Source/figures/fig1-outcomes.png){#fig-outcomes width=100%}
+
+<!-- BEGIN GENERATED: features -->
+<!-- END GENERATED: features -->
+
+: Share of reforms that lasted, by design feature, among cases that a government tried and whose fate is known {#tbl-features}
+
+PATTERNS-BODY
+
+<!-- BEGIN GENERATED: hypotheses -->
+<!-- END GENERATED: hypotheses -->
+
+: Cases coded as supporting or contradicting each hypothesis {#tbl-tally}
+
+PATTERNS-END
+
+# Outputs and sequence {#sec-outputs}
+
+**The program has five work packages, and the first is done in draft.** @tbl-work sets them out. The order matters: the catalogue has to be made systematic before any count is published, and the UK case studies should start with the cases whose files are open and whose participants can still be interviewed.
+
+| | Work package | Output | Effort |
+|---|-----------------|-----------------------|---|
+| 1 | Catalogue | This note; then a public dataset with a codebook, built from systematic lists and coded twice | Draft done; 4–6 weeks to complete |
+| 2 | Matched pairs | Forty two-page briefs on one template, in twenty pairs | 8–10 weeks |
+| 3 | UK case studies | Twelve studies of 4,000–6,000 words from the archive and interviews; could form a short book | 6–9 months, part-time |
+| 4 | Synthesis | A paper testing the sixteen hypotheses, and a paper on the funnel: where good taxes die | 6–8 weeks after packages 1 and 2 |
+| 5 | Application | A transition plan for the UK system proposed in Part 1 and in *Plucked!*, with each step checked against the cases | 4 weeks after package 4 |
+
+: Work packages {#tbl-work}
+
+**Completing the catalogue means replacing a list of famous cases with systematic ones.** For each family there is a list that someone else has drawn up: every carbon price in the World Bank's dashboard, every net wealth tax recorded by the OECD, every recommendation of the Meade, Mirrlees, Layfield, Lyons, Henry and Carter reviews, and every tax measure in a UK budget since 1979 that was later reversed. Coding every item on those lists, by two coders working apart, removes the bias toward memorable fights and gives counts that can be published.
+
+**The synthesis should be written to be wrong in public.** Each hypothesis will be stated with the result that would count against it, before the briefs are written. Some will fail. The first pass already suggests that phasing in and returning revenue to households do less than the standard advice claims, and that administration matters more.
+
+**The application is the reason for the program.** Part 1 ended with a rule: change the system without concentrated losers, with good communication. The fifth work package turns that rule into a sequence of steps for one country, with a reason from the cases for each step and a named precedent for each risk.
+
+# Limits {#sec-limits}
+
+**The catalogue is a first pass and its counts should not be quoted as findings.** It was compiled in a single pass, with AI research assistance, from secondary sources. Cases were chosen because they are well known, which favors dramatic failures over quiet successes. One coder assigned each code, so the judgments on who lost, how visible the loss was and which hypotheses a case supports have not been tested against a second opinion. Annex A marks the cases whose dates and outcomes have not yet been checked against a source.
+
+**Three further limits apply to the method itself.** The reasons given for an outcome are those of historians, auditors and participants, and they may be rationalizations after the event. Survival is not merit: a reform can last because it is bad policy that suits a lobby. And recent cases are coded on little evidence, since a reform needs a change of government and a downturn before anyone can call it durable.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Annex A: The case catalogue {.appendix}
+
+**Each row is one attempt to introduce, raise, reform or remove a tax or benefit, with its outcome and the main reason the sources give.** Outcome codes: D durable, E eroded, R reversed, N never implemented, W withdrawn or defeated, X not attempted, T too early to tell. Years show the period in force; years in brackets show a proposal that never took effect. A dagger (†) marks a case whose dates and outcome were only partly checked against a source, and a double dagger (‡) one that rests on the coder's knowledge and is still to be checked. All coded fields and the sources for each case are in the spreadsheet `CaseCatalogue.xlsx` that accompanies this note.
+
+<!-- BEGIN GENERATED: annex -->
+<!-- END GENERATED: annex -->
+
+# Annex B: The coding template {.appendix}
+
+**Every case is coded on the same fields, so that cases from different families and countries can be compared.** @tbl-template lists them.
+
+| Field | What is recorded |
+|---|--------------------------------|
+| Family and type | Progressive taxes, land and rent, fuel and externalities, integrated benefits, or comparison; and the type of instrument |
+| Dates | Year first proposed, year in force, year ended |
+| Outcome | One of the seven codes in @tbl-funnel |
+| What happened, and why | Fifty words each, with the main reason attributed to its source |
+| Who lost | The rich few; an organized sector; an identifiable group of households; many households with a visible loss; many households with a hidden loss |
+| Salience | High (an annual bill or a pump price), medium, or low (withheld or embedded) |
+| Package | Add (a pure new burden), swap (another tax cut or revenue returned), cut, or restructure |
+| Protection | None, partial or full: phasing, grandfathering, exemptions or compensation |
+| Mandate | Manifesto, crisis, external, referendum, cross-party, surprise, court, or none |
+| Timing | War, crisis, first two years of a government, mid-term, or late in a term |
+| Administration | Ready, partly ready, or not ready to deliver |
+| Use of revenue | General, earmarked, or returned |
+| Hypotheses | Each hypothesis the case supports or contradicts |
+| Sources and status | Up to three sources; whether dates and outcome were checked |
+| Pair and tier | A natural comparison case; and whether the case merits a brief or a full study |
+
+: The coding template {#tbl-template}
+
