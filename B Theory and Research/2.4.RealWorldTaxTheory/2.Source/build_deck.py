@@ -241,12 +241,13 @@ def make(spec_path, out):
             nrow, ncol = len(rows), len(d["header"])
             rh = d.get("row_height") or min(0.42, 3.3 / nrow)
             fs = d.get("font_size", 12)
-            tbl = s.shapes.add_table(nrow, ncol, Inches(0.45), Inches(1.32), Inches(9.1), Inches(rh * nrow)).table
+            hh = d.get("header_height", rh)
+            tbl = s.shapes.add_table(nrow, ncol, Inches(0.45), Inches(1.32), Inches(9.1), Inches(hh + rh * (nrow - 1))).table
             widths = d.get("widths") or [9.1 / ncol] * ncol
             for j, wj in enumerate(widths):
                 tbl.columns[j].width = Inches(wj)
             for i, row in enumerate(rows):
-                tbl.rows[i].height = Inches(rh)
+                tbl.rows[i].height = Inches(hh if i == 0 else rh)
                 for j, val in enumerate(row):
                     c = tbl.cell(i, j)
                     c.fill.solid()
@@ -264,7 +265,7 @@ def make(spec_path, out):
                     c.margin_left = c.margin_right = Inches(0.06)
                     c.vertical_anchor = MSO_ANCHOR.MIDDLE
             if d.get("note"):
-                text(s, 0.45, d.get("note_y", 1.42 + rh * nrow), 9.1, 0.6, d["note"], size=11.5)
+                text(s, 0.45, d.get("note_y", 1.42 + hh + rh * (nrow - 1)), 9.1, 0.6, d["note"], size=11.5)
             source(s, d.get("source"))
         elif t == "closing":
             s = dark(prs, spec)

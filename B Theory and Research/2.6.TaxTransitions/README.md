@@ -1,6 +1,6 @@
 # 2.6 Why Good Taxes Fail, and How Some Succeed
 
-**Status:** Theory and Research Note No. 2.6, v0.1 (10 December 2026): a research program on tax transitions and a first catalogue of cases. Part 3 of *Real World Tax Theory* (note 2.4). New research awaiting Stephen's review; not on the website; not peer-reviewed. Number 2.5 is held for Part 2, on the basis of tax.
+**Status:** Theory and Research Note No. 2.6, v0.1 (10 December 2026): a research program on tax transitions and a first catalogue of cases. Part 3 of *Real World Tax Theory* (note 2.4). New research awaiting Stephen's review; not on the website; not peer-reviewed. Part 2, on the basis of tax, is note 2.5. Slides for this note are in the deck of note 2.4 (slides 43 to 50).
 
 **Question.** Why do good taxes fail politically, and what did the ones that lasted do differently?
 
@@ -39,7 +39,7 @@ Then render both `.qmd` files. With Quarto, use the house script (`H Writing Ins
 
 ## Open items for Stephen
 
-1. **Number and title.** Filed as 2.6 with 2.5 held for Part 2 (the basis of tax). The title is mine; the subtitle marks it as Part 3 of *Real World Tax Theory*.
+1. **Number and title.** Filed as 2.6; Part 2 (the basis of tax) is note 2.5. The title is mine; the subtitle marks it as Part 3 of *Real World Tax Theory*.
 2. **Half the catalogue is unchecked.** The research ran into the account's usage limit and then the search limit. Of 584 cases, 129 were checked against a source, 175 partly, and 280 rest on the coder's knowledge. The catalogue marks each (dagger, double dagger) and the spreadsheet has a `status` column. The least secure are the international benefits and VAT cases (91 of 114 rows from memory). No count should be quoted outside until the second pass.
 3. **The codes were assigned with the outcome in view.** The administration and salience codes are the most exposed. The note says this in its limits section; the remedy (two coders, systematic lists of cases) is work package 1.
 4. **Recent events were taken from search results, not from primary documents:** the fuel duty postponements of May and October 2026, the removal of the two-child limit (April 2026), the farm relief concessions (November and December 2025), California's and Washington's 2026 votes, France's suspension of its pension reform, Germany's replacement of Bürgergeld, Japan's food-rate bill. Check before quoting.
