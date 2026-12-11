@@ -1,6 +1,6 @@
 # 2.6 Why Good Taxes Fail, and How Some Succeed
 
-**Status:** Theory and Research Note No. 2.6, v0.1 (10 December 2026): a research program on tax transitions and a first catalogue of cases. Part 3 of *Real World Tax Theory* (note 2.4). New research awaiting Stephen's review; not on the website; not peer-reviewed. Part 2, on the basis of tax, is note 2.5. Slides for this note are in the deck of note 2.4 (slides 43 to 50).
+**Status:** Theory and Research Note No. 2.6, v0.1 (10 December 2026): a research program on tax transitions and a first catalogue of cases. Part 3 of *Real World Tax Theory* (note 2.4). New research awaiting Stephen's review; not on the website; not peer-reviewed. Part 2, on the basis of tax, is note 2.5. Slides for this note are in the deck of note 2.4 (slides 46 to 55 of v0.3).
 
 **Question.** Why do good taxes fail politically, and what did the ones that lasted do differently?
 
@@ -45,6 +45,6 @@ Then render both `.qmd` files. With Quarto, use the house script (`H Writing Ins
 4. **Recent events were taken from search results, not from primary documents:** the fuel duty postponements of May and October 2026, the removal of the two-child limit (April 2026), the farm relief concessions (November and December 2025), California's and Washington's 2026 votes, France's suspension of its pension reform, Germany's replacement of Bürgergeld, Japan's food-rate bill. Check before quoting.
 5. **Cabral and Hoxby (2012).** The NBER abstract contains two sentences with opposite signs. The note follows the paper's stated conclusion (where the tax is less visible, rates are higher and revolts fewer). Read the paper before this goes further.
 6. **Choices to confirm:** the sixteen pairs (Table 4 in the note), the twelve UK case studies, and whether the comparison family should grow beyond VAT and comprehensive reforms. The catalogue marks 38 UK cases as candidates for a full study.
-7. **Not done:** no deck of its own (slides 43 to 50 of the deck in `../2.4.RealWorldTaxTheory/1.Presentation/` cover this part); no website entry; the dataset is not published; the planning file (`0A …/5-TaskContextAndProjectPlans.md`) was not touched.
+7. **Not done:** no deck of its own (slides 46 to 55 of the deck in `../2.4.RealWorldTaxTheory/1.Presentation/` cover this part); no website entry; the dataset is not published; the planning file (`0A …/5-TaskContextAndProjectPlans.md`) was not touched.
 8. **A finding that bears on *Plucked!*.** The rule from Part 1 ("no concentrated losers") looks incomplete: in this pass, visible household losses stopped more reforms than organized sectors did, and revenue-neutral swaps did not protect a reform unless the same household saw both sides on the same day.
 9. **Whole paper.** This note is also Section 4 of the whole paper (`../2.4.RealWorldTaxTheory/RealWorldTaxTheoryParts1to3.qmd`, v0.2, with a six-page summary). That paper is now edited by hand: a change here, or to the catalogue counts, is not carried over to it or to its figures.

@@ -3,6 +3,8 @@
 Run from the paper folder:   python3 2.Source/make_figures_whole.py
 Output:                      2.Source/figures/whole/*.png  (300 dpi, drawn at the PDF's text width,
                              so that the type prints at its true size)
+                             1.Presentation/figures/summary/*.png  (the summary's less tall versions)
+                             1.Presentation/figures/deck/*.png     (slide-shaped versions for the deck)
 
 rent, top-rates, floor, reverse-wealth-tax and outcomes redraw the figures of notes 2.4, 2.5 and 2.6.
 argument, elasticity-map, rules-timeline, funnel, features and able-willing are new. They show rankings, dates and
@@ -50,7 +52,7 @@ plt.rcParams.update({
 def save(fig, name):
     fig.savefig(OUT / f"{name}.png", dpi=300, facecolor="white")
     plt.close(fig)
-    print("wrote", f"2.Source/figures/whole/{name}.png")
+    print("wrote", (OUT / f"{name}.png").relative_to(HERE.parent))
 
 
 def ygrid(ax):
@@ -246,6 +248,55 @@ def rules_timeline(name="rules-timeline", height=4.9):
     save(fig, name)
 
 
+def rules_timeline_deck(name="rules-timeline", height=2.5):
+    """The same four rules and dates as rules_timeline, laid out for a slide: the name of each rule sits to the left of
+    its line and every label is one line."""
+    # (year, label, side: 1 above the line or -1 below, alignment)
+    lanes = [
+        ("VAT where the buyer is", "About 175 countries have a VAT", [
+            (2015, "EU: digital services", 1, "center"),
+            (2018, "US states: remote sellers", -1, "center"),
+            (2021, "EU: one-stop shop", 1, "center")]),
+        ("Reporting of bank accounts", "171 million accounts in 2024", [
+            (2010, "US reporting law", 1, "left"),
+            (2014, "OECD standard", -1, "center"),
+            (2017, "Exchange begins", 1, "center"),
+            (2024, "116 jurisdictions", -1, "center")]),
+        ("Minimum tax on profit", "50 domestic top-up taxes", [
+            (2021.8, "15 percent agreed", -1, "right"),
+            (2022.95, "EU directive", 1, "right"),
+            (2024, "Ireland, Switzerland at 15%", 1, "left"),
+            (2026.05, "US groups exempt", -1, "center")]),
+        ("Carbon priced at the border", "UK links its system from 2028", [
+            (2023.4, "EU regulation", 1, "center"),
+            (2026.0, "In full force", -1, "center"),
+            (2027.7, "First payment", 1, "center")]),
+    ]
+    fig = plt.figure(figsize=(W, height))
+    ax = fig.add_axes([0.3, 0.115, 0.69, 0.875])
+    for i, (lane, result, events) in enumerate(lanes):
+        y = len(lanes) - 1 - i
+        ax.plot([2009.3, 2029.0], [y, y], color=RULE, lw=1.2, zorder=1)
+        ax.text(-0.42, y + 0.04, lane, color=BLUE, fontsize=9, fontweight="semibold", va="bottom",
+                transform=ax.get_yaxis_transform())
+        ax.text(-0.42, y - 0.06, result, color=MUTED, fontsize=8, va="top", style="italic",
+                transform=ax.get_yaxis_transform())
+        for x, label, side, ha in events:
+            ax.plot([x], [y], "o", ms=7, color=BLUE, mec="white", mew=1.5, zorder=3)
+            dx = {"center": 0, "left": -0.25, "right": 0.25}[ha]
+            ax.text(x + dx, y + side * 0.13, label, ha=ha, va="bottom" if side > 0 else "top", color=INK,
+                    fontsize=7.8)
+    ax.set_xlim(2009.0, 2029.4)
+    ax.set_ylim(-0.5, len(lanes) - 0.52)
+    ax.set_xticks(range(2010, 2029, 2))
+    ax.set_yticks([])
+    for sp in ("left", "top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+    save(fig, name)
+
+
 # ---------------------------------------------------------------- the catalogue (counts as in the tables of Section 4)
 COUNTS = {"D": 217, "E": 52, "R": 116, "N": 26, "W": 91, "X": 36, "T": 46}       # all 584 cases
 FAMILIES = [   # family, D, E, R, N, W, X, T
@@ -309,10 +360,10 @@ def funnel(name="funnel", height=2.9):
     save(fig, name)
 
 
-def outcomes():
+def outcomes(name="outcomes", height=3.0):
     order = [("Durable", BLUE), ("Eroded", BLUE_L), ("Reversed", RED), ("Never implemented", RED_M),
              ("Withdrawn or defeated", RED_L), ("Not attempted", GREY)]
-    fig, ax = plt.subplots(figsize=(W, 3.0))
+    fig, ax = plt.subplots(figsize=(W, height))
     for i, row in enumerate(FAMILIES):
         y = len(FAMILIES) - 1 - i
         left = 0
@@ -337,10 +388,10 @@ def outcomes():
     ax.legend(handles, [l for l, _ in order], ncol=3, loc="upper center", bbox_to_anchor=(0.42, -0.2),
               frameon=False, fontsize=8, handlelength=1.1, handleheight=1.0, columnspacing=1.6, labelcolor=INK)
     fig.tight_layout()
-    save(fig, "outcomes")
+    save(fig, name)
 
 
-def features(name="features", groups=None, height=None):
+def features(name="features", groups=None, height=None, left=0.5):
     groups = groups or [g for g, _ in FEATURES]
     data = [(g, rows) for g, rows in FEATURES if g in groups]
     n_rows = sum(len(r) for _, r in data) + len(data) * 0.75
@@ -348,8 +399,8 @@ def features(name="features", groups=None, height=None):
     y = 0.0
     ticks = []
     for g, rows in data:
-        ax.text(-0.98, y, g, ha="left", va="center", fontsize=8.5, fontweight="semibold", color=BLUE,
-                transform=ax.get_yaxis_transform())
+        ax.text(-(left - 0.0247) / (0.985 - left), y, g, ha="left", va="center", fontsize=8.5, fontweight="semibold",
+                color=BLUE, transform=ax.get_yaxis_transform())
         y -= 0.85
         for label, cases, pct in rows:
             ax.barh(y, pct, height=0.62, color=BLUE, edgecolor="white", linewidth=1.5)
@@ -370,7 +421,7 @@ def features(name="features", groups=None, height=None):
     ax.set_xticks([])
     for s in ("left", "bottom"):
         ax.spines[s].set_visible(False)
-    fig.subplots_adjust(left=0.5, right=0.985, top=0.99, bottom=0.01)
+    fig.subplots_adjust(left=left, right=0.985, top=0.99, bottom=0.01)
     save(fig, name)
 
 
@@ -484,6 +535,28 @@ def summary_set():
         shutil.copyfile(OUT / f"{name}.png", SUMMARY / f"{name}.png")
 
 
+# ---------------------------------------------------------------- the figures of the slide deck
+DECK = HERE.parent / "1.Presentation" / "figures" / "deck"
+
+
+def deck_set():
+    """The deck (1.Presentation/slides.json) shows five of the drawings across a full slide. They are drawn 6.5 inches
+    wide and about 2.5 high and placed 9.1 inches wide, so 8.5 point type shows at about 12 point. The type is Carlito,
+    which has the metrics of the deck's Calibri, and the shaded band takes the deck's pale green."""
+    global OUT, W, TINT
+    paper = (OUT, W, TINT)
+    OUT, W, TINT = DECK, 6.5, "#EEF3EE"
+    DECK.mkdir(parents=True, exist_ok=True)
+    family = "Carlito" if any(f.name == "Carlito" for f in fm.fontManager.ttflist) else FAMILY
+    with plt.rc_context({"font.family": family}):
+        elasticity_map(height=2.5)
+        rules_timeline_deck(height=2.5)
+        funnel(height=2.3)
+        outcomes(height=2.5)
+        features(groups=[g for g, _ in FEATURES if g != "Packaging"], height=2.5, left=0.4)
+    OUT, W, TINT = paper
+
+
 if __name__ == "__main__":
     argument()
     rent()
@@ -497,3 +570,4 @@ if __name__ == "__main__":
     features()
     able_willing()
     summary_set()
+    deck_set()

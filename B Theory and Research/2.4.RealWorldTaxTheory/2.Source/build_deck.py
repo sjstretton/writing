@@ -16,6 +16,9 @@ Because this deck is longer than the house ten slides, it adds five types:
 
 Chart spec: {"kind": "line" | "stacked", "categories": [...], "series": [{"name", "values"}],
              "ymax", "yformat", "ytitle"}. "line" draws an XY line chart (numeric x axis); "stacked" a stacked column.
+
+The "figure" slides show drawings from 1.Presentation/figures/deck/, which 2.Source/make_figures_whole.py makes in the
+shape of a slide (see deck_set there). Redraw them before building if the catalogue's counts change.
 """
 import importlib.util
 import json
@@ -142,8 +145,9 @@ def make(spec_path, out):
             text(s, 0.6, 4.55, 8.8, 0.4, d.get("author", ""), size=11, color=PALE)
         elif t == "section":
             s = dark(prs, spec)
-            text(s, 0.6, 1.0, 1.6, 1.2, d["number"], size=60, color=LEAF, font=HEAD, anchor=MSO_ANCHOR.BOTTOM)
-            text(s, 0.6, 2.25, 8.8, 0.9, d["title"], size=30, color=WHITE, font=HEAD, anchor=MSO_ANCHOR.TOP)
+            up = 0.45 if len(d["title"]) > 44 else 0.0     # a title of two lines starts higher, clear of the message
+            text(s, 0.6, 1.0 - up, 1.6, 1.2, d["number"], size=60, color=LEAF, font=HEAD, anchor=MSO_ANCHOR.BOTTOM)
+            text(s, 0.6, 2.25 - up, 8.8, 0.9 + up, d["title"], size=30, color=WHITE, font=HEAD, anchor=MSO_ANCHOR.TOP)
             if d.get("message"):
                 text(s, 0.6, 3.25, 8.6, 1.5, d["message"], size=15, color=PALE)
         elif t == "stats":

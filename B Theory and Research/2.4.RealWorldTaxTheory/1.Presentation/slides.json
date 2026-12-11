@@ -5,10 +5,10 @@
   {
    "type": "title",
    "title": "Real World Tax Theory",
-   "subtitle": "What a good tax system looks like, who can collect it, and how to get there",
+   "subtitle": "What to tax, who can collect it, and how to get there",
    "message": "Tax what cannot move and what does harm: rent, above all the rent of land, and pollution, above all carbon. Collect it where the base cannot leave and the government that collects gains by doing so. Make the change without leaving households a visible loss.",
    "author": "Stephen J. Stretton · writing in a personal capacity",
-   "notes": "The deck runs in three parts. Part 1 (note 2.4): what theory, history and politics say a good tax system looks like. Part 2 (note 2.5): the basis of tax, which is the problem of avoidance. Part 3 (note 2.6): the transition, which is the problem of politics. Slides 1 to 25 are Part 1, 26 to 42 Part 2, 43 to 50 Part 3."
+   "notes": "The deck follows the paper of the same name (Theory and Research Notes 2.4 to 2.6, edited into one text) in three steps and a conclusion. What to tax: slides 5 to 27. Who can collect it: slides 28 to 45. How to get there: slides 46 to 55. Conclusions: slides 56 to 59."
   },
   {
    "type": "stats",
@@ -33,38 +33,64 @@
    "notes": "Johansson et al. (2008, OECD WP 620) and Arnold et al. (2011, Economic Journal) rank taxes by harm to long-run GDP per capita: corporate income taxes most harmful, then personal income taxes, then consumption taxes, with recurrent taxes on immovable property least harmful. The Economists' Statement on Carbon Dividends appeared in the Wall Street Journal on 17 January 2019."
   },
   {
+   "type": "stats",
+   "part": "Overview",
+   "title": "Theory's best taxes raise little, mobile bases escape, and fewer than half of reforms last",
+   "stats": [
+    {
+     "value": "0.94%",
+     "label": "of GDP raised by recurrent taxes on immovable property, on average in the OECD in 2024"
+    },
+    {
+     "value": "21.2%",
+     "label": "average OECD corporate tax rate in 2025, down from 28.0% in 2000"
+    },
+    {
+     "value": "36%",
+     "label": "of multinational profit booked in tax havens"
+    },
+    {
+     "value": "43%",
+     "label": "of the reforms that governments tried are coded durable, in a first catalogue of 584 attempts"
+    }
+   ],
+   "text": "The taxes that theory ranks first raise the least, the bases that can move have been moving, and about half of the reforms that governments try do not last. The deck takes these in turn: what to tax, who can collect it, and how to get there.",
+   "source": "OECD Revenue Statistics 2026; OECD Corporate Tax Statistics 2025; Tørsløv, Wier and Zucman (2023); case catalogue, first pass.",
+   "notes": "These are the four numbers of the short summary of the paper. The 43 percent is a first-pass result: each case in the catalogue was coded once and about half have not yet been checked against a source."
+  },
+  {
    "type": "cards",
    "part": "Overview",
-   "title": "The argument in three parts: what to tax, who can collect it, and how to get there",
+   "title": "The argument runs in three steps: what to tax, who can collect it, and how to get there",
    "cols": 3,
    "cards": [
     {
-     "head": "Part 1 · What to tax",
-     "text": "Tax rent and harm on bases that cannot leave. Four paradigms; Ramsey, Mirrlees and Kalecki; the instruments; and the politics of concentrated losers. Note 2.4."
+     "head": "Step 1 · What to tax",
+     "text": "Rent and harm, on bases that cannot leave: land, natural resources, consumption where the buyer is, and carbon, beside a simple, progressive income tax."
     },
     {
-     "head": "Part 2 · Who can collect it",
-     "text": "A tax needs a government that is able to collect it and gains by collecting it. The reverse wealth tax, unilateral cooperation, the European Union and the parallel in climate policy. Note 2.5."
+     "head": "Step 2 · Who can collect it",
+     "text": "A government that is able and willing. Tax each base by residence, source or destination, whichever holds it. For wealth, a reverse wealth tax. Start with rules that others gain by copying."
     },
     {
-     "head": "Part 3 · How to get there",
-     "text": "Why good taxes fail and how some succeed: a first catalogue of 584 attempts at reform and what separates the ones that lasted. Note 2.6."
+     "head": "Step 3 · How to get there",
+     "text": "Reforms that households do not meet as a bill. In a first catalogue of 584 attempts, those collected out of sight, delivered by a ready administration and agreed across parties lasted far more often."
     }
    ],
-   "text": "Two problems stand between theory and practice: avoidance, since capital was freed to move, and a transition whose losers can see their loss. Parts 2 and 3 take them in turn.",
-   "notes": "This slide replaces the six-card summary of the first version. The detail of Part 1 is in the slides that follow.",
+   "text": "Each step answers a problem that the one before leaves open: a good base can still leave, and a good tax still has to survive its introduction. The conclusions put the three together in one design.",
+   "notes": "The three steps are Sections 2, 3 and 4 of the paper, and the conclusions are Section 5. The detail of each step is in the slides that follow its divider.",
    "text_size": 13.5
   },
   {
    "type": "section",
    "number": "1",
-   "title": "What a good tax system looks like",
-   "message": "Four paradigms, the law of rent, the post-war system, the theory of Ramsey, Mirrlees and Kalecki, the instruments, and Olson's politics of reform. Note 2.4.",
-   "notes": "Part 1 is unchanged from the first version of the deck, apart from this divider."
+   "title": "What to tax: rent and harm, on bases that cannot leave",
+   "message": "Four paradigms, the law of rent, the post-war system, the theory of Ramsey, Mirrlees and Kalecki, the instruments, and Olson's politics of reform. Section 2 of the paper.",
+   "notes": "This step reads four traditions in economics against optimal tax theory and the record of real tax systems. It ends with two problems that theory alone does not solve: avoidance and the transition."
   },
   {
    "type": "table",
-   "part": "Part 1: Paradigms",
+   "part": "What to tax · Paradigms",
    "title": "Four paradigms disagree about what to tax, and each answers a different problem",
    "header": [
     "Paradigm",
@@ -111,7 +137,7 @@
   },
   {
    "type": "chart",
-   "part": "Part 1: The law of rent",
+   "part": "What to tax · The law of rent",
    "title": "The law of rent: better land earns a surplus over the margin, and taxing it changes no decision",
    "chart": {
     "kind": "stacked",
@@ -177,7 +203,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 1: The law of rent",
+   "part": "What to tax · The law of rent",
    "title": "Three arguments for a land value tax: it returns value others created, distorts nothing and falls on the rich",
    "cards": [
     {
@@ -198,7 +224,7 @@
   },
   {
    "type": "chart",
-   "part": "Part 1: Post-war paradigm",
+   "part": "What to tax · Post-war paradigm",
    "title": "After 1945 the United States taxed top incomes and corporate profit at rates that now seem impossible",
    "chart": {
     "kind": "line",
@@ -504,7 +530,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Post-war paradigm",
+   "part": "What to tax · Post-war paradigm",
    "title": "The post-war system taxed income that was consumed or hoarded, and spared income that was reinvested",
    "left": {
     "title": "Taxed heavily",
@@ -553,8 +579,8 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Post-war paradigm",
-   "title": "Was it better? Growth was faster, but causation is unproven either way; the lasting lesson is about the base",
+   "part": "What to tax · Post-war paradigm",
+   "title": "Growth was faster under the post-war system, but causation is unproven either way; the lasting lesson is about the base",
    "left": {
     "title": "The case for",
     "items": [
@@ -595,7 +621,7 @@
   },
   {
    "type": "formula",
-   "part": "Part 1: Tax theory",
+   "part": "What to tax · Tax theory",
    "title": "Ramsey (1927): to raise revenue at least cost, tax each good in inverse proportion to how much its demand responds",
    "formula": "tᵢ / (1 + tᵢ) = θ / εᵢ",
    "formula_note": "tᵢ = tax on good i; εᵢ = its price elasticity of demand; θ = the same for every good (independent demands, perfectly elastic supply)",
@@ -621,7 +647,7 @@
   },
   {
    "type": "formula",
-   "part": "Part 1: Tax theory",
+   "part": "What to tax · Tax theory",
    "title": "Mirrlees (1971) framed the trade-off between equity and effort; its modern form puts top rates at 70–80%",
    "formula": "τ* = 1 / (1 + a · e)",
    "formula_note": "τ* = revenue-maximizing top rate; a = Pareto parameter of top incomes (about 1.5 in the US); e = elasticity of taxable income",
@@ -647,7 +673,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 1: Tax theory",
+   "part": "What to tax · Tax theory",
    "title": "Kalecki (1937): who bears a tax depends on what the revenue is spent on, and a tax on capital is best for jobs",
    "cards": [
     {
@@ -668,7 +694,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Tax theory",
+   "part": "What to tax · Tax theory",
    "title": "Two kinds of elasticity: the real response is set by nature, the avoidance response by the tax code",
    "left": {
     "title": "Economic elasticity",
@@ -709,9 +735,17 @@
    "source": "Slemrod (1995); Slemrod and Kopczuk (2002); Saez, Slemrod and Giertz (2012); Tørsløv, Wier and Zucman (2023)."
   },
   {
+   "type": "figure",
+   "part": "What to tax · Tax theory",
+   "title": "Mapped by both elasticities, three bases are hard to avoid: land, consumption at destination and carbon charged upstream",
+   "image": "figures/deck/elasticity-map.png",
+   "source": "Author's qualitative ranking from the literature; Real World Tax Theory, Table 2 and Figure 4.",
+   "notes": "The vertical axis is the avoidance elasticity, which the tax code sets. The horizontal axis is the economic elasticity, which nature sets. Carbon sits at the right on purpose: a high real response is the aim of the tax. The ranking is a judgment from the literature and has not been measured. The next slide gives the reason for each position."
+  },
+  {
    "type": "table",
-   "part": "Part 1: Tax theory",
-   "title": "What is most inelastic? Land and consumption at destination score low on both kinds of elasticity",
+   "part": "What to tax · Tax theory",
+   "title": "The reasons differ by base: land cannot move, buyers rarely do, and profit and financial wealth can be booked elsewhere",
    "header": [
     "Base",
     "Economic elasticity",
@@ -770,11 +804,11 @@
      "Needs international norms"
     ]
    ],
-   "source": "Author's qualitative ranking from the literature cited in the note."
+   "source": "Author's qualitative ranking from the literature cited in Real World Tax Theory, Section 2.5."
   },
   {
    "type": "table",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "The broad taxes each have a weak point; the fix is to tax rent and consumption, not saving and the normal return",
    "header": [
     "Tax",
@@ -820,7 +854,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "Norway taxes all income on a broad base, exempts the normal return, and taxes resource rent at 78%",
    "cols": 2,
    "cards": [
@@ -845,7 +879,7 @@
   },
   {
    "type": "stats",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "Carbon taxes are the economists' main climate route, but they cover under a third of emissions at low prices",
    "stats": [
     {
@@ -866,7 +900,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "Property taxes on land are green taxes: Singapore and Hong Kong use land value to build compact, transit-based cities",
    "left": {
     "title": "Singapore",
@@ -914,7 +948,7 @@
   },
   {
    "type": "table",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "Adam Smith's four maxims still hold; a modern list adds neutrality, pricing harm and resistance to avoidance",
    "header": [
     "Smith (1776)",
@@ -966,7 +1000,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Instruments",
+   "part": "What to tax · Instruments",
    "title": "Tax at source what is tied to a place, and at destination what follows the customer",
    "left": {
     "title": "Source (origin) basis",
@@ -1007,7 +1041,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 1: Political economy",
+   "part": "What to tax · Political economy",
    "title": "Olson: reforms that impose concentrated costs are blocked, so tax systems settle into a pact around the status quo",
    "cols": 2,
    "cards": [
@@ -1034,7 +1068,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: Political economy",
+   "part": "What to tax · Political economy",
    "title": "Applied to institutions: a general rule of liability can pass where a tax cannot, because its losers are not yet known",
    "left": {
     "title": "Economics: a Pigouvian tax",
@@ -1075,7 +1109,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 1: A great tax system",
+   "part": "What to tax · A great tax system",
    "title": "A great tax system: high tax on rent, the right tax on harm, simple, unavoidable and progressive",
    "cols": 3,
    "cards": [
@@ -1108,7 +1142,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 1: A great tax system",
+   "part": "What to tax · A great tax system",
    "title": "Two problems stand in the way: avoidance, since capital was freed to move, and a transition whose losers are concentrated",
    "left": {
     "title": "Avoidance",
@@ -1159,13 +1193,13 @@
   {
    "type": "section",
    "number": "2",
-   "title": "The basis of tax: able and willing",
-   "message": "Avoidance is the first of the two problems. A tax works only where the government that levies it is able to collect it and gains by collecting it. Rules that one large jurisdiction applies alone, and that others gain by copying, have done more since 2010 than treaties. Note 2.5.",
-   "notes": "Part 2 is new in this version of the deck. It follows note 2.5, A Tax Needs a Government That Can Collect It and Wants To."
+   "title": "Who can collect it: a government that is able and willing",
+   "message": "Avoidance is the first of the two problems. A tax works only where the government that levies it is able to collect it and gains by collecting it. Rules that one large jurisdiction applies alone, and that others gain by copying, have done more since 2010 than treaties. Section 3 of the paper.",
+   "notes": "This step states a test of which government can collect which tax and applies it to wealth, profit and carbon."
   },
   {
    "type": "formula",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The avoidance elasticity belongs to a government and the connection it uses, not to a base",
    "formula": "t* = 1 / (1 + e),    e = real + avoidance + exit",
    "formula_note": "The rate that raises most revenue. With e = 0.25 it is 80 percent; with e = 1, 50 percent; with e = 4, 20 percent.",
@@ -1187,12 +1221,12 @@
      "text": "a one-point cut in a Swiss canton's wealth tax raises reported wealth by at least 43 percent in six years; a quarter of that is people moving."
     }
    ],
-   "source": "Slemrod and Kopczuk (2002); Brülhart, Gruber, Krapf and Schmidheiny (2022); note 2.5.",
-   "notes": "Part 1 separated the real and the avoidance elasticity. Part 2 adds exit and the point that exit depends on the connection. For land taxed where it sits all three terms are near zero, so the limit on the rate is political."
+   "source": "Slemrod and Kopczuk (2002); Brülhart, Gruber, Krapf and Schmidheiny (2022); Real World Tax Theory, Section 3.2.",
+   "notes": "The first step separated the real and the avoidance elasticity. This step adds exit and the point that exit depends on the connection. For land taxed where it sits all three terms are near zero, so the limit on the rate is political."
   },
   {
    "type": "table",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The test: a tax works where the government is able to collect it and gains by collecting it",
    "header": [
     "",
@@ -1220,11 +1254,11 @@
     ]
    ],
    "note": "\"Able\" is resistance to avoidance plus ease of administration. \"Willing\" is incentive compatibility (Devereux et al. 2021), extended to the ministries and councils inside a country.",
-   "notes": "This is the thesis of Part 2: the tax issuer has to be able and also has to gain. Most failures of modern taxation fail one of the two tests."
+   "notes": "This is the thesis of the second step: the tax issuer has to be able and also has to gain. Most failures of modern taxation fail one of the two tests."
   },
   {
    "type": "cards",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "cols": 3,
    "title": "Three connections give a government its claim to tax, and each can carry different bases",
    "cards": [
@@ -1247,7 +1281,7 @@
   },
   {
    "type": "table",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "Match each base to the connection under which its government passes both tests",
    "header": [
     "Base",
@@ -1302,12 +1336,12 @@
      "The consuming country: its industry is not undercut"
     ]
    ],
-   "source": "Note 2.5, Table 3.",
-   "notes": "This is the Part 1 system again, with the reason each tax survives open borders."
+   "source": "Real World Tax Theory, Table 6.",
+   "notes": "This is the system of the first step again, with the reason each tax survives open borders."
   },
   {
    "type": "chart",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "A rule that says \"if you do not tax this, I will\" moves a low-tax jurisdiction's best rate up to the floor",
    "chart": {
     "kind": "line",
@@ -1442,12 +1476,12 @@
      "text": "Ireland, Switzerland, Singapore, Hong Kong, the UAE and Bermuda adopted 15% taxes in 2024 and 2025."
     }
    ],
-   "source": "Johannesen (2022); Hebous and Keen (2023); note 2.5, Figure 1.",
-   "notes": "The dates of adoption by the low-tax jurisdictions are from memory and were not rechecked for this version."
+   "source": "Johannesen (2022); Hebous and Keen (2023); Real World Tax Theory, Figure 5.",
+   "notes": "The dates of adoption by the low-tax jurisdictions are from memory and were not rechecked."
   },
   {
    "type": "chart",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The reverse wealth tax: tax assets where they sit and give each resident a large allowance, so that leaving raises the bill",
    "chart": {
     "kind": "line",
@@ -1538,12 +1572,12 @@
      "text": "so owners behind companies and trusts disclose themselves or pay the full rate."
     }
    ],
-   "source": "Stretton and Styles (2020), Plucked!; paper 2.1; note 2.5, Figure 2.",
+   "source": "Stretton and Styles (2020), Plucked!; Working Paper 2.1; Real World Tax Theory, Figure 6.",
    "notes": "In the earlier versions the allowance could be paid out to residents below it, by analogy with a negative income tax, which is the origin of the name. With an allowance of $1 million the payment would be expensive, so here it is a threshold."
   },
   {
    "type": "twocol",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "Each part of the reverse wealth tax exists somewhere; the combination does not, and it is not yet costed",
    "left": {
     "title": "Precedents",
@@ -1595,13 +1629,13 @@
      }
     ]
    },
-   "source": "IRS (2026); Government of British Columbia (2026); CJEU C-376/03 and C-181/12; note 2.5.",
+   "source": "IRS (2026); Government of British Columbia (2026); CJEU C-376/03 and C-181/12; Real World Tax Theory, Section 3.5.",
    "notes": "Australia's state surcharges on foreign owners conflicted with tax treaties and survive because the federal parliament overrode the treaties in 2024; the High Court upheld that in October 2025. Several of the precedents are from memory; see the README of note 2.5.",
    "size": 13
   },
   {
    "type": "cards",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "cols": 2,
    "title": "What has worked since 2010 is unilateral cooperation: one large jurisdiction acts alone in a way that others gain by copying",
    "cards": [
@@ -1627,8 +1661,16 @@
    "text_size": 12.5
   },
   {
+   "type": "figure",
+   "part": "Who can collect it",
+   "title": "Four rules spread between 2010 and 2028, and none needed a treaty to begin",
+   "image": "figures/deck/rules-timeline.png",
+   "source": "Dates and sources in Real World Tax Theory, Section 3.6 and Figure 7.",
+   "notes": "Each rule began with one jurisdiction acting on its own market, its own banks or its own border. The United States legislated on the reporting of accounts in 2010; the OECD wrote the common standard in 2014 and automatic exchange began in 2017. The minimum tax was agreed in 2021, the EU directive followed at the end of 2022, and Ireland and Switzerland raised their own rates in 2024. US-parented groups have been exempt from the two backstop rules since January 2026. The border carbon adjustment was legislated in 2023, applies in full from 2026, and the first payment is due in 2027."
+  },
+  {
    "type": "cards",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "cols": 4,
    "title": "A norm follows the rule, and the contest that used to lower rates becomes a race to the top",
    "cards": [
@@ -1650,13 +1692,13 @@
     }
    ],
    "text": "The recipe: use a connection where you are able; apply the rule to everyone who touches it; credit the same tax paid at home; choose a rule that still works when every country has it; have a large market behind it.",
-   "source": "Note 2.5, section 6; Stretton (2025), Designing a Race to the Top.",
+   "source": "Real World Tax Theory, Section 3.6; Stretton (2025), Designing a Race to the Top.",
    "notes": "A norm changes what a hold-out has to explain. Bank secrecy was an ordinary national policy in 2008 and a reason to be listed in 2017. The same rule works between tiers of government: Spain's solidarity tax of 2022 credits regional wealth tax, and Madrid, which had set its rate to zero, restored its own tax to keep the money.",
    "text_size": 13
   },
   {
    "type": "twocol",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "What failed asked for consent, and what spread is as strong as the market behind it",
    "left": {
     "title": "Failed: needed a treaty or a unanimous vote",
@@ -1707,7 +1749,7 @@
   },
   {
    "type": "stats",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The European Union is best placed to start such rules, and its power is that of a market",
    "stats": [
     {
@@ -1733,7 +1775,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The EU's record is mostly destination and information; its limits are unanimity and the United States",
    "left": {
     "title": "Record",
@@ -1784,7 +1826,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "Carbon priced at origin is a source tax on a mobile base; priced at destination it behaves like VAT",
    "left": {
     "title": "At origin: where goods are made",
@@ -1828,7 +1870,7 @@
   },
   {
    "type": "table",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "One structure in four fields: a rule, relief for tax paid at home, and a reply",
    "header": [
     "",
@@ -1889,7 +1931,7 @@
   },
   {
    "type": "twocol",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "title": "The response to the EU's border carbon adjustment has begun, and it is small so far",
    "left": {
     "title": "What has happened",
@@ -1940,7 +1982,7 @@
   },
   {
    "type": "cards",
-   "part": "Part 2: Basis of tax",
+   "part": "Who can collect it",
    "cols": 2,
    "title": "A system built on the test leaves a short list for treaties, and it has limits",
    "cards": [
@@ -1962,20 +2004,20 @@
      "text": "Measured exit is smaller than feared: Norway lost about 2% of wealth tax revenue to leavers. Destination moves revenue toward consuming countries. Only large markets can start such rules. The reverse wealth tax is not costed."
     }
    ],
-   "source": "Note 2.5, sections 9 and 10; Ring (2026).",
+   "source": "Real World Tax Theory, Sections 3.9 and 3.10; Ring (2026).",
    "notes": "The Norway figure is from a working paper seen through its abstract. A residence tax on wealth is possible with a charge on leavers and third-party reporting; the argument is about which connection asks least of the state.",
    "text_size": 13
   },
   {
    "type": "section",
    "number": "3",
-   "title": "The transition: why good taxes fail",
-   "message": "The second problem is politics. A research program and a first catalogue of 584 attempts at reform. These are first-pass findings: each case was coded once, and about half have not yet been checked against a source. Note 2.6.",
-   "notes": "Part 3 is new in this version of the deck. It follows note 2.6, Why Good Taxes Fail, and How Some Succeed."
+   "title": "How to get there: the reforms that last",
+   "message": "The second problem is politics. A first catalogue of 584 attempts at reform shows where reforms die and which features go with survival. These are first-pass results: each case was coded once, and about half have not yet been checked against a source. Section 4 of the paper.",
+   "notes": "The percentages show where to look. They should not be quoted as findings until the catalogue has been rebuilt from systematic lists and coded twice."
   },
   {
    "type": "stats",
-   "part": "Part 3: Transition",
+   "part": "How to get there",
    "title": "About half of the reforms that governments tried did not last, in the United Kingdom and elsewhere",
    "stats": [
     {
@@ -1996,132 +2038,37 @@
     }
    ],
    "text": "Four families: progressive taxes, land and rent, fuel and other harms, and integrated reform of taxes and benefits, with a comparison group of broad taxes such as VAT. The shares are of the 502 reforms that were tried and whose fate is known.",
-   "source": "Note 2.6, first pass of the catalogue. Not yet results.",
+   "source": "Case catalogue, first pass: each case coded once, about half not yet checked against a source (Real World Tax Theory, Section 4.6).",
    "notes": "The cases were chosen because they are well known, which biases the sample toward dramatic failures and celebrated successes."
   },
   {
-   "type": "table",
-   "part": "Part 3: Transition",
-   "title": "A reform can fail at six points, and each has a different cause",
-   "header": [
-    "Outcome",
-    "Where the reform died",
-    "Cases",
-    "Example"
-   ],
-   "widths": [
-    1.8,
-    3.3,
-    0.7,
-    3.3
-   ],
-   "font_size": 11,
-   "row_height": 0.4,
-   "header_height": 0.36,
-   "rows": [
-    [
-     "Not attempted",
-     "A review recommended it; no government proposed it",
-     "36",
-     "Mirrlees Review (2011): a housing services tax"
-    ],
-    [
-     "Withdrawn or defeated",
-     "Proposed, then dropped, voted down or struck down",
-     "91",
-     "Edinburgh congestion charge (2005)"
-    ],
-    [
-     "Never implemented",
-     "Enacted, then abandoned before it started",
-     "26",
-     "Cap on social care costs (2014 and 2022)"
-    ],
-    [
-     "Reversed",
-     "Implemented, then repealed or replaced",
-     "116",
-     "Poll tax (1989 to 1993); Australia's carbon price (2012 to 2014)"
-    ],
-    [
-     "Eroded",
-     "Still law, hollowed out by freezes and reliefs",
-     "52",
-     "Council tax on 1991 values; fuel duty frozen since 2011"
-    ],
-    [
-     "Durable",
-     "In force and working as designed ten years on",
-     "217",
-     "Landfill tax (1996); London congestion charge (2003)"
-    ],
-    [
-     "Too early to tell",
-     "In force for under five years, or still contested",
-     "46",
-     "VAT on private school fees (2025)"
-    ]
-   ],
-   "source": "Note 2.6, Tables 1 and 2.",
-   "notes": "Reforms go unattempted when ministers can see the losers in advance. They are never implemented when the start date is set beyond the next election or the administration cannot deliver. The commonest quiet failure is erosion by freeze."
+   "type": "figure",
+   "part": "How to get there",
+   "title": "A reform can leave the funnel at six points: of 584 proposed, 431 took effect and 217 are coded durable",
+   "image": "figures/deck/funnel.png",
+   "caption": "Examples. Never attempted: the Mirrlees Review's housing services tax (2011). Withdrawn or defeated: Edinburgh's congestion charge (2005). Never implemented: the cap on social care costs. Reversed: the poll tax. Eroded: council tax on 1991 values.",
+   "source": "Case catalogue, first pass (Real World Tax Theory, Figure 8 and Tables 9 and 10).",
+   "notes": "Each exit has a different cause. Reforms go unattempted when ministers can see the losers in advance. They are never implemented when the start date is set beyond the next election or the administration cannot deliver. The commonest quiet failure is erosion by freeze: fuel duty has been frozen since 2011. Durable means in force and working as designed ten years on; the landfill tax (1996) and the London congestion charge (2003) are examples. Australia's carbon price (2012 to 2014) was reversed. The 46 cases too early to tell include VAT on private school fees (2025)."
   },
   {
-   "type": "chart",
-   "part": "Part 3: Transition",
+   "type": "figure",
+   "part": "How to get there",
+   "title": "Progressive taxes lasted least often, at 35 percent durable; benefit reforms reached 52 percent and broad taxes such as VAT 61",
+   "image": "figures/deck/outcomes.png",
+   "source": "Case catalogue, first pass (Real World Tax Theory, Figure 9 and Table 10). Shares are of the cases tried whose fate is known.",
+   "notes": "The bars count cases. The shares in the title are of the cases that a government tried and whose fate is known: 35 of 101 progressive taxes, 61 of 118 benefit reforms and 22 of 36 in the comparison group. The shares for the United Kingdom and for the rest are within two points of each other. These are one coder's judgments on a list of well-known cases, made with the outcome in view."
+  },
+  {
+   "type": "figure",
+   "part": "How to get there",
    "title": "Visibility, administration and process separate what lasted from what failed",
-   "chart": {
-    "kind": "stacked",
-    "categories": [
-     "Cost withheld or in prices",
-     "Cost as a bill or at the pump",
-     "Administration ready",
-     "Administration not ready",
-     "Agreed across parties",
-     "Promised in a manifesto",
-     "Sprung as a surprise"
-    ],
-    "series": [
-     {
-      "name": "The practice that lasted more often",
-      "values": [
-       66,
-       null,
-       55,
-       null,
-       82,
-       null,
-       null
-      ]
-     },
-     {
-      "name": "The alternative",
-      "values": [
-       null,
-       28,
-       null,
-       12,
-       null,
-       40,
-       27
-      ]
-     }
-    ],
-    "colors": [
-     "2E7D32",
-     "1F4E79"
-    ],
-    "labels": true,
-    "ymax": 100,
-    "yunit": 20,
-    "ytitle": "Share of reforms that lasted (%)"
-   },
-   "caption": "Share coded durable among reforms that were tried and whose fate is known. First pass: each case coded once, about half not yet checked against a source.",
-   "source": "Note 2.6, first pass of the catalogue.",
-   "notes": "Reforms whose cost was withheld or embedded in prices lasted in 66 percent of cases, against 28 percent for those paid as a bill, at the pump or as a cut in a benefit in payment. Administration ready: 55 against 12 percent. Cross-party 82 percent, manifesto 40, surprise 27."
+   "image": "figures/deck/features.png",
+   "source": "Case catalogue, first pass: share coded durable among the 502 reforms tried whose fate is known (Real World Tax Theory, Table 14).",
+   "notes": "Reforms whose cost was withheld or embedded in prices lasted in 66 percent of cases, against 28 percent for those paid as a bill, at the pump or as a cut in a benefit in payment. Administration ready: 55 against 12 percent. Cross-party 82 percent, manifesto 40, surprise 27. Reforms that hit an organized sector lasted in 42 percent of cases, about the average of 43. Packaging made no difference: swaps lasted in 44 percent of cases and pure additions in 43, which is the subject of the slide after next. Administration is the code most exposed to hindsight."
   },
   {
    "type": "twocol",
-   "part": "Part 3: Transition",
+   "part": "How to get there",
    "title": "Households that can see a loss stop more reforms than organized industries do",
    "left": {
     "title": "What the first pass found",
@@ -2144,7 +2091,7 @@
     "title": "What it means for design",
     "items": [
      {
-      "lead": "A second clause for the rule in Part 1:",
+      "lead": "A second clause for the standard rule:",
       "text": "leave no household with a visible cash loss on the first day."
      },
      {
@@ -2157,13 +2104,13 @@
      }
     ]
    },
-   "source": "Note 2.6, first pass of the catalogue.",
+   "source": "Case catalogue, first pass (Real World Tax Theory, Section 4.6).",
    "notes": "This qualifies Olson. Concentrated losers matter, but in this sample the losers who stopped most reforms were many households who could each see a loss, not a few firms.",
    "size": 14
   },
   {
    "type": "twocol",
-   "part": "Part 3: Transition",
+   "part": "How to get there",
    "title": "Some standard advice does less than claimed: swaps and dividends did not protect reforms",
    "left": {
     "title": "What did not help on its own",
@@ -2204,13 +2151,41 @@
      }
     ]
    },
-   "source": "Note 2.6, first pass of the catalogue.",
-   "notes": "This revises the closing slide of the first version of the deck, which recommended swaps and visible dividends without these qualifications.",
+   "source": "Case catalogue, first pass (Real World Tax Theory, Section 4.6).",
+   "notes": "The tally of hypotheses points the same way. Swap beats add has 72 supporting cases and 32 against, and the experience effect 46 and 21. Salience has 142 and 8, and administrative readiness 146 and 8. A dividend can be cut on its own and creates no constituency for the tax.",
    "size": 13.5
   },
   {
+   "type": "cards",
+   "part": "How to get there",
+   "cols": 2,
+   "title": "Each family of taxes dies in its own way: harm taxes at the first bills, progressive taxes by erosion, land taxes at revaluation",
+   "cards": [
+    {
+     "head": "Fuel and other harms: fast",
+     "text": "Those that were reversed lasted a median of two years. They die at the first bills or the first price spike: the fuel duty escalator ended in 1999 as oil prices rose."
+    },
+    {
+     "head": "Progressive taxes: slowly",
+     "text": "Those that were reversed lasted a median of eleven years, hollowed out by reliefs, thresholds that drift onto ordinary heirs, and court rulings on stale values."
+    },
+    {
+     "head": "Land and property: at revaluation",
+     "text": "They die at revaluation or are frozen to avoid one. What lasted was local, negotiated or set by formula, tied to visible spending, and not called a tax."
+    },
+    {
+     "head": "Benefit reforms: before they start",
+     "text": "More were withdrawn or defeated than were reversed. The cap on social care costs was legislated in 2014 and again in 2022, and never started."
+    }
+   ],
+   "text": "A reform can also outlast the government that made it, as Canada's goods and services tax (1991), Japan's consumption tax (1989) and Germany's merger of benefits (2005) did.",
+   "source": "Case catalogue, first pass (Real World Tax Theory, Section 4.6).",
+   "notes": "Emigration is a smaller cause of the death of progressive taxes than the debate assumes: French tax records show 0.2 percent of the top 1 percent by capital income leaving each year (Bach et al. 2025). Canada's governing party fell to two seats at the next election, and the winners kept the tax they had promised to replace. The program therefore records two outcomes for each case: what became of the reform, and what became of the reformer.",
+   "text_size": 12.5
+  },
+  {
    "type": "table",
-   "part": "Part 3: Transition",
+   "part": "How to get there",
    "title": "Matched pairs test the cause: a reform that lasted beside one that failed",
    "header": [
     "Lasted",
@@ -2257,14 +2232,14 @@
      "One rate with income tax cuts and compensation"
     ]
    ],
-   "note": "Six of sixteen pairs. Twelve UK case studies from the archives go deeper. Note 2.6, Table 4.",
+   "note": "Six of sixteen pairs. Twelve UK case studies from the archives go deeper. Real World Tax Theory, Table 12.",
    "notes": "The pairs hold the country or the instrument constant and vary one feature. A reform can outlast the government that made it, as Canada's did."
   },
   {
    "type": "cards",
-   "part": "Part 3: Transition",
+   "part": "How to get there",
    "cols": 3,
-   "title": "The program works at three depths, and its last stage is a transition plan for the system in Part 1",
+   "title": "The program works at three depths, and its last stage is a transition plan for one country",
    "cards": [
     {
      "head": "Catalogue: breadth",
@@ -2279,10 +2254,82 @@
      "text": "From the archives: how ministers weighed the losers at the time, from capital gains tax to the funding of social care."
     }
    ],
-   "text": "Twenty-three hypotheses organize the work. The reverse wealth tax of Part 2 fits the first findings: the resident's allowance takes most households out of the bill, and deferral removes the pensioner with no cash.",
-   "source": "Note 2.6, sections 5 to 8.",
-   "notes": "The findings so far should not be quoted as results. The next stage replaces the list of famous cases with systematic ones.",
+   "text": "Twenty-three hypotheses organize the work, seven of them added by the first pass. The order matters: the catalogue has to be made systematic before any count is published.",
+   "source": "Real World Tax Theory, Sections 4.4, 4.5 and 4.7.",
+   "notes": "Five work packages: complete the catalogue from systematic lists, coded twice; forty briefs in twenty matched pairs; twelve UK case studies; a synthesis that tests the hypotheses; and a transition plan for the UK system, with each step checked against the cases.",
    "text_size": 13
+  },
+  {
+   "type": "section",
+   "number": "4",
+   "title": "Conclusions: a system and a path",
+   "message": "The three steps point to one design. The taxes that theory prefers are the ones a single government can collect and wants to, and an allowance and deferral keep a tax on land from sending most households a bill. Section 5 of the paper.",
+   "notes": "The conclusions put the three steps together, state what the evidence does not yet show, and set out the next steps."
+  },
+  {
+   "type": "cards",
+   "part": "Conclusions",
+   "cols": 2,
+   "title": "The three steps point to one design, and the reverse wealth tax is where they meet",
+   "cards": [
+    {
+     "head": "Theory's taxes are the ones one government can collect",
+     "text": "Land and buyers respond little to a tax for the same reason that they cannot leave for another government's territory. One government can start each of these taxes, so none has to wait for a treaty."
+    },
+    {
+     "head": "The transition rule needs a second clause",
+     "text": "Negotiate with organized sectors, and leave no household with a visible cash loss on the first day. Collection out of sight, a ready administration and cross-party agreement did more than the standard advice expects; swaps and dividends did less."
+    },
+    {
+     "head": "The reverse wealth tax is where the steps meet",
+     "text": "It taxes land, the base ranked first, by location, the connection that passes both tests. The resident's allowance takes most households out of the tax, and deferral removes the pensioner with no cash."
+    },
+    {
+     "head": "The two fixes support each other",
+     "text": "A simpler system has fewer reliefs to defend and fewer places to hide income. A system that cannot be avoided can charge more on rent and harm and less on work and investment."
+    }
+   ],
+   "source": "Real World Tax Theory, Section 5.1.",
+   "notes": "An annual tax on land is a visible bill, and in the catalogue taxes that sent a visible bill to a mass of households lasted in 28 percent of cases, against 71 percent for taxes collected out of sight. After the allowance and deferral, the remaining payers are owners abroad and a small number of residents with large holdings. Lower rates on work and investment are how the system can leave few people worse off.",
+   "text_size": 12.5
+  },
+  {
+   "type": "table",
+   "part": "Conclusions",
+   "title": "The evidence is uneven: each step rests on something different and has a gap to close",
+   "header": [
+    "Step",
+    "What it rests on",
+    "What is missing"
+   ],
+   "widths": [
+    1.9,
+    3.0,
+    4.2
+   ],
+   "font_size": 12,
+   "row_height": 0.72,
+   "header_height": 0.4,
+   "rows": [
+    [
+     "What to tax",
+     "Theory, and the record of tax systems since 1945",
+     "The ranking of bases is a judgment. The effect of post-war taxes on growth cannot be separated from technology and catch-up."
+    ],
+    [
+     "Who can collect it",
+     "A test, a design, and the rules that have spread since 2010",
+     "The reverse wealth tax is not costed. Some figures come from secondary sources, and much of the record is too new to judge."
+    ],
+    [
+     "How to get there",
+     "584 cases, each coded once",
+     "About half the cases are unchecked. One coder assigned each code knowing the outcome, and well-known cases are over-represented."
+    ]
+   ],
+   "note": "Next steps: cost the system for a few countries, with the fall in land prices and who bears it; rebuild the catalogue from systematic lists, coded twice, and test it on matched pairs; then set out a transition path for one country.",
+   "source": "Real World Tax Theory, Sections 5.2 and 5.3.",
+   "notes": "The percentages from the catalogue show where to look and should not be quoted as findings. The reverse wealth tax would also need testing against tax treaties, European Union law and rights of property. The border carbon adjustment has not yet collected a payment, and the minimum tax was amended in January 2026."
   },
   {
    "type": "closing",
@@ -2337,7 +2384,7 @@
      }
     ]
    },
-   "notes": "The two fixes support each other. A tax collected where the base cannot leave needs fewer reliefs, and fewer reliefs mean fewer visible losers when it changes. The transition figures are first-pass findings from note 2.6 and should not be quoted as results."
+   "notes": "The two fixes support each other. A tax collected where the base cannot leave needs fewer reliefs, and fewer reliefs mean fewer visible losers when it changes. The transition figures are first-pass results from the case catalogue and should not be quoted as findings until it is complete."
   }
  ]
 }
