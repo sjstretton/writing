@@ -64,7 +64,7 @@ description: "An independent threat assessment of systemic AI risk: the intellig
 ## Read and download
 
 <div class="cards three">
-<div class="card"><h3>The full report</h3><p>Eighteen chapters in two parts, the threat and what can be done, with four annexes. 65 pages.</p><p><a href="report.html">Read online</a> · <a href="downloads/SystemicAISafety.pdf">PDF</a> · <a href="downloads/SystemicAISafety.docx">Word</a></p></div>
+<div class="card"><h3>The report</h3><p>Fourteen chapters in two parts, the threat and what can be done, in 36 pages. The full edition, with every detail table, runs to 66.</p><p><a href="downloads/SystemicAISafety.pdf">PDF</a> · <a href="report.html">Full edition online</a> · <a href="downloads/SystemicAISafety-Full.pdf">Full PDF</a> · <a href="downloads/SystemicAISafety.docx">Word (full)</a></p></div>
 <div class="card"><h3>The briefing</h3><p>A seven-slide national-security briefing with the ask up front, plus backup slides.</p><p><a href="briefing.html">View slides</a> · <a href="downloads/SystemicAISafety-Briefing.pptx">PowerPoint</a></p></div>
 <div class="card"><h3>Shrinking the Target</h3><p>How a society can keep working when hostile actors use capable, uncontrolled AI against it.</p><p><a href="resilience.html">Read online</a> · <a href="downloads/ShrinkingTheTarget.pdf">PDF</a></p></div>
 </div>

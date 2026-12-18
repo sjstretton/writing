@@ -6,9 +6,10 @@
 
 | Item | File |
 |---|---|
-| Master (house YAML, `# MASTER`) | `SystemicAISafety.qmd` |
-| Report PDF (Claude Docs style, printed from the master) | `1.Presentation/SystemicAISafety.pdf`, built by `2.Source/print/make_pdf.py` |
-| Report, Word | `1.Presentation/SystemicAISafety.docx` |
+| Master, short edition (36 pages, about the length of version 1; made from the full edition by `2.Source/print/make_short.py`) | `SystemicAISafety.qmd` |
+| Master, full edition (66 pages, every detail table and all of *Shrinking the Target*) | `SystemicAISafety-Full.qmd` |
+| Report PDF, short and full editions (Claude Docs style) | `1.Presentation/SystemicAISafety.pdf`, `SystemicAISafety-Full.pdf`, built by `2.Source/print/make_pdf.py` |
+| Report, Word (full edition, older formatting) | `1.Presentation/SystemicAISafety.docx` |
 | Briefing deck (34 slides: a 7-slide briefing plus backup) | `1.Presentation/SystemicAISafety-Briefing.pptx` |
 | Companion paper (also Annex C of the report) | `1.Presentation/ShrinkingTheTarget.docx`, `.pdf` |
 | Figures | `2.Source/fig/` |

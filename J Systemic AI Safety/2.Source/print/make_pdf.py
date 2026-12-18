@@ -1,6 +1,7 @@
 """Print the report to PDF in the Claude Docs look of version 1.
 
-    python make_pdf.py            # writes ../../1.Presentation/SystemicAISafety.pdf
+    python make_pdf.py            # short edition -> ../../1.Presentation/SystemicAISafety.pdf
+    python make_pdf.py --full     # full edition  -> ../../1.Presentation/SystemicAISafety-Full.pdf
 
 Reads the master ../../SystemicAISafety.qmd. Needs pandoc, pdflatex and pdftocairo
 (for the equations) and Playwright with Chromium (pip install playwright; playwright install chromium).
@@ -12,8 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PAPER = HERE.parents[1]
-MASTER = PAPER / "SystemicAISafety.qmd"
-OUT = PAPER / "1.Presentation" / "SystemicAISafety.pdf"
+FULL = "--full" in sys.argv   # python make_pdf.py --full prints the full edition
+MASTER = PAPER / ("SystemicAISafety-Full.qmd" if FULL else "SystemicAISafety.qmd")
+OUT = PAPER / "1.Presentation" / ("SystemicAISafety-Full.pdf" if FULL else "SystemicAISafety.pdf")
 EQ = HERE / "eq"
 TEX = r"""\documentclass[border=1pt,11pt]{standalone}
 \usepackage{amsmath,amssymb}\usepackage{lmodern}\usepackage[T1]{fontenc}
@@ -111,11 +113,16 @@ def spills(pdf):
         words = [(float(y), w) for y, w in words if float(y) < h - 40]  # drop the page number
         first = "".join(w for _, w in words[:12])
         start = next((sid for sid, t in heads if first.startswith(t)), None)
+        joined = "".join(w for _, w in words)
+        last_seen = None
+        for sid, t in heads:
+            if t and t in joined:
+                last_seen = sid
         fill = max((y for y, _ in words), default=0) / h
-        info.append((start, fill))
+        info.append((start, fill, last_seen))
     cur, out = None, []
-    for n, (start, fill) in enumerate(info, 1):
-        cur = start or cur
+    for n, (start, fill, seen) in enumerate(info, 1):
+        cur = seen or start or cur
         nxt_start = info[n][0] if n < len(info) else "end"
         if nxt_start and not start and fill < 0.28 and n not in img_pages and cur:
             out.append((n, cur))

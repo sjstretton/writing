@@ -65,8 +65,9 @@ figure img { max-width: 100%; max-height: 4.1in; }
 figcaption { font-size: 8.5pt; color: #5e5d59; margin-top: 3pt; text-align: left; }
 p > img { max-width: 100%; }
 
-/* sources: smaller, two columns are too narrow for URLs, so one column */
-.sources li, .sources p { font-size: 8.5pt; line-height: 1.4; }
+/* sources: smaller type, two columns */
+.sources li, .sources p { font-size: 7.6pt; line-height: 1.35; }
+.sources ul { columns: 2; column-gap: 18pt; } .sources li { break-inside: avoid; overflow-wrap: anywhere; }
 hr { border: 0; border-top: 0.6pt solid #d9d7d0; margin: 10pt 0; }
 
 /* per-section fitting, set by make_pdf.py when a section would spill a few lines onto a new page */

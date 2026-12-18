@@ -12,13 +12,13 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 PAPER = SITE.parent
-MASTER = PAPER / "SystemicAISafety.qmd"
+MASTER = PAPER / "SystemicAISafety-Full.qmd"  # the site shows the full edition
 PRES = PAPER / "1.Presentation"
 FIG = PAPER / "2.Source" / "fig"
 TEMPLATE = SITE / "templates" / "page.html"
 DATE = "December 2026"
 
-DOWNLOADS = ["SystemicAISafety.pdf", "SystemicAISafety.docx",
+DOWNLOADS = ["SystemicAISafety.pdf", "SystemicAISafety-Full.pdf", "SystemicAISafety.docx",
              "SystemicAISafety-Briefing.pptx", "ShrinkingTheTarget.pdf", "ShrinkingTheTarget.docx"]
 
 
