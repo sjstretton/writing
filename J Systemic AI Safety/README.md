@@ -7,7 +7,8 @@
 | Item | File |
 |---|---|
 | Master (house YAML, `# MASTER`) | `SystemicAISafety.qmd` |
-| Report, Word and PDF | `1.Presentation/SystemicAISafety.docx`, `.pdf` |
+| Report PDF (Claude Docs style, printed from the master) | `1.Presentation/SystemicAISafety.pdf`, built by `2.Source/print/make_pdf.py` |
+| Report, Word | `1.Presentation/SystemicAISafety.docx` |
 | Briefing deck (34 slides: a 7-slide briefing plus backup) | `1.Presentation/SystemicAISafety-Briefing.pptx` |
 | Companion paper (also Annex C of the report) | `1.Presentation/ShrinkingTheTarget.docx`, `.pdf` |
 | Figures | `2.Source/fig/` |
@@ -19,5 +20,5 @@
 ## Notes
 
 - Written in a personal capacity; the house disclaimer is on the title page. Researched, drafted and modelled with substantial help from AI (Claude), as the report says on its first page.
-- The Word and PDF files were built in a cloud session with pandoc and a custom reference document, not with the house working-paper extension. Re-render from the master with the house tools before treating them as final house-format outputs.
+- The PDF is printed from the master in the Claude Docs look of version 1 (`2.Source/print/`). The Word file was built in a cloud session with pandoc and a custom reference document, not with the house working-paper extension. Re-render from the master with the house tools before treating them as final house-format outputs.
 - Figures are the author's subjective estimates. Sources were consulted 7–9 December 2026 and are listed at the end of the report; facts about late-2026 events come from those pages.

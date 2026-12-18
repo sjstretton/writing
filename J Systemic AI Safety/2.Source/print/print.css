@@ -1,0 +1,83 @@
+/* Print style for the Systemic AI Safety report, after the Claude Docs export of version 1:
+   a light serif for the title and headings, a clean sans for the text, grey chips under the title,
+   page numbers "n / N" at the foot. Page breaks before every major section; no orphans or widows. */
+@font-face { font-family: "Docs Serif"; font-weight: 400; font-style: normal; src: url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Docs Serif"; font-weight: 400; font-style: italic; src: url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Docs Serif"; font-weight: 500; font-style: normal; src: url(fonts/source-serif-4-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Docs Sans"; font-weight: 400; font-style: normal; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"), url(fonts/inter-latin-ext-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Docs Sans"; font-weight: 400; font-style: italic; src: url(fonts/inter-latin-400-italic.woff2) format("woff2"), url(fonts/inter-latin-ext-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Docs Sans"; font-weight: 500; font-style: normal; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Docs Sans"; font-weight: 600; font-style: normal; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"), url(fonts/inter-latin-ext-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Docs Sans"; font-weight: 600; font-style: italic; src: url(fonts/inter-latin-600-italic.woff2) format("woff2"); }
+
+@page { size: Letter; margin: 0.7in 0.75in 0.75in 0.75in; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Docs Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #1f1f1e; margin: 0;
+       font-feature-settings: "cv11", "ss01"; orphans: 3; widows: 3; }
+
+/* title block */
+.doc-title { font-family: "Docs Serif", serif; font-weight: 400; font-size: 23pt; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 3pt; }
+.doc-sub { font-family: "Docs Serif", serif; font-size: 12.5pt; color: #4a4a47; margin: 0 0 9pt; }
+.chips { margin: 0 0 6pt; font-size: 8.5pt; color: #5e5d59; }
+.chip { display: inline-block; background: #eeede9; border-radius: 4px; padding: 1pt 5pt; }
+.chips .dot { margin: 0 4pt; }
+.disclaimer { font-size: 8.5pt; color: #5e5d59; line-height: 1.4; margin: 0 0 3pt; }
+
+/* headings: serif, regular weight, no rules or colour */
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; break-inside: avoid; color: #1f1f1e; }
+h1 { font-family: "Docs Serif", serif; font-weight: 400; font-size: 16pt; line-height: 1.25; margin: 0 0 8pt;
+     break-before: page; page-break-before: always; }
+h1.first, h1.nobreak { break-before: auto; page-break-before: auto; margin-top: 20pt; }
+h2 { font-family: "Docs Serif", serif; font-weight: 400; font-size: 13pt; line-height: 1.3; margin: 15pt 0 5pt; }
+h3 { font-family: "Docs Sans", sans-serif; font-weight: 600; font-size: 10pt; margin: 11pt 0 3pt; }
+h4 { font-family: "Docs Sans", sans-serif; font-weight: 600; font-size: 10pt; margin: 9pt 0 2pt; }
+
+p { margin: 0 0 7pt; }
+p.keep, p.lead-in { break-after: avoid; page-break-after: avoid; }
+strong { font-weight: 600; }
+a { color: inherit; text-decoration: underline; text-decoration-color: #b8b6ae; text-underline-offset: 1.5pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 17pt; }
+li { margin: 0 0 3pt; padding-left: 2pt; }
+li > p { margin: 0 0 3pt; }
+li::marker { color: #5e5d59; }
+ul > li::marker { font-size: 0.85em; }
+
+/* the report's custom styles */
+.Box { background: #f5f4f0; border-radius: 6px; padding: 8pt 11pt 3pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.Signpost { color: #5e5d59; font-style: italic; margin: 0 0 9pt; break-after: avoid; page-break-after: avoid; }
+.Signpost p { margin: 0; }
+.Disclosure { font-size: 8.5pt; color: #5e5d59; line-height: 1.4; }
+.PartIntro { font-family: "Docs Serif", serif; font-size: 12.5pt; line-height: 1.45; color: #3d3d3a; margin: 0 0 12pt; }
+.Equation, .eq { text-align: center; margin: 7pt 0 9pt; break-inside: avoid; }
+.eq img { height: auto; zoom: 1.12; }
+
+/* tables: thin grey rules, as in Docs */
+table { border-collapse: collapse; width: 100%; table-layout: auto; margin: 4pt 0 10pt; font-size: 8.4pt; line-height: 1.38; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th, td { border: 0.6pt solid #d9d7d0; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #f5f4f0; font-weight: 600; }
+td p, th p { margin: 0; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 4.1in; }
+figcaption { font-size: 8.5pt; color: #5e5d59; margin-top: 3pt; text-align: left; }
+p > img { max-width: 100%; }
+
+/* sources: smaller, two columns are too narrow for URLs, so one column */
+.sources li, .sources p { font-size: 8.5pt; line-height: 1.4; }
+hr { border: 0; border-top: 0.6pt solid #d9d7d0; margin: 10pt 0; }
+
+/* per-section fitting, set by make_pdf.py when a section would spill a few lines onto a new page */
+[data-fit="fit-t1"] p, [data-fit="fit-t1"] li { line-height: 1.44; }
+[data-fit="fit-t1"] p { margin-bottom: 6pt; }
+[data-fit="fit-t2"] p, [data-fit="fit-t2"] li { line-height: 1.4; }
+[data-fit="fit-t2"] p { margin-bottom: 5pt; } [data-fit="fit-t2"] li { margin-bottom: 2pt; }
+[data-fit="fit-t2"] table { font-size: 8.1pt; } [data-fit="fit-t2"] h2 { margin-top: 12pt; }
+[data-fit="fit-t3"] p, [data-fit="fit-t3"] li { line-height: 1.36; font-size: 9.7pt; }
+[data-fit="fit-t3"] p { margin-bottom: 4pt; } [data-fit="fit-t3"] li { margin-bottom: 1.5pt; }
+[data-fit="fit-t3"] table { font-size: 7.9pt; } [data-fit="fit-t3"] th, [data-fit="fit-t3"] td { padding: 2pt 4pt; }
+[data-fit="fit-t3"] h2 { margin-top: 10pt; } [data-fit="fit-t3"] figure img { max-height: 3.5in; }
+[data-fit="fit-l1"] p, [data-fit="fit-l1"] li { line-height: 1.56; } [data-fit="fit-l1"] h2 { margin-top: 20pt; }
+[data-fit="fit-l2"] p, [data-fit="fit-l2"] li { line-height: 1.62; } [data-fit="fit-l2"] p { margin-bottom: 9pt; } [data-fit="fit-l2"] h2 { margin-top: 24pt; }
