@@ -35,3 +35,15 @@ Web pages and PDFs were read through an automated reader that returns extracts, 
 | China-Kenya trade | chinadata.live, citing customs | Page; secondary |
 | India-Africa trade | IPP Media | Page |
 | Exchange rates | FRED tables (Penn World Table), 14 series | Transcribed by the reader, some to 5 significant figures |
+
+## Facility in several currencies (v0.2)
+
+| Claim | Source | How read, and doubts |
+|---|---|---|
+| $48.3bn in 21 currencies, FY26 | World Bank Treasury page | Page. The information statement gives $48.7bn of medium- and long-term debt |
+| Dollars 60% of debt before swaps, 85% after; new funding swapped to variable-rate dollars | IBRD FY26 information statement, Table 26 | Extract, in two parts |
+| Loans in EUR, GBP, JPY, USD; local currency if the market allows | IBRD Flexible Loan page | Page |
+| 10-30bp saving on offshore RMB swapped to dollars, 2023-26 | BIS Quarterly Review, Dec 2026 | Page. Renminbi only; applied to other currencies as an assumption |
+| Yields | Trading Economics | Page shows no date for prices; forecasts revised 26 Dec 2026. Its US figure is 5.21; 5.05 (29 Dec) kept for consistency |
+| Euro, yen, franc rates | FRED (Penn World Table 11.0) | Transcribed by the reader |
+| Swap markets in euro, yen and franc are the deepest | General knowledge | No source cited |

@@ -1,18 +1,18 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 3.7, new research awaiting review in B Theory and Research. Joins 3.FinanceAndRisk once reviewed. (3.6 is left for the paper on central banks and the final debt.)
-# Every simulated number: 2.Source/swap_pool.py -> 2.Source/results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every simulated number: 2.Source/swap_pool.py -> 2.Source/results.csv; the facility section: 2.Source/funding_mix.py -> mix_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Borrow the Market, Not the Currency"
 subtitle: "Currency Swaps for Clean Power between Developing Countries"
 short-title: "Borrow the Market, Not the Currency"
 series: "Theory and Research Note No. 3.7"
-version: "0.1"
+version: "0.2"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "January 2027"
 abstract: |
-  India and China have what other developing countries need to build solar power cheaply: factories, experienced developers and deep pools of savings. What stops others from using them for a 20-year plant is currency. This note asks how far swaps can remove that obstacle. Two different things share the name. A swap as a derivative fixes the exchange rate on a loan for its whole life, and someone must hold the risk. A swap between central banks is a short loan of one currency against another. India has proposals of both kinds, made separately: hedging facilities for its own borrowers, and central bank lines for itself and its neighbors. The note joins them. A development bank would raise rupees or renminbi from local savers, a pool built on the Currency Exchange Fund would swap them into the partner's currency, and a disclosed central bank line would cover shortages lasting months. Using 24 years of exchange rates for 12 partner countries, pooling cuts the worst-case loss from 43 to 24 percent of the payments swapped. Lending in rupees instead of dollars cuts it only to 21 percent. Ten gigawatts would need about \$1.5 billion of capital to absorb losses and a cash line of about \$260 million. Swaps do not make a cheap currency cheap to borrow. They let a country use another's market while a pool built for the purpose holds the risk.
+  India and China have what other developing countries need to build solar power cheaply: factories, experienced developers and deep pools of savings. What stops others from using them for a 20-year plant is currency. This note asks how far swaps can remove that obstacle. Two different things share the name. A swap as a derivative fixes the exchange rate on a loan for its whole life, and someone must hold the risk. A swap between central banks is a short loan of one currency against another. India has proposals of both kinds, made separately: hedging facilities for its own borrowers, and central bank lines for itself and its neighbors. The note joins them. A development bank would raise rupees or renminbi from local savers, a pool built on the Currency Exchange Fund would swap them into the partner's currency, and a disclosed central bank line would cover shortages lasting months. Using 24 years of exchange rates for 12 partner countries, pooling cuts the worst-case loss from 43 to 24 percent of the payments swapped. Lending in an equal mix of rupees and renminbi cuts it to 17 percent; adding yen, euros and Swiss francs does not help. Ten gigawatts would need about \$1.5 billion of capital to absorb losses and a cash line of about \$260 million. Swaps do not make a cheap currency cheap to borrow. They let a country use another's market while a pool built for the purpose holds the risk.
 keywords: [currency swaps, central bank swap lines, South-South finance, India, China, Currency Exchange Fund, solar power]
 jel: [F31, F33, F34, G15, O19, Q42]
 bibliography: CurrencySwaps.bib
@@ -41,7 +41,9 @@ format:
 
 **A cheap currency is not cheap once it is swapped.** At end-2026 yields, a renminbi loan beats a dollar loan only if the renminbi rises by less than 3.5 percent a year. A swap charges for that gap. The real savings come from pooling, from longer maturities and from capital that accepts a low return.
 
-**Pooling does most of the work, and the choice of lending currency does little.** For one partner currency the 1-in-200 loss is 43 percent of the payments swapped. For 12 together it is 24 percent in dollars, 21 percent in rupees and 20 percent in renminbi.
+**Pooling does most of the work, and the mix of lending currencies does some.** For one partner currency the 1-in-200 loss is 43 percent of the payments swapped. For 12 together it is 24 percent in dollars, 21 percent in rupees, 20 percent in renminbi and 17 percent in an equal mix of the last two.
+
+**The same facility can borrow in several global currencies, if it treats them differently.** Yen, euro and Swiss franc debt should be swapped into dollars at once, which is what the World Bank does. Left open, yen debt would raise the pool's worst-case loss to 38 percent. Rupee and renminbi debt is worth keeping. Borrowing widely brings more lenders, and a saving of perhaps 0.1 to 0.3 points (@sec-facility).
 
 **The proposal has three layers.** A highly rated development bank raises rupees or renminbi. A South-South window at the Currency Exchange Fund (TCX) swaps them into local currency, with first-loss capital from member states. A disclosed central bank line covers shortages of cash. For 10 gigawatts, the pool needs about \$1.5 billion and the line about \$260 million. A pilot of 1 gigawatt in six countries needs about \$160 million of capital.
 
@@ -162,7 +164,7 @@ I simulated a pool that swaps payments for 12 partner countries: Bangladesh, Egy
 
 ![The pool's worst-case loss falls with the number of partner currencies, and lending in rupees lowers it slightly. Average over random groups of countries; 15-year swaps.](2.Source/figures/fig2-pooling.png){#fig-pooling width=76%}
 
-**Lending in rupees or renminbi helps less than one might expect.** Partner currencies fell by 6.8 percent a year against the dollar on average and by 4.1 percent against the rupee, because the rupee was falling too. That lowers the price of the swap. It hardly lowers the risk: yearly changes vary by about 10 percent in either case. The rupee does not move closely enough with the shilling or the cedi to be a hedge for them.
+**Lending in rupees alone, or renminbi alone, helps less than one might expect.** Partner currencies fell by 6.8 percent a year against the dollar on average and by 4.1 percent against the rupee, because the rupee was falling too. That lowers the price of the swap. It hardly lowers the risk: yearly changes vary by about 10 percent in either case. The rupee does not move closely enough with the shilling or the cedi to be a hedge for them.
 
 | | Dollars | Rupees | Renminbi |
 |:-----------------------------------------------|----------:|----------:|----------:|
@@ -189,7 +191,7 @@ The proposal gives each risk to the instrument that suits it, as @fig-layers sho
 
 **Layer 1: a development bank borrows from savers in India or China.** It must be highly rated, because Indian institutions generally need at least AA [@IEEFA2026]. The New Development Bank is the natural candidate for rupees. It plans to raise Rs 250 billion in India over five years, and interest on the bonds was exempted from tax deduction at source in October 2026 [@BS2026NDB]. I found no confirmation that it had sold the first bond. In China the route is in regular use.
 
-**Layer 2: a South-South window at TCX swaps the currency.** The window would stand apart from TCX's main book, with its own first-loss capital. India, China, the partner countries and existing donors would pay it in. TCX would supply the pricing, documents and risk control that it already has. Each swap would have two legs: the partner's currency against the dollar, which TCX knows, and the dollar against the rupee or renminbi, which banks trade in volume at short maturities. Keeping them apart shows what each costs. The window should publish its prices and report any subsidy separately.
+**Layer 2: a South-South window at TCX swaps the currency.** The window would stand apart from TCX's main book, with its own first-loss capital. India, China, the partner countries and existing donors would pay it in. TCX would supply the pricing, documents and risk control that it already has. Each swap would have two legs: the partner's currency against the dollar, which TCX knows, and the dollar against the rupee or renminbi, which banks trade in volume at short maturities. Pricing them apart shows what each costs. The second leg need not always be used (@sec-facility). The window should publish its prices and report any subsidy separately.
 
 **Layer 3: a central bank line covers months.** The Reserve Bank or the People's Bank of China would open a line to the partner's central bank for one purpose: to meet swap and loan payments when foreign exchange cannot be bought. I would set four limits. The line should cover no more than three years of worst-case shortfall. It should allow no more than two renewals. Drawings should be published and counted as public debt. And it should never be used to cover the pool's losses.
 
@@ -220,6 +222,43 @@ The proposal gives each risk to the instrument that suits it, as @fig-layers sho
 
 **Africa as a whole is better placed with India than these cases suggest.** It sold India \$48.3 billion of goods in 2025–26 and bought \$45.4 billion [@IPP2026]. The oil, gold and coal sellers earn the rupees that the solar buyers need. A pool can join the two; bilateral lines cannot.
 
+# A facility that borrows in several global currencies {#sec-facility}
+
+Layer 1 need not stop at two currencies. A development bank could borrow wherever savers will lend to it: in dollars, euros, yen, Swiss francs, renminbi and rupees. The case for doing so is good, but it is often put for the wrong reason.
+
+**The World Bank already borrows this way, and it does not keep the currencies.** Its main lending arm issued \$48.3 billion of bonds in 21 currencies in the 2026 fiscal year [@WorldBank2026SDB]. New long-term borrowing is swapped into dollars at a variable rate. At the end of June 2026, dollars were 60 percent of its debt before swaps and 85 percent after [@IBRD2026IS]. It borrows in many currencies to reach many lenders, and it leaves almost none of the currency risk open. It also offers loans in euros, pounds and yen, and in local currency where it can hedge [@WorldBank2026IFL].
+
+**Low yields abroad are mostly given back in the swap.** @tbl-facility shows what each currency must do against the dollar for its bonds to cost the same. An equal mix of the six would pay about 3.4 percent on paper, against about 5 percent in dollars. Almost all of that gap is the price of currency risk. For strong borrowers, the Bank for International Settlements finds that offshore renminbi bonds swapped into dollars saved 0.1 to 0.3 points between 2023 and 2026 [@BIS2026RMB]. On \$6 billion that is \$6 million to \$18 million a year, or \$0.30 to \$0.80 a megawatt-hour. I use it as a guide for the other currencies too, which is an assumption.
+
+| Lending currency | 10-year yield | Equal to dollars if it | One partner | Pool of 12 |
+|:-----------------------------|----------:|:-------------------|---------:|---------:|
+| Dollar | 5.05% | – | 43% | 24% |
+| Euro (Germany) | 3.3% | rises 1.7% a year | 46% | 30% |
+| Yen | 2.8% | rises 2.2% a year | 50% | 38% |
+| Swiss franc | 0.6% | rises 4.4% a year | 46% | 30% |
+| Renminbi | 1.6% | rises 3.4% a year | 42% | 20% |
+| Rupee | 7.3% | falls 2.2% a year | 43% | 21% |
+| Equal mix of dollar, euro, yen, franc | | | 43% | 23% |
+| Equal mix of all six | | | 42% | 20% |
+| Equal mix of renminbi and rupee | | | 41% | 17% |
+
+: Borrowing in six currencies. The last two columns are the 1-in-200 loss if the pool keeps the debt in that currency (simulated). Yields are for governments, late December 2026 [@TradingEconomics2026], except the dollar [@StockAnalysis2026]; a development bank would pay slightly more. {#tbl-facility}
+
+**A mix of rich-country currencies does not protect the pool.** Four of them together leave the loss at 23 percent, against 24 in dollars alone. Yen, euros and francs move a good deal against the dollar, and the partners' currencies do not move with them.
+
+**A mix of rupees and renminbi does help.** It lowers the loss to 17 percent, below either one alone. Both have moved more closely with partner currencies than the yen or euro has, and their own surprises partly cancel. On \$6 billion that is about \$450 million less capital than in dollars. The result holds in the years since 2010, at 16 percent. It rests on a period when China managed its currency, often against the dollar, and that could change.
+
+**No mix protects a country that borrows alone.** For a single partner the loss stays between 41 and 50 percent whatever it owes. The danger is a fall in its own currency, and that fall is against everyone. A multi-currency loan without a swap would give a state utility six exchange rates to watch in place of one.
+
+**The facility should therefore follow four rules.**
+
+1. *Borrow where lenders are.* Issue in each market when it is open, in sizes that will trade. The gain is that one closed market does not stop the program.
+2. *Swap euros, yen and francs into dollars on the day of issue.* These are the deepest swap markets, and the pool gains nothing by leaving the risk open.
+3. *Keep rupees and renminbi, in roughly equal amounts, up to a limit.* The pool's capital should be set as if they were dollars until there is a longer record.
+4. *Lend in the partner's currency only.* The utility should see one currency and one price, with the cost of the swap shown.
+
+**An existing institution should run it.** A new issuer would have no rating and no trading history, and would pay more than the swap could save. The World Bank, the Asian Infrastructure Investment Bank or the New Development Bank could each open such a program under its own name, with the pool at TCX behind it.
+
 # What would still go wrong {#sec-wrong}
 
 No swap gives a country access to another's market "without issues". @tbl-issues lists what remains after the three layers are in place.
@@ -238,7 +277,7 @@ No swap gives a country access to another's market "without issues". @tbl-issues
 
 **The strongest objection is that partners should borrow at home.** Domestic debt has no currency risk, and the estimate cited above finds it cheaper than swapped renminbi debt in most of the cases studied. I agree where the domestic market is deep enough. Where the longest local loan runs for five or seven years, a 15-year swap supplies something that the home market does not. The window should be closed to countries with a working long-term market, and should aim to make itself unnecessary in the others.
 
-**The second objection is that the dollar is simpler.** Rupee lending saves the pool about \$190 million of capital on 10 gigawatts, which would not by itself justify a new channel. The case for the rupee and the renminbi rests on new lenders and new owners. If Indian insurers will not buy the bonds and India will not fund the pool, the same pool should lend in dollars.
+**The second objection is that the dollar is simpler.** Rupee lending saves the pool about \$190 million of capital on 10 gigawatts, which would not by itself justify a new channel. An equal mix of rupees and renminbi saves about \$450 million, which is a better argument but needs both countries. The rest of the case rests on new lenders and new owners. If Indian insurers will not buy the bonds and India will not fund the pool, the same pool should lend in dollars.
 
 # First steps {#sec-steps}
 
@@ -249,7 +288,7 @@ No swap gives a country access to another's market "without issues". @tbl-issues
 
 # Limits of this note {#sec-limits}
 
-The simulation rests on 24 years of annual averages for 12 countries chosen by me. Averages hide the worst months. Official rates in Egypt, Ethiopia and Nigeria hid pressure that came out later in one fall. Changes after 2023 are not included, and they include further falls in several of these currencies. I assume that the pool prices each swap at the country's own past average, which no one could have known in advance. The rules in India and China were read in press and research reports; legal advice is needed before anything is built on them. And I have not modeled default on the swap itself, which is likeliest when the pool is owed most.
+The simulation rests on 24 years of annual averages for 12 countries. Averages hide the worst months. Official rates in Egypt, Ethiopia and Nigeria hid pressure that came out later in one fall. Changes after 2023 are not included, and they include further falls in several of these currencies. I assume that the pool prices each swap at the country's own past average, which no one could have known in advance. The rules in India and China were read in press and research reports; legal advice is needed before anything is built on them. And I have not modeled default on the swap itself, which is likeliest when the pool is owed most.
 
 # References {.unnumbered}
 
@@ -265,6 +304,8 @@ The simulation rests on 24 years of annual averages for 12 countries chosen by m
 **Draws.** Each of 40,000 runs draws 15 years at random from the 24, with replacement, and applies the same years to all countries. The pool holds equal amounts of each currency. Its loss is the present value of payments made less payments received, as a share of payments made. Capital is the loss exceeded in 0.5 percent of runs. The cash shortfall is the sum of the first three years' net payments, at the same level.
 
 **Cost of capital.** The yearly charge is the capital share times the return that its owners ask, which assumes that capital is released as the loans are repaid. A charge of one point on three-quarters of the cost of a plant adds about \$2.80 a megawatt-hour [@StrettonN35].
+
+**Mixed lending currencies.** The pool owes equal amounts of each currency at signing and does not rebalance. Everything else is the same. Rates for the euro before 2002 are German marks converted at the fixed rate.
 
 **Robustness.** In dollars, the pool's 1-in-200 loss is 21 percent for 10-year swaps and 26 percent for 20-year swaps. It is 29 percent if each year's surprise is a quarter larger, and 22 percent if only the years from 2010 are used.
 
