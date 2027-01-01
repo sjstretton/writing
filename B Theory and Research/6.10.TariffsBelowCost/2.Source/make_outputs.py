@@ -15,7 +15,7 @@ ax.set_yticks(list(y), [nm(r) for r in X], fontsize=8.5); ax.set_xlim(0, 22.5); 
 ax.grid(axis="x", color="#eeeeee"); ax.set_axisbelow(True); ax.tick_params(length=0, colors="#191919")
 for s in ax.spines.values(): s.set_visible(False)
 ax.legend(loc="upper center", bbox_to_anchor=(.45, 1.06), ncol=3, frameon=False, fontsize=8.5); fig.tight_layout(); fig.savefig(H/"figures/fig1-gap.png", dpi=200)
-L = ["| Country | Tariff | Full cost | Gap | Solar | Delivered | $ billion |", "|:-----|--:|--:|--:|--:|--:|---:|"]
+L = ["| Country | Tariff | Full cost | Gap | Solar | Delivered | $ billion |", "|:------------------------|----------:|----------:|---------:|----------:|------------:|------------:|"]
 for r in sorted([r for r in R if r["robust"] == "True"], key=lambda r: -f(r, "gap")):
     b = "**" if r["below_plant"] == "True" else ""
     L.append(f'| {b}{nm(r)}{b} | {f(r,"tariff"):.1f} | {f(r,"cost"):.1f} | {100*f(r,"gap"):.0f}% | {f(r,"solar_plant"):.1f} | {f(r,"solar_delivered"):.1f} | {f(r,"gap_bn"):.1f} |')
