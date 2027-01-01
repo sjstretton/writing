@@ -9,6 +9,7 @@ from pathlib import Path
 from risk_engine import *
 import float_fund as FF
 STOCK = 50_000.0                                 # Bank loans to ten countries, $m (STYLIZED; the cost per GW hardly depends on it)
+REAL = 166_000.0                                 # published IDA and IBRD loans to nine of note 3.5's ten real countries, $m
 SERVICE = .05/(1-1.05**-10)                      # a year's payment on a ten-year loan at 5%, per dollar (note 3.5)
 SB = "solar being built, guaranteed contracts"
 BASE = Mechanism("counter-indemnified fund", cover=3)
@@ -100,6 +101,20 @@ def main():
     print("== 6. If the indemnity may carry no standing")
     s0 = settle(d, replace(BASE, v=0)); n0, n1 = (np.cumsum((s["loss_y"]-f1)/np.cumprod(R, 1), 1).max(1) for s in (s0, s1))
     for p in (0, 1, 2, 5, 10): put(f"chance {p}% that standing fails: fund in solar", np.quantile(np.concatenate([np.repeat(n0, p), np.repeat(n1, 100-p)]), .995), "$m")
+    print("== 7. The Bank's published loans to nine real countries, $166bn, in place of $50bn")
+    for lab, ow in (("host would guarantee anyway", lo), ("saving of 1.4 points", mid_own), ("full value", 1.0)):
+        for G in (10, 15, 20, 50, 200):
+            c = case(d, R, G, ow, claim, REAL); t = f"$166bn of loans, {lab}, {G} GW"; hit = d["inS"] & (d["short"] > 0) & (d["run"] <= 3)
+            put(f"{t}: standing while a claim is outstanding", c["v"][hit].mean()); put(f"{t}: fund in solar", c["K"], "$m"); put(f"{t}: added expected loss on the Bank's own loans", c["added"], "$m/yr"); put(f"{t}: same, % rise", c["rise"], "%")
+            put(f"{t}: fund in solar that absorbs the strain too", c["both"], "$m"); put(f"{t}: fund in solar that absorbs every loss on the Bank's own loans to these countries", c["all"], "$m"); put(f"{t}: 20% rule", .2*3*c["s"]["A"].sum(), "$m"); put(f"{t}: fee per GW that covers the strain too", FF.LOAD_FEE*(c["el"]+c["added"])/G, "$m/yr")
+    d2 = scenarios(World(sims=40_000, seed=23)); R2 = FF.returns(d2, SB)
+    for G in (10, 15, 20): put(f"$166bn of loans, host would guarantee anyway, {G} GW, other random draws: fund in solar that absorbs the strain too", case(d2, R2, G, lo, claim, REAL)["both"], "$m")
+    print("== 8. Hosts that are also late outside a debt crisis, 10 GW, full standing")
+    for lt in (0, .25, .5):
+        for ll in (0, L_MDB):
+            if lt == 0 and ll: continue
+            s = settle(d, replace(BASE, late=lt, late_loss=ll)); t = f"late in {100*lt:.0f}% of ordinary years with arrears, {100*ll:.1f}% lost"
+            put(f"{t}: calls", (s["cash_y"]*df).sum(1).mean()/df.sum(), "$m/yr"); put(f"{t}: fund's expected loss", s["el"], "$m/yr"); put(f"{t}: fund in solar", FF.capital_needed(s["loss_y"], R, FF.LOAD_FEE*s["el"]), "$m"); put(f"{t}: worst year of payments", s["cash"], "$m"); put(f"{t}: credit line, five-year recovery", peak_line(s["cash_y"]), "$m"); put(f"{t}: chance of any call in 20 years", 100*s["anycall"], "%")
     with open(Path(__file__).with_name("scale_results.csv"), "w", newline="") as fh: csv.writer(fh).writerows([("quantity", "value", "unit"), *rows])
 
 

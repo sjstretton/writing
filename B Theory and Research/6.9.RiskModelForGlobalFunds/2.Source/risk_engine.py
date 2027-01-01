@@ -76,6 +76,8 @@ class Mechanism:
     r0: float = R0               # cost of capital before any payment risk
     capture: float = 0.0         # share of claims met from receipts held abroad (future-flow deals)
     pledge: float = 0.0          # host money pledged against losses, $m per country (trust accounts)
+    late: float = 0.0            # chance, one number or one per country, that a host outside a debt crisis does not pay its utility's arrears in time
+    late_loss: float = 0.0       # share of such late payments never recovered (Ghana 2020-25: none)
 
 
 def loads(w):
@@ -127,6 +129,9 @@ def settle(d, m, gw=1.0):
     """Run the payment waterfall. Everything in $m; 'loss' is final, 'cash' is before recovery."""
     w, A = d["w"], contract_payment(m)*np.broadcast_to(gw, (d["w"].N,))
     q, L = standing(m.v); bad = d["inS"] & (d["u"] < q*(1-m.capture))
+    late = np.zeros_like(bad)
+    if np.any(m.late):                                 # own random stream, so results without it do not move
+        late = ~d["inS"] & (np.random.default_rng(w.seed+1000).random(bad.shape) < m.late)
     if m.loan:                                         # the state owns the plant and owes the bank
         due = A*(d["run"] >= 0)
         call, unc = due*bad, 0*d["short"]; short = A*d["short"]
@@ -135,8 +140,8 @@ def settle(d, m, gw=1.0):
     else:
         short = A*d["short"]; cov = d["run"] <= m.cover
         if m.host_backs:                               # crisis: the host pays the guarantor with chance 1-q
-            call = short*cov*bad; g_loss, cash = L*call, call
-            inv = short*~cov*d["inS"]*L_ORD
+            call = short*cov*(bad | late); g_loss, cash = (L*bad+m.late_loss*late)*call, call
+            inv = short*~cov*(d["inS"]*L_ORD+m.late_loss*late)
         else:                                          # no indemnity: the guarantor eats the arrears
             call = short*cov; g_loss = cash = call; inv = short*~cov
         if m.pledge:                                   # pledged balances absorb the guarantor's losses first

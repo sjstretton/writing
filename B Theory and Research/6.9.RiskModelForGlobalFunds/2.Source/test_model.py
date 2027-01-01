@@ -55,6 +55,9 @@ class Checks(unittest.TestCase):
     def test_care_limit(self):                         # Proposition 11 against a run with more arrears: value is gone when the host's bill has risen by that share
         h = settle(D, Mechanism("h")); f = settle(D, Mechanism("f", cover=3)); lim = X.care_limit(X.value(f, h)[1], f["host"])
         s = settle(scenarios(replace(W, pU=(W.pU[0]*1.2,))), Mechanism("f", cover=3)); self.assertAlmostEqual(X.value(s, h)[1]/f["host"], lim-(s["host"]/f["host"]-1), delta=.02)
+    def test_late_host(self):                          # late payments repaid in full add calls and no loss; every dollar still has a bearer
+        a, b, c = settle(D, Mechanism("a", cover=3)), settle(D, Mechanism("b", cover=3, late=.25)), settle(D, Mechanism("c", cover=3, late=np.full(10, .25), late_loss=.049))
+        self.assertAlmostEqual(a["el"], b["el"], places=6); self.assertGreater(b["cash_y"].mean(), 2*a["cash_y"].mean()); self.assertAlmostEqual((c["host"]+c["el"]+c["inv_el"])/c["short"], 1, places=3)
     def test_storage_cost(self): self.assertAlmostEqual(X.storage(.07), 65, places=6)   # Ember 2025
     def test_link(self):                               # a gain of zero changes nothing; more gain, more action; the loop settles
         self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4
