@@ -3,140 +3,143 @@ tariff at 8% (guaranteed),4.9625,c/kWh
 "contract payments, all countries",869.43,$m/yr
 "investment, all countries",8000,$m
 power,17.52,TWh/yr
-"q0: chance a preferred creditor is not paid, given a crisis",0.256667,
-share of years utility in arrears,0.183143,
-share of years in debt crisis,0.0815664,
-share of years both,0.0548255,
-...if independent,0.0149383,
+"q0: chance a preferred creditor is not paid, given a crisis",0.34,
+share of years utility in arrears,0.169014,
+share of years in debt crisis,0.0528069,
+share of years both,0.0351745,
+...if independent,0.00892508,
 no relationship (stand-alone fund): q,1,
 no relationship (stand-alone fund): loss given non-payment,0.37,
-no relationship (stand-alone fund): expected loss,11.4134,$m/yr
-no relationship (stand-alone fund): 99.5% loss over contract,442.294,$m PV
-no relationship (stand-alone fund): 99.5% worst-year call,365.161,$m
-half: q,0.506623,
-half: loss given non-payment,0.134648,
-half: expected loss,2.09553,$m/yr
-half: 99.5% loss over contract,103.637,$m PV
-half: 99.5% worst-year call,243.44,$m
-MDB record (v=1): q,0.256667,
-MDB record (v=1): loss given non-payment,0.049,
-MDB record (v=1): expected loss,0.385199,$m/yr
-MDB record (v=1): 99.5% loss over contract,25.6061,$m PV
-MDB record (v=1): 99.5% worst-year call,182.58,$m
-one and a half: q,0.130033,
-one and a half: loss given non-payment,0.049,
-one and a half: expected loss,0.199066,$m/yr
-one and a half: 99.5% loss over contract,18.6553,$m PV
+no relationship (stand-alone fund): expected loss,7.35178,$m/yr
+no relationship (stand-alone fund): 99.5% loss over contract,314.938,$m PV
+no relationship (stand-alone fund): 99.5% worst-year call,243.44,$m
+half: q,0.583095,
+half: loss given non-payment,0.19139,
+half: expected loss,2.20933,$m/yr
+half: 99.5% loss over contract,119.684,$m PV
+half: 99.5% worst-year call,182.58,$m
+MDB record (v=1): q,0.34,
+MDB record (v=1): loss given non-payment,0.099,
+MDB record (v=1): expected loss,0.662448,$m/yr
+MDB record (v=1): 99.5% loss over contract,46.4414,$m PV
+MDB record (v=1): 99.5% worst-year call,121.72,$m
+one and a half: q,0.198252,
+one and a half: loss given non-payment,0.099,
+one and a half: expected loss,0.388065,$m/yr
+one and a half: 99.5% loss over contract,35.0492,$m PV
 one and a half: 99.5% worst-year call,121.72,$m
-host: expected payments under the guarantee,67.6883,$m/yr
-"host: 99.5% tail, annualised",121.245,$m/yr
-"ratio of expected loss, no relationship / MDB",29.6298,
-correlations x0: both-at-once share of years,0.0188946,
-correlations x0: guarantor expected loss,0.136537,$m/yr
+host: expected payments under the guarantee,59.7789,$m/yr
+"host: 99.5% tail, annualised",100.769,$m/yr
+"ratio of expected loss, no relationship / MDB",11.0979,
+"test, pooled development bank record: expected loss",0.711141,$m/yr
+"test, pooled development bank record: 99.5% loss",34.6532,$m PV
+"test, pooled development bank record: worst-year call",182.58,$m
+correlations x0: both-at-once share of years,0.0119429,
+correlations x0: guarantor expected loss,0.231976,$m/yr
 correlations x0: worst-year call 99.5%,121.72,$m
-correlations x0: cushion under uncovered notes,1.71429,% of PV
-correlations x0.5: both-at-once share of years,0.0342123,
-correlations x0.5: guarantor expected loss,0.242653,$m/yr
+correlations x0: cushion under uncovered notes,1.36042,% of PV
+correlations x0.5: both-at-once share of years,0.0221423,
+correlations x0.5: guarantor expected loss,0.423008,$m/yr
 correlations x0.5: worst-year call 99.5%,121.72,$m
-correlations x0.5: cushion under uncovered notes,2.74162,% of PV
-correlations x1: both-at-once share of years,0.0548255,
-correlations x1: guarantor expected loss,0.385199,$m/yr
-correlations x1: worst-year call 99.5%,182.58,$m
-correlations x1: cushion under uncovered notes,4.03835,% of PV
-correlations x1.4: both-at-once share of years,0.0729753,
-correlations x1.4: guarantor expected loss,0.510339,$m/yr
+correlations x0.5: cushion under uncovered notes,2.07766,% of PV
+correlations x1: both-at-once share of years,0.0351745,
+correlations x1: guarantor expected loss,0.662448,$m/yr
+correlations x1: worst-year call 99.5%,121.72,$m
+correlations x1: cushion under uncovered notes,2.83032,% of PV
+correlations x1.4: both-at-once share of years,0.0455455,
+correlations x1.4: guarantor expected loss,0.856088,$m/yr
 correlations x1.4: worst-year call 99.5%,182.58,$m
-correlations x1.4: cushion under uncovered notes,5.13778,% of PV
-1 countries: cushion under uncovered notes,9.25738,% of PV
-5 countries: cushion under uncovered notes,4.86166,% of PV
-10 countries: cushion under uncovered notes,4.03835,% of PV
-20 countries: cushion under uncovered notes,3.39723,% of PV
+correlations x1.4: cushion under uncovered notes,3.32957,% of PV
+1 countries: cushion under uncovered notes,8.26151,% of PV
+5 countries: cushion under uncovered notes,3.61767,% of PV
+10 countries: cushion under uncovered notes,2.83032,% of PV
+20 countries: cushion under uncovered notes,2.262,% of PV
 cover 0 yr: guarantor face exposure,0,$m
-cover 0 yr: cushion (99.5%),4.03835,% of PV
+cover 0 yr: cushion (99.5%),2.83032,% of PV
 cover 0 yr: guarantor expected loss,0,$m/yr
-cover 0 yr: note expected loss,1.39332,% of PV
+cover 0 yr: note expected loss,0.893215,% of PV
 cover 1 yr: guarantor face exposure,869.43,$m
-cover 1 yr: cushion (99.5%),2.8349,% of PV
-cover 1 yr: guarantor expected loss,0.139163,$m/yr
-cover 1 yr: note expected loss,0.918628,% of PV
+cover 1 yr: cushion (99.5%),1.96724,% of PV
+cover 1 yr: guarantor expected loss,0.239264,$m/yr
+cover 1 yr: note expected loss,0.587888,% of PV
 cover 1 yr: investment per $ of face,9.20143,
 cover 2 yr: guarantor face exposure,1738.86,$m
-cover 2 yr: cushion (99.5%),1.664,% of PV
-cover 2 yr: guarantor expected loss,0.266517,$m/yr
-cover 2 yr: note expected loss,0.484646,% of PV
+cover 2 yr: cushion (99.5%),1.15375,% of PV
+cover 2 yr: guarantor expected loss,0.458312,$m/yr
+cover 2 yr: note expected loss,0.308201,% of PV
 cover 2 yr: investment per $ of face,4.60071,
 cover 3 yr: guarantor face exposure,2608.29,$m
-cover 3 yr: cushion (99.5%),0.735646,% of PV
-cover 3 yr: guarantor expected loss,0.385199,$m/yr
-cover 3 yr: note expected loss,0.0805807,% of PV
+cover 3 yr: cushion (99.5%),0.539349,% of PV
+cover 3 yr: guarantor expected loss,0.662448,$m/yr
+cover 3 yr: note expected loss,0.0476283,% of PV
 cover 3 yr: investment per $ of face,3.06714,
 loan guarantee on 75% debt: investment per $ of face,1.33333,
-dollar-priced: utility arrears share,0.183143,
-dollar-priced: guarantor expected loss,0.385199,$m/yr
-dollar-priced: host expected payments,67.6883,$m/yr
-local-currency: utility arrears share,0.153947,
-local-currency: guarantor expected loss,0.317874,$m/yr
-local-currency: host expected payments,57.0183,$m/yr
-local-currency: expected currency loss (intermediary bears),48.5776,$m/yr
-"local-currency: same, share of payments",5.58729,%
-"local-currency: 99.5% currency loss, pool of 10",11.5748,% of PV
-"local-currency: 99.5% currency loss, pool of 1",18.3869,% of PV
-"local-currency: 99.5% currency loss, pool of 5",12.7976,% of PV
-"local-currency: 99.5% currency loss, pool of 20",10.9115,% of PV
-value of local-currency collateral after median crash,67.5676,% of dollars lent
-v=0.25: q,0.711774,
-v=0.5: q,0.506623,
-v=0.75: q,0.360601,
-v=1: q,0.256667,
-v=1.5: q,0.130033,
-v=2: q,0.0658778,
-"extra non-payment from one more dollar of claims, as multiple of the average",2.35998,
+dollar-priced: utility arrears share,0.169014,
+dollar-priced: guarantor expected loss,0.662448,$m/yr
+dollar-priced: host expected payments,59.7789,$m/yr
+local-currency: utility arrears share,0.146938,
+local-currency: guarantor expected loss,0.583543,$m/yr
+local-currency: host expected payments,52.1016,$m/yr
+local-currency: expected currency loss (intermediary bears),44.3195,$m/yr
+"local-currency: same, share of payments",5.09754,%
+"local-currency: 99.5% currency loss, pool of 10",9.6268,% of PV
+"local-currency: 99.5% currency loss, pool of 1",16.9589,% of PV
+"local-currency: 99.5% currency loss, pool of 5",11.2612,% of PV
+"local-currency: 99.5% currency loss, pool of 20",8.61237,% of PV
+value of local-currency collateral after median crash,75,% of dollars lent
+v=0.25: q,0.763607,
+v=0.5: q,0.583095,
+v=0.75: q,0.445255,
+v=1: q,0.34,
+v=1.5: q,0.198252,
+v=2: q,0.1156,
+"extra non-payment from one more dollar of claims, as multiple of the average",2.07881,
 "relationship with 5 years left (10% discount), v relative to open-ended",0.379079,
-   q with 5 years left,0.597179,
+   q with 5 years left,0.664345,
 "relationship with 10 years left (10% discount), v relative to open-ended",0.614457,
-   q with 10 years left,0.433594,
+   q with 10 years left,0.515364,
 "relationship with 25 years left (10% discount), v relative to open-ended",0.907704,
-   q with 25 years left,0.290993,
+   q with 25 years left,0.375597,
 "relationship with 50 years left (10% discount), v relative to open-ended",0.991481,
-   q with 50 years left,0.259657,
-value of the relationship: expected loss avoided,11.0282,$m/yr
-value of the relationship: capital charge on tail avoided,33.3351,$m/yr
-only the lower chance of non-payment: loss falls by,3.8961,x
-only the higher recovery: loss falls by,7.55102,x
-claims x1 on the same relationship: q,0.256667,
-claims x1.5 on the same relationship: q,0.403874,
-claims x2 on the same relationship: q,0.506623,
-claims x3 on the same relationship: q,0.635511,
+   q with 50 years left,0.343139,
+value of the relationship: expected loss avoided,6.68934,$m/yr
+value of the relationship: capital charge on tail avoided,21.4797,$m/yr
+only the lower chance of non-payment: loss falls by,2.94118,x
+only the higher recovery: loss falls by,3.73737,x
+claims x1 on the same relationship: q,0.34,
+claims x1.5 on the same relationship: q,0.487139,
+claims x2 on the same relationship: q,0.583095,
+claims x3 on the same relationship: q,0.697953,
 "grid factor 0.6, additional share 1: tonnes",10.512,Mt/yr
-"   guarantor expected loss per tonne, v=1",3.66438,cents/t
-"   guarantor expected loss per tonne, v=0",108.575,cents/t
-   all public expected cost (guarantor+host) per tonne,6.47579,$/t
-   plus capital charge: 20% of 3-yr face at 8%,4.00664,$/t
-"   guarantor + capital + host, per tonne",10.4458,$/t
-   value at $50/t / all of it,4.78662,x
-   additional share at which value at $50/t covers all of it,0.208916,
+"   guarantor expected loss per tonne, v=1",6.30183,cents/t
+"   guarantor expected loss per tonne, v=0",69.9371,cents/t
+   all public expected cost (guarantor+host) per tonne,5.74975,$/t
+   plus capital charge: 20% of 3-yr face at 8%,4.03302,$/t
+"   guarantor + capital + host, per tonne",9.71975,$/t
+   value at $50/t / all of it,5.14417,x
+   additional share at which value at $50/t covers all of it,0.194395,
    value at $50/t,525.6,$m/yr
-   value / guarantor expected loss,1364.49,
+   value / guarantor expected loss,793.42,
 "grid factor 0.6, additional share 0.5: tonnes",5.256,Mt/yr
-"   guarantor expected loss per tonne, v=1",7.32875,cents/t
-"   guarantor expected loss per tonne, v=0",217.149,cents/t
-   all public expected cost (guarantor+host) per tonne,12.9516,$/t
-   plus capital charge: 20% of 3-yr face at 8%,8.01329,$/t
-"   guarantor + capital + host, per tonne",20.8916,$/t
-   value at $50/t / all of it,2.39331,x
-   additional share at which value at $50/t covers all of it,0.208916,
+"   guarantor expected loss per tonne, v=1",12.6037,cents/t
+"   guarantor expected loss per tonne, v=0",139.874,cents/t
+   all public expected cost (guarantor+host) per tonne,11.4995,$/t
+   plus capital charge: 20% of 3-yr face at 8%,8.06604,$/t
+"   guarantor + capital + host, per tonne",19.4395,$/t
+   value at $50/t / all of it,2.57208,x
+   additional share at which value at $50/t covers all of it,0.194395,
    value at $50/t,262.8,$m/yr
-   value / guarantor expected loss,682.245,
+   value / guarantor expected loss,396.71,
 "grid factor 0.4, additional share 0.25: tonnes",1.752,Mt/yr
-"   guarantor expected loss per tonne, v=1",21.9863,cents/t
-"   guarantor expected loss per tonne, v=0",651.448,cents/t
-   all public expected cost (guarantor+host) per tonne,38.8548,$/t
-   plus capital charge: 20% of 3-yr face at 8%,24.0399,$/t
-"   guarantor + capital + host, per tonne",62.6748,$/t
-   value at $50/t / all of it,0.797769,x
-   additional share at which value at $50/t covers all of it,0.313374,
+"   guarantor expected loss per tonne, v=1",37.811,cents/t
+"   guarantor expected loss per tonne, v=0",419.622,cents/t
+   all public expected cost (guarantor+host) per tonne,34.4985,$/t
+   plus capital charge: 20% of 3-yr face at 8%,24.1981,$/t
+"   guarantor + capital + host, per tonne",58.3185,$/t
+   value at $50/t / all of it,0.857361,x
+   additional share at which value at $50/t covers all of it,0.291592,
    value at $50/t,87.6,$m/yr
-   value / guarantor expected loss,227.415,
+   value / guarantor expected loss,132.237,
 no intermediary: WACC,9.4,%
 no intermediary: cost of power,5.48512,c/kWh
 contract guaranteed: WACC,8,%
@@ -145,8 +148,8 @@ and pooled notes: WACC,7.2375,%
 and pooled notes: cost of power,4.68742,c/kWh
 saving from the guarantee,91.5636,$m/yr
 saving with pooled notes,139.758,$m/yr
-saving / guarantor expected loss,237.704,
-saving / all public expected cost,1.34507,
+saving / guarantor expected loss,138.22,
+saving / all public expected cost,1.51492,
 2.2-point hedge premium on 75% debt: cost of power,0.618152,c/kWh
 capital charge (20% of 3-yr face at 8%),41.7327,$m/yr
 10% overrun: cost of power up,8.61979,%
@@ -156,8 +159,8 @@ capital charge (20% of 3-yr face at 8%),41.7327,$m/yr
 delay 0.5 yr equals WACC rise,68,bp
 delay 1 yr equals WACC rise,138,bp
 delay 2 yr equals WACC rise,286,bp
-senior share 0.1: others recover,59.4333,%
-senior share 0.2: others recover,54.975,%
-senior share 0.3: others recover,49.2429,%
-senior share 0.4: others recover,41.6,%
-senior share 0.5: others recover,30.9,%
+senior share 0.1: others recover,59.9889,%
+senior share 0.2: others recover,56.225,%
+senior share 0.3: others recover,51.3857,%
+senior share 0.4: others recover,44.9333,%
+senior share 0.5: others recover,35.9,%

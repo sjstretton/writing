@@ -7,7 +7,7 @@ Run: python3 equity.py -> prints every number used, writes equity_results.csv. S
 import csv
 import numpy as np
 import model as m
-from mechanisms import cost
+from mechanisms import cost, window
 
 I, OM, KWH, T = 800., 12., 1752., 25
 G = .80                            # debt share while building, and of cost when refinanced (paper 3.2)
@@ -87,7 +87,7 @@ def main():
     put("   per tonne over 25 years", sur/t, "$/t"); put("   quarter share to the host, 10 GW", .25*sur*10, "$m")
 
     print("== Risk to stage one"); rng = np.random.default_rng(3); n = 200_000
-    shut = rng.random(n) < .1625; wait = np.where(shut, rng.geometric(1/1.73, n), 0); wait = np.where(shut, np.clip(wait, 1, 8), 0)
+    ps, mw, _ = window(); shut = rng.random(n) < ps; wait = np.where(shut, rng.geometric(1/mw, n), 0); wait = np.where(shut, np.clip(wait, 1, 8), 0)
     over = np.maximum(rng.normal(.03, .10, n), -.05)
     put("mean wait if shut", wait[shut].mean(), "years")
     def risky(p):
@@ -143,7 +143,7 @@ def main():
     for k in ("top", "right", "left"): ax.spines[k].set_visible(False)
     ax.spines["bottom"].set_color(GRID); fig.savefig(m.HERE/"figures/fig5-equity-speed.png", dpi=200, bbox_inches="tight", facecolor="white"); plt.close()
     print("== Incentive arithmetic, 10 GW"); q = 17.52
-    gain = cost(.10, .10)*10-cost(.12, .06924)*10; put("cash subsidy giving the same cut in cost", gain*q, "$m/yr"); put("capital charge plus expected loss on three years of cover", 42.1, "$m/yr")
+    gain = cost(.10, .10)*10-cost(.12, .06924)*10; put("cash subsidy giving the same cut in cost", gain*q, "$m/yr"); put("capital charge plus expected loss on three years of cover", .2*3*m.A*10*.08+m.summary(m.simulate())["el"], "$m/yr")
     with open(m.HERE/"equity_results.csv", "w", newline="") as f: csv.writer(f).writerows([("quantity", "value", "unit"), *rows])
 
 

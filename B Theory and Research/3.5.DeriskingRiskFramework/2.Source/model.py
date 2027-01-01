@@ -25,21 +25,22 @@ P = dict(
     capex=800.0, om=12.0, cf=0.20, life=25,   # the series' plant (papers 3.1, 3.2)
     r0=0.08,                       # real WACC without buyer risk (paper 3.1)
     pU=0.15/1.15,                  # share of years a utility is in arrears (paper 3.1: 0.15 x 1 year)
-    pS=0.03,                       # chance a debt crisis starts in a year (papers 4.1, 4.2 stress case)
-    pX=0.06,                       # chance of a real currency crash in a year (STYLIZED)
+    pS=0.019,                      # chance a debt crisis starts in a year (estimate, note 6.9 Section 16: range 1.0-3.2%)
+    pX=0.051,                      # chance of a currency crash in a year (estimate, same source: 3.7-6.9%)
     Dc=3,                          # years a debt crisis lasts (STYLIZED)
     recU=0.60, recU_c=0.30,        # share of arrears the utility repays: normal / in a debt crisis (3.1; STYLIZED)
-    dS=0.0077, LP=0.049,           # MDB sovereign lending record (GEMs 2025)
+    q0=0.34, LP=0.099,             # World Bank's own record: not repaid in a debt crisis (23-49%); loss when not repaid (5-15%)
     LM=0.37,                       # loss of a creditor without preferred treatment (Cruces-Trebesch 2013)
-    xloss=1-1/1.48,                # dollar value lost in a crash: 48% median excess devaluation (Na et al. 2018)
-    xkeep=0.75,                    # share of the loss still there a year later (STYLIZED)
+    xloss=0.25,                    # real dollar value lost in a crash (estimate, same source: 21-31%)
+    xkeep=0.86,                    # share of the loss still there a year later (estimate, same source)
     shift=1.0,                     # dollar-priced contract: crash raises the utility's distress by 1 s.d. (STYLIZED)
     disc=0.04,                     # real discount rate for losses (STYLIZED)
 )
-Q0 = P["dS"]/P["pS"]               # chance a preferred creditor is not paid on time, given a crisis
+Q0 = P["q0"]                       # chance a preferred creditor is not paid on time, given a crisis
+POOLED = (38/52, 0.049)            # test: the record of some 29 development banks (GEMs 2025)
 
-LOAD = dict(                       # loadings on (global, country) factors (STYLIZED)
-    S=(0.45, 0.65), U=(0.25, 0.60), X=(0.55, 0.55))
+LOAD = dict(                       # loadings on (global, country) factors: S and X estimated (note 6.9, Section 16), U STYLIZED
+    S=(0.31, 0.65), U=(0.20, 0.674), X=(0.31, 0.65))
 
 
 def crf(r, n): return r/(1-(1+r)**-n)
@@ -129,6 +130,7 @@ def scaled(k):
 
 
 def main():
+    global Q0
     rows = []
     def put(name, val, unit=""):
         rows.append((name, f"{val:.6g}", unit)); print(f"{name:<66}{val:>12.4g} {unit}")
@@ -157,6 +159,8 @@ def main():
     put("host: expected payments under the guarantee", s["host"], "$m/yr"); put("host: 99.5% tail, annualised", s["hosttail"], "$m/yr")
     put("ratio of expected loss, no relationship / MDB", S[0]["el"]/S[1]["el"])
 
+    keep = Q0, P["LP"]; Q0, P["LP"] = POOLED; t = summary(simulate()); Q0, P["LP"] = keep
+    put("test, pooled development bank record: expected loss", t["el"], "$m/yr"); put("test, pooled development bank record: 99.5% loss", t["tail"], "$m PV"); put("test, pooled development bank record: worst-year call", t["call"], "$m")
     print("== 2. Correlation")
     for kk in (0, .5, 1, 1.4):
         o = simulate(load=scaled(kk)); t = summary(o); o2 = simulate(load=scaled(kk), cover=0); t2 = summary(o2)

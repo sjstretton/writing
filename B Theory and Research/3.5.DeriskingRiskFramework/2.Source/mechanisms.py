@@ -12,7 +12,7 @@ import egypt as e
 
 BASE = copy.deepcopy(m.P)
 BUILD, GEAR = 2, .80                 # years of construction; senior debt share (paper 3.2)
-STOP = .05                           # share of years in which world markets shut for everyone (STYLIZED)
+STOP = .15                           # share of years in which world markets shut for everyone (note 6.9, Section 16; weak evidence, 5-30%)
 rows = []
 def put(name, val, unit=""):
     rows.append((name, f"{val:.6g}", unit)); print(f"{name:<78}{val:>10.4g} {unit}")

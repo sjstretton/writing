@@ -1,15 +1,15 @@
 """Section 9: what the 2024 Climate Incentives Trust plan needs, by simple scaling of note 6.9's results.
 
-Nothing is simulated here. Inputs are copied from note 6.9 v0.4 (2.Source/float_results.csv, scale_results.csv), which holds
+Nothing is simulated here. Inputs are copied from note 6.9 v0.6 (2.Source/float_results.csv, scale_results.csv), which holds
 the model: ten countries, 10 GW, $8bn of plant, three years of cover, fee of twice expected loss.
 Scaling assumes the same mix of ten countries at any size. Run: python3 scale.py -> scale_results.csv
 """
 import csv
 PLANT, GW = 8.0, 10                                            # $bn of plant; gigawatts
 # $m per 10 GW, counter-indemnified fund in guaranteed solar; 6.9's results are proportional to size for these three
-NEED = {"fund for guarantee losses": 16.5725, "fund at 20% of the amount covered": 521.658, "credit line, most cash out at once": 547.741}
-ORD = {"ordinary fund, solar": 204.494}
-TRUST10 = {"$95bn private equity": 39.7787, "$10bn private equity": 8.9676}   # $bn after 10 years, World Bank standing, median
+NEED = {"fund for guarantee losses": 32.2488, "fund at 20% of the amount covered": 521.658, "credit line, most cash out at once": 486.881}
+ORD = {"ordinary fund, solar": 159.58}
+TRUST10 = {"$95bn private equity": 39.2382, "$10bn private equity": 8.94912}   # $bn after 10 years, World Bank standing, median
 STOCK, CYCLE, LAUNCH = 500, 2, 5                               # $bn; years; $bn (May 2024 proposal)
 rows = []
 def put(n, v, u): rows.append((n, f"{v:.4g}", u)); print(f"{n:<75}{v:>9.4g} {u}")

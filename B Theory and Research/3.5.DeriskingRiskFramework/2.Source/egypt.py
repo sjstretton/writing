@@ -38,7 +38,7 @@ def real_index():
 def setup(gw=GW, r=R_GTD, n=1, **kw):
     """Put Egypt's numbers in the model. n > 1 splits the same program across n similar countries."""
     m.P.update(dict(N=n, GW=gw/n, capex=CAPEX_KW, om=.015*CAPEX_KW, cf=.266, life=25, r0=r, pU=.20, recU=.75,
-                    pS=1-(1-.1736)**.2, pX=3/36, xloss=.39))
+                    pS=1-(1-.1736)**.2, pX=3/36, xloss=.39, xkeep=.75))
     m.P.update(kw)
     m.ENERGY = 8760*m.P["cf"]*m.P["GW"]*1e6
     m.A = m.ENERGY*m.lcoe(m.P["r0"])/100/1e6

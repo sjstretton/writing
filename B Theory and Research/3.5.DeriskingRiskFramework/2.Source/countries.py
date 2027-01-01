@@ -108,17 +108,12 @@ def main():
     report("IDA borrowers at half standing", replace(m, v=np.where(ida, .5, 1.)))
     for k in (.5, 1.5): report(f"correlations x{k}", m, e.scenarios(replace(W, corr=k)))
     report("crisis rates doubled", m, e.scenarios(replace(W, pS=tuple(2*pS))))
-    # The World Bank's own record (26 defaults against 76 debt crises, 9.6% average loss) in place of the GEMs pooled one,
-    # then also the weaker links between countries estimated in the supplement to note 6.9
-    Q, Lm, load = e.Q0, e.L_MDB, dict(e.LOAD); e.Q0, e.L_MDB = .34, .096
-    report("World Bank's own record", m)
-    for g in "SX": e.LOAD[g] = (.31, load[g][1])
-    report("own record, weaker links between countries", m, e.scenarios(W))
-    e.Q0, e.L_MDB = Q, Lm; e.LOAD.update(load)
+    # Test: the pooled record of some 29 development banks (38 defaults for 52 debt crises; 4.9% lost; GEMs 2025)
+    keep = e.Q0, e.L_MDB; e.Q0, e.L_MDB = 38/52, .049; report("pooled development bank record", m); e.Q0, e.L_MDB = keep
     # Ghana test: the host is also late outside debt crises. Calls rise; the loss on them is what is uncertain
     rng = np.random.default_rng(11); late = rng.random(d["u"].shape) < q
     nc = short*cov*(d["inS"] & (d["u"] < q) | ~d["inS"] & late & (pU >= .5)); y = nc.sum(2)
-    print("late hosts (4 chronic countries): cash", put("late hosts", "cash worst year", np.quantile(y.max(1), .995)), "any call", put("late hosts", "any call", (y.sum(1) > 0).mean()), "average calls a year", put("late hosts", "calls a year", y.mean()), "vs", put("late hosts", "calls a year, base", call.sum(2).mean()), "EL if 4.9% is lost", put("late hosts", "expected loss", L*(y*d["df"]).sum(1).mean()/o["ann"]))
+    print("late hosts (4 chronic countries): cash", put("late hosts", "cash worst year", np.quantile(y.max(1), .995)), "any call", put("late hosts", "any call", (y.sum(1) > 0).mean()), "average calls a year", put("late hosts", "calls a year", y.mean()), "vs", put("late hosts", "calls a year, base", call.sum(2).mean()), "EL if lost as in a crisis", put("late hosts", "expected loss", L*(y*d["df"]).sum(1).mean()/o["ann"]))
     # leave one country out: what each adds to the capital of the pool
     for i, c in enumerate(C):
         k = np.arange(10) != i; put(f"without {NAME[c]}", "capital", np.quantile(o["by_country"][:, k].sum(1), .995))

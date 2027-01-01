@@ -116,3 +116,5 @@ Not reachable: World Bank and IMF data services, the Bank of Canada default data
 v0.7.1: the $166 billion results in Sections 9.5 and 15.4 come from note 6.9 v0.5, Table 7 (`scale_results.csv`), branch `claude/project-thread-4k8sut`.
 
 v0.7.2: World Bank's own record (26 defaults, 9.6% average loss) from the 2024 IBRD default study, and 76 debt crises and weaker cross-country links from the parameter supplement to note 6.9 (shared folder `risk-parameters`, 1 January 2027). The $489m Sankofa figure was fetched a second time from the IEG page and matches; still read as an extract.
+
+v0.8: main parameters now come from note 6.9 v0.6, Section 16, and its parameter supplement (shared folder `risk-parameters`). Main case: the World Bank's own record. Test: the pooled record of some 29 development banks. Section 9 figures were copied from note 6.9 v0.6 `float_results.csv` and `scale_results.csv`. Weak: the 8% return on solar under construction, the 15% of years with refinancing shut. No data: the link between arrears and debt crises. The note 6.10 figures in Section 15.1 were checked against its v0.2 and match.
