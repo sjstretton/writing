@@ -19,3 +19,18 @@ Web pages were read through an automated reader that returns extracts, not by ey
 | 25 percent counts to country limit; provisioned at full value; Ghana 2015 | Mathiasen and Martinez, CGD, 4 June 2026 | Page |
 | 48 percent median excess devaluation, 117 defaults | Na et al., NBER 20314 | Working paper |
 | IDB-Brazil $3.4bn hedging | IDB news release, undated on the page | Page; who bears credit risk is not stated |
+
+## Egypt run (v0.2)
+
+| Claim | Source | How read |
+|---|---|---|
+| About $500m of arrears to foreign IPPs cleared; about $60m a month | EnterpriseAM, 15 July 2026 | Page. Total balance and length of the arrears not stated |
+| Exchange rate 1990-2023; inflation 1990-2025 | FRED data tables | Extracts of both tables. Early 1990s rates are partly estimated |
+| Exchange rate 45.277 (2024), 50.659 (2025) | CEIC, World Bank series | Page; its summary box gives 50.528 for 2025 |
+| B-rated sovereigns: 2.62% one year, 17.36% five years | S&P 2024 sovereign study, Table 16 | Extract. 3.7% a year is the five-year figure converted |
+| Paris Club forgave 50% of $20.2bn, 1991 | Christian Science Monitor, 29 May 1991 | Page; the Paris Club's own site was closed |
+| MIGA cover of Scatec bond, breach of contract included, $98.3m, 2022 | MIGA project page | Page. Further MIGA proposals (Suez Wind, AMEA, Obelisk) seen but not used |
+| External debt $164.8bn, multilaterals 26.3% | Ahram Online, 10 Aug 2026 | Page; it says both "end-June" and "third quarter", which conflict |
+| UAE swap AED 5bn, five years | Central Bank of the UAE release | PDF. China swap: Xinhua, as in note 3.4 |
+| Trade: UAE exports about $7bn; China $19.9bn and $0.8bn; India $3.9bn and $2.6bn | Ahram; Daily News Egypt; EconoTimes | Pages. UAE sales may include gold; not stated |
+| IBRD $12.38bn outstanding, $2.31bn undisbursed; 17.4 GW signed; plant costs | Note 3.4's evidence check, 20 Nov 2026 | Not rechecked |
