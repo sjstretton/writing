@@ -4,6 +4,7 @@ from risk_engine import *
 import feasibility as F
 import float_fund as FF
 import scale as S
+import extensions as X, incentives_link as L
 W = World(sims=20_000); D = scenarios(W)
 
 
@@ -50,6 +51,14 @@ class Checks(unittest.TestCase):
         self.assertGreater(S.bank_losses(D, v).mean(), S.bank_losses(D, 1.0).mean())
     def test_credit_line(self):                        # calls repaid after five years: three in a row stand together, six years apart they do not
         c = np.zeros((1, 12)); c[0, [0, 1, 2, 8]] = 1; self.assertEqual(S.peak_line(c), 3)
+
+    def test_care_limit(self):                         # Proposition 11 against a run with more arrears: value is gone when the host's bill has risen by that share
+        h = settle(D, Mechanism("h")); f = settle(D, Mechanism("f", cover=3)); lim = X.care_limit(X.value(f, h)[1], f["host"])
+        s = settle(scenarios(replace(W, pU=(W.pU[0]*1.2,))), Mechanism("f", cover=3)); self.assertAlmostEqual(X.value(s, h)[1]/f["host"], lim-(s["host"]/f["host"]-1), delta=.02)
+    def test_storage_cost(self): self.assertAlmostEqual(X.storage(.07), 65, places=6)   # Ember 2025
+    def test_link(self):                               # a gain of zero changes nothing; more gain, more action; the loop settles
+        self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4
+        a, b = (L.loop(C, .4, s, sims=4000) for s in (2., 18.)); self.assertGreater(b["gw"], a["gw"]); self.assertLess(len(b["path"]), 12)
 
 
 if __name__ == "__main__": unittest.main()

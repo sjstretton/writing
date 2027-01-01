@@ -21,6 +21,15 @@ Sources were checked through web search and abstract pages, by an automated read
 | Country must reimburse on demand; after 60 days' notice the Bank may suspend or cancel other loans | Indemnity Agreement G-2900, Angola 2021 | Checked in note 3.5. Could not be opened from here |
 | Donors guarantee part of sovereign loans; bank stays lender of record and passes on recoveries | ADB, IF-CAP establishment paper, amended 2026 | Checked in note 3.5. Could not be opened from here |
 | Shareholders' portfolio guarantee of $1.1bn at June 2025, not counted as capital but lowering risk weights | S&P on IBRD, 1 April 2026 | Checked in note 3.5. Could not be opened from here |
+| Guaranteed loans more likely to miss payments, not to default | Cowan, Drexler and Yañez 2015 | Abstract (EconPapers). The earlier version, Central Bank of Chile WP 524, blames banks' incentives: abstract |
+| Soft budget constraint | Kornai, Maskin and Roland 2003 | Reference confirmed; standard concept |
+| $28.7bn of $41.4bn reinsured; limit 80%; $225.9m premium ceded in the year | MIGA financial statements, June 2026 | Extracts |
+| Policy financing $17.9bn of $50.2bn of commitments, FY2026 | World Bank Group Finances, IBRD | Page extract |
+| Catastrophe bond price 3.71 times expected loss in 2024, 2.4 in 2026 to date | Artemis | Page extract |
+| Overruns: transmission 8% and 4% of projects above half, wind 12% and 7.1%, nuclear 54.6%, dams 37.3% | Flyvbjerg, Budzier and Christodoulou 2026 | Table, by automated reader |
+| Battery $125/kWh all in; $65/MWh at 7%, 20 years, 90% efficiency, 80% use | Ember, December 2025 | Extracts |
+| India pilot of 500 MW, SECI as counterparty; exchanges carry about 7% of generation | CEEW 2026 | Extracts |
+| Cirebon-1 closure dropped, December 2025; $1.3bn and $3.8bn figures | Mongabay, January 2026 | Page; the figures are officials' claims |
 
 ## Assumptions, not evidence
 
@@ -28,4 +37,4 @@ Correlations between and within countries; 3 percent crisis rate; currency crash
 
 ## Checks on the code
 
-Fourteen tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
+Seventeen tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
