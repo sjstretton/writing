@@ -1,0 +1,128 @@
+---
+# MASTER - edit this file; the .docx and .pdf are made from it with render.sh. Numbers: 2.Source/*.py (see README.md).
+title: "What the Record Says"
+subtitle: "Estimating the Parameters of the Risk Model for Global Funds"
+short-title: "What the Record Says"
+series: "Theory and Research Note, supplement to No. 6.9"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Note 6.9 prices guarantees and global funds with a risk model whose main numbers were assumed. This supplement replaces them with estimates from public records where the records allow it. Three results matter. Debt crises are about a third less frequent than assumed, and crises in different countries are less closely linked. The World Bank's own record is worse than the pooled figure the model used: about 34 defaults on it for every 100 debt crises, and an average loss of 10 percent, not 5. And governments have treated lenders owned by other governments far more like banks than like the World Bank, which puts a fund without a claim through the Bank at about 0.2 on the model's 0-to-1 scale of standing. Together these raise the capital a fund with World Bank standing needs for 10 gigawatts from \$26 million to \$46 million, and cut its value where the host already guarantees its utility from \$10 million to \$4 million a year. The data cannot settle how utility arrears move with government debt crises, or the return on solar plants under construction.
+keywords: [sovereign default, preferred creditor status, correlation, guarantees, parameter estimation]
+jel: [C13, F34, G32, H63]
+bibliography: RiskParameterEstimates.bib
+number-sections: true
+crossref:
+  tbl-prefix: Table
+  sec-prefix: Section
+format:
+  docx: default
+---
+
+*Supplement to Theory and Research Note No. 6.9, January 2027. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only.*
+
+# Summary {.unnumbered}
+
+**Most of the risk model's assumptions can now be replaced by estimates, and the design conclusions of note 6.9 survive.** Note 6.9 compares World Bank guarantees, global funds and payment intermediaries for 10 gigawatts of solar in ten countries. It draws utility arrears, government debt crises and currency crashes together, and measures a creditor's *standing* from 0 (repaid like a commercial bank) to 1 (repaid like the World Bank). @tbl-main gives each number used there, the estimate and how far to trust it.
+
+| Number | In 6.9 | Estimate | Range | Trust |
+|:-----------------------------------|:---------|:---------|:-------------|:-------|
+| Debt crisis starts, a year | 3% | 1.9% | 1.0–3.2% | Good |
+| Currency crash, a year | 6% | 5.1% | 3.7–6.9% | Good |
+| Real value lost in a crash | 32% | 25% | 21–31% | Good |
+| Share of that loss left a year later | 75% | 86% | – | Fair |
+| Same crisis in two countries, correlation: debt | 0.20 | 0.09 | 0–0.20 | Fair |
+| Same crisis in two countries, correlation: currency | 0.30 | 0.10 | 0.02–0.15 | Good |
+| Debt crisis and currency crash in one country | 0.60 | 0.52 | 0.39–0.60 | Good |
+| World Bank not repaid in a debt crisis | 26% | 34% | 23–49% | Fair |
+| World Bank's loss when not repaid | 4.9% | 9.9% | 5–15% | Good |
+| Standing of a fund with no claim through the Bank | 0, or earned | 0.2 | 0.15–0.4 | Weak |
+| Utility arrears: share of years | 13% | 13% kept | 13–20% | Fair |
+| Utility arrears: length of an episode | 1 year | about 4 years | 3–7 years | Fair |
+| Utility arrears and debt crisis in one country | 0.50 | no estimate | – | None |
+| Real return on solar being built | 10% | 8% | 6–10% | Weak |
+| Refinancing shut for everyone, share of years | 5% | 15% | 5–30% | Weak |
+
+: The model's main numbers, before and after. Ranges are 90 percent intervals for crises and for the World Bank's record; those for standing, arrears and solar are judgments from the sources cited. {#tbl-main}
+
+**The World Bank's own record is the change that matters most.** It more than doubles the capital of a fund with World Bank standing when applied alone, from \$26 to \$61 million. Rarer and less linked crises bring that back to \$46 million. An ordinary fund, with no standing, needs less than before: \$306 million against \$444 million.
+
+**A fund that stands alone has a harder case than note 6.9 suggested.** Where the host already guarantees its utility, a fund now needs a standing of 0.6 to be worth creating, up from 0.4. The record suggests it would have about 0.2. Where nothing backs the utility, cover is worth having at any standing.
+
+# How crises arrive and how far they are linked {#sec-crises}
+
+**Debt crises start in 1.9 percent of country-years, and the 3 percent in the model is near the top of the range.** I use the crisis dates of @LaevenValencia2020 for 120 developing and emerging economies to 2017, and S&P's list of foreign-currency defaults for 2018–2024 [@SP2025]. That gives 86 starts in 1976–2024. Since 1990 the rate is 1.0 percent. A program that chooses riskier countries should use a higher number.
+
+**Currency crashes strike in 5.1 percent of country-years and cost less, for longer, than assumed.** The dates count a fall of about 30 percent against the dollar in a year that is also 10 points worse than the year before. I extend them from 2018 with yearly average rates [@WDI]. Across 30 crashes in 2015–2024 with price data, the real loss at its worst in the first two years averages 25 percent. In 21 cases that can be followed, 69 percent of it is still there in the fourth year.
+
+**Crises in different countries are linked about half as closely as assumed, or less.** I fit the model's own equation to the yearly counts, allowing for a shared global shock each year. The loading on the global factor is 0.31 for both events (debt: up to 0.45; currency: 0.16 to 0.38). The model had 0.45 and 0.55. Three checks give similar answers. Two- and three-year windows give 0.31 to 0.33 for debt and 0.33 to 0.36 for currency. Dropping the CFA franc countries, which all devalued on one day in 1994, gives 0.37 and 0.26. Development banks' own yearly default counts give 0.25 for governments and 0.20 for public companies [@GEMs2025; @GEMs2025Public].
+
+**Pooling therefore works better than note 6.9 claims, with one warning.** The link rests on a few waves, above all 1982–83. Since 1990 the debt loading cannot be told apart from zero. A fund should not size its capital on a calm period, so the high end (0.45) belongs in every stress test.
+
+**Within a country, debt crises and currency crashes do come together.** In 23 percent of debt crises the currency crashed in the same year, against about 5 percent in a typical year. In 44 percent it crashed in that year or the one before or after, against about 15. The implied correlation is 0.52.
+
+**Debt crises last longer than three years, or did.** From default to restructuring took nine years on average for crises that began before 1990 and under two for those of 1990–2017. Three years is a fair middle value.
+
+# What World Bank treatment is worth {#sec-standing}
+
+**The World Bank goes unpaid in about one debt crisis in three.** The Bank counts 26 defaults on its market-rate loans from fiscal 1981 to 2023 [@WorldBank2024Default]. Over the same years these countries started 76 debt crises. The ratio is 0.34, with a range of 0.23 to 0.49. It can mislead in both directions: some defaults on the Bank came outside a debt crisis, and some countries in crisis owed it nothing at market rates. Two other sources suggest less. In 1981–2025 an average of 3.8 governments a year were in default on these loans, against 22.4 on bank loans [@BeersBerryNdukwe2026]. In 1979–2006, 3.0 percent of debt to multilateral lenders was in arrears, against 14.7 percent of debt to commercial banks [@Schlegl2019]. The ratios are 0.17 and 0.20.
+
+**When it goes unpaid it loses about 10 percent, twice the figure in the model.** The Bank's average over its cases is 9.6 percent, and the 22 values I could read average 9.9 percent. The median is 4 percent, so a few long defaults carry the average. The 4.9 percent in note 6.9 pools some 29 lenders [@GEMs2025]. The Bank has never written off a loan. The loss is interest it did not charge on late payments. For a fund that must wait for its money, that is a real cost.
+
+**Lenders owned by other governments are treated more like banks than like the World Bank.** In the same arrears data they stand at 10.3 percent of debt unpaid. If commercial banks mark 0 and multilateral lenders mark 1, that is a standing of 0.22. Allowing for differences between countries and years it is 0.26, with a range of 0.15 to 0.38. Bondholders come out at 0.6 and the IMF at 1.1. This is the closest evidence there is on how a new government-owned fund would fare on its own. It is indirect: arrears to governments are often tolerated for political reasons, and the share of debt unpaid is not the same as the chance of default.
+
+**Ghana shows both halves of the argument in one country.** The World Bank guaranteed gas payments for power there. Payments were missed, and from April 2020 to the end of 2024 about \$489 million of the \$500 million was drawn [@IEGGhana]. Ghana defaulted on its foreign bonds in 2022 [@SP2025]. By the end of 2025 it had repaid \$597 million, interest included, and the guarantee was restored [@GhanaMoF2026]. The Bank was made whole, after as much as five years. That fits the five-year wait assumed in note 6.9 and shows why the credit line matters. MIGA, the World Bank Group's insurer, reports that it has never paid a claim for a government failing to honor its debt [@MIGAFAQ].
+
+**Market prices do not measure standing, because the loans differ.** Loans joined by a development bank pay 25 to 30 basis points *more* than others, and about the same for risky borrowers [@Gurara2020]. Development banks go where risk is higher, so the comparison says little about what their presence is worth. I found no clean test.
+
+**How fast losses fall as standing rises is still an assumption.** The data give the two ends of the scale and one rough point between. They do not test the curve that joins them.
+
+# Utility arrears {#sec-arrears}
+
+**No public source records utility arrears by country and year, so the key link cannot be estimated.** This is the correlation between a utility's arrears and its government's debt crisis, which decides how often a guarantee is called. I keep 0.50. Moving it between 0.30 and 0.65 moves the capital of a fund with World Bank standing between \$41 and \$50 million, so the gap matters less than it might.
+
+**Arrears come in long episodes, and that weakens three-year cover.** Public utilities that borrow from development banks start a default in 3.75 percent of years, and about half of public-sector defaults take more than five years to resolve [@GEMs2025Public]. A start rate of 3.75 percent and an average length of four years give the 13 percent of years in the model. But the model draws each year separately. If episodes last four years, cover that stops after three leaves investors exposed. The guarantor loses less, \$36 million of capital against \$46 million, and the cover is worth less, \$2 million a year against \$4 million where the host guarantees anyway.
+
+**Recovery from utilities looks better than assumed, with a caveat.** Development banks recover 88 percent from public utilities in default. The model assumes 60 percent. Generators are not development banks, so 60 to 88 percent is the range. The choice affects what host governments pay, and hardly touches the guarantor.
+
+# Solar under construction {#sec-solar}
+
+**A 10 percent real return is at the top of what the evidence supports.** The International Energy Agency's survey puts the real cost of capital for solar at the investment decision at 9.4 percent in Brazil, 8.2 in Indonesia, 7.2 in India, 7.1 in Mexico and 6.4 in South Africa in 2021 [@IEA2024CoC]. The average is 7.7. These are required returns in local currency, not realized ones, and a guaranteed contract should lower them.
+
+**A sale on completion can close the gap.** The only figure I found for the extra return in construction is about half a point, for the United Kingdom [@BergerStirzaker2024]. If a plant is built at a 7.7 percent cost of capital and sold to a buyer who accepts 7.2, its value rises by 4.5 percent. Earned over two years, that lifts the yearly return to about 10 percent; at a quarter point it is about 9. So 10 percent is reachable only if buyers reliably pay more for finished plants. I use 8 percent as the central value.
+
+**Refinancing markets shut more often, and for longer, than one year in twenty.** Sub-Saharan governments were shut out of bond markets for the rest of 2020 and again from March 2022 to early 2024, about 31 of 60 months [@CGD2024Eurobonds]. Across 57 economies in 1990–2015, spells without market access averaged 57 months, and 19 months in 2010–2015 [@Guscina2017]. Government bonds are not project loans, and local banks may keep lending, so I take 15 percent as central.
+
+**With both changes, a dollar of solar stakes still counts for more than a dollar of bonds.** It replaces \$1.34 at an 8 percent return with markets shut 15 percent of the time, against \$1.58 at 10 percent and 5 percent, with the new crisis numbers in both. At 6 percent and 30 percent it is \$1.08.
+
+# What changes in note 6.9 {#sec-changes}
+
+**The ranking of designs holds, and the margin in favor of World Bank standing narrows.** @tbl-rerun runs note 6.9's own code with the new numbers, one group at a time.
+
+| Case | Loss, 1 | Capital, 1 | Value, 1 | Capital, 0.22 | Value, 0.22 | Capital, 0 | Value, 0 |
+|:-------------------------|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
+| Note 6.9 as it stands | 0.4 | 26 | 10 | 231 | −6 | 444 | −23 |
+| New crisis rates only | 0.3 | 21 | 6 | 185 | −7 | 352 | −20 |
+| New links between crises only | 0.4 | 24 | 10 | 208 | −5 | 389 | −20 |
+| World Bank's own record only | 1.0 | 61 | 7 | 279 | −10 | 444 | −23 |
+| **All three** | 0.7 | 46 | 4 | 198 | −8 | 306 | −17 |
+| All three, arrears last four years | 0.4 | 36 | 2 | 154 | −8 | 234 | −14 |
+| High end of every range | 2.4 | 118 | 3 | 333 | −14 | 450 | −23 |
+
+: Three years of cover for 10 gigawatts in ten countries, where the host already guarantees its utility (simulated, 30,000 runs). Amounts in \$ million; loss and value are per year. The number after each heading is the fund's standing: 1 is the World Bank's. {#tbl-rerun}
+
+**Where nothing backs the utility, the case stays strong.** With the new numbers, cover is worth \$88 million a year at World Bank standing, \$76 million at 0.22 and \$67 million at 0. The first was \$108 million before. Cover belongs where the host's own promise is missing.
+
+# Limits {#sec-limits}
+
+**These estimates treat all countries as alike.** Each gets the same chance of crisis, so some of the link within a country may be lasting weakness and not shared shocks. The crisis dates stop at 2017 and I extended them with similar but not identical rules. Zimbabwe and a few small economies lack exchange rates after 2017.
+
+**Several sources were read as extracted text, not original files.** I checked the crisis table by its totals: 72 debt crises here and three in countries I left out make the 75 the authors report. The development banks' yearly counts add up to their published totals. The World Bank's case list could not be matched to countries, so the 0.34 compares totals. Matching cases by country is the best next step on standing. A yearly record of utility arrears for even ten countries is the best next step overall.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
