@@ -15,7 +15,7 @@ Sources were checked through web search and abstract pages, by an automated read
 | Leverage about 1.6; float 36 percent of liabilities; float cost over 3 points below Treasury bills | Frazzini, Kabiller and Pedersen 2018 | NBER working paper version; journal reference confirmed (IDEAS) |
 | Gross exposure $9,221m; assets $1,057m; equity $883m | ATIDI annual report 2025 | Extracts. Liabilities of $174m are the difference, computed here |
 | IBRD callable capital of $296bn; a call "extremely remote" | World Bank press release, 12 April 2024 | Page |
-| No major bank has called capital; S&P counts only the highest-rated members | Humphrey et al. 2024 (ODI) | Extracts; **first names of two authors not confirmed** |
+| No major bank has called capital; S&P counts only the highest-rated members | Humphrey et al. 2024 (ODI) | Extracts |
 
 ## Assumptions, not evidence
 
