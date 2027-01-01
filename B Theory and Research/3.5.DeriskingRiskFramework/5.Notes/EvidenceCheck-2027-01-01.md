@@ -84,3 +84,31 @@ All read through a fetch summary, not in full.
 | IDA behind MIGA guarantees, about $5 of guarantees per dollar | MIGA web page, figures to 1 November 2023 |
 
 The sequence after a missed payment and the recovery-sharing terms in Section 9.2 are this note's design, not a description of an existing contract. Needs a lawyer's view.
+
+## Ten real countries (v0.7)
+
+Read through fetch summaries, not in full, unless marked. Tags D, R and A are in the note's appendix.
+
+| Claim | Source | How read |
+|---|---|---|
+| Exchange rates 1990-2023 | Penn World Table 11.0, CC BY 4.0, from github.com/datasets/penn-world-table | Full data file |
+| Exchange rates 2024; 2025 | UN Statistical Yearbook 68; BIS averages on statisticsoftheworld.com; Ghana 2024 from FocusEconomics (14.48) | Extracts. Egypt 2025 is 49.23 here and 50.66 in the Egypt section (CEIC) |
+| Consumer prices 1990-2025 | World Bank CPI, from github.com/datasets/cpi. US 2025 set at +2.7% | Full data file |
+| Debt crises: Egypt 1984, Nigeria 1983, South Africa 1985, Indonesia 1999, Brazil 1983; none for Ghana, Kenya, Pakistan, Bangladesh, India to 2017 | Laeven and Valencia, WP/18/206, annex | Extract. The column for South Africa was garbled; 1985 default and 1993 restructuring is my reading. CHECK in the PDF |
+| S&P defaults: Pakistan January 1999, Indonesia 1999, 2000, 2002, Ghana December 2022; five-year rates BBB 2.44%, BB 3.74%, B 17.36% | S&P 2024 sovereign study | Extract |
+| Ratings: Nigeria B (May 2026), Pakistan B (July 2026), Bangladesh B+ negative (July 2026), Ghana B- (Sept 2026), South Africa BB+ (Nov 2026), Indonesia BBB (July 2026), Egypt B (2026) | News reports of S&P actions | Extracts. Kenya B and India BBB are 2025; Brazil BB is 2024 |
+| Nigeria: generators invoiced N3.16tn in 2025, 39% paid | THISDAY, 31 March 2026, on regulator data | Extract |
+| Ghana: distributor arrears $2.8bn end-2025; sector shortfall $1.4bn | IMF selected issues 2026/086 | Extract |
+| Kenya Power owed KenGen Sh17.7bn and others Sh32.6bn, June 2025; purchases Sh144.7bn | Nation; Kenyans.co.ke | Extracts. Owed includes sums not yet due |
+| Pakistan: Rs784bn payable to producers, Rs801bn moved to loans, June 2026; yearly purchases about Rs2.9tn | Power Division report; Profit and ProPakistani headlines | Extracts |
+| Bangladesh: Tk503bn overdue, 6 to 14 months | Bonik Barta, 9 April 2026 | Extract |
+| India: old dues Rs1.39 lakh crore to Rs3,330 crore, June 2022 to March 2026 | Outlook Business, quoting a parliamentary answer | Extract |
+| South Africa: R244.3bn exposure to signed IPP contracts | Budget Review 2026, chapter 7 | Extract. No report of a call found; not proof there was none |
+| Sankofa guarantee: $192m drawn April 2020, $489m by end-2024 | IEG country evaluation, chapter 4 | Extract |
+| Ghana repaid $597.15m with interest, guarantee restored | Ghana finance ministry release, January 2026 | Extract. Government's own statement; not confirmed from a World Bank source |
+| IDA paid on Ghana's 2030 bond in April and October 2023 and April 2024 | World Bank factsheet | Extract. Press reports of a $372m payment give the guarantee's limit, not the sum paid. v0.6 said the guarantee was "never formally called"; removed |
+| IDA exposure Dec 2025; IBRD exposure March 2026 | Financial statements, top-ten lists | Extracts |
+| Solar cost of capital by country, 2018 | Nature Communications supplement | Extract. Authors, and whether real or nominal, not seen. CHECK |
+| Share of cost not recovered | Note 6.10, in progress, another thread | Its message of 1 January 2027 |
+
+Not reachable: World Bank and IMF data services, the Bank of Canada default database file, the Paris Club site (closed until 4 January 2027).

@@ -1,18 +1,18 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 3.5, new research awaiting review in B Theory and Research. Joins 3.FinanceAndRisk once reviewed.
-# Every number from the model: 2.Source/model.py -> 2.Source/results.csv; Egypt: 2.Source/egypt.py -> egypt_results.csv; Section 7: 2.Source/mechanisms.py -> mechanisms_results.csv; Section 8: 2.Source/equity.py -> equity_results.csv; Section 9: note 6.9 (float_results.csv) and 2.Source/scale.py -> scale_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every number from the model: 2.Source/model.py -> 2.Source/results.csv; Egypt: 2.Source/egypt.py -> egypt_results.csv; Section 7: 2.Source/mechanisms.py -> mechanisms_results.csv; Section 8: 2.Source/equity.py -> equity_results.csv; Section 9: note 6.9 (float_results.csv) and 2.Source/scale.py -> scale_results.csv; Section 15: 2.Source/countries.py -> countries_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Lend the Standing, Not the Money"
 subtitle: "A Risk Framework for World Bank Derisking of Clean Power"
 short-title: "Lend the Standing, Not the Money"
 series: "Theory and Research Note No. 3.5"
-version: "0.6"
+version: "0.7"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "January 2027"
 abstract: |
-  The World Bank can make clean power cheaper in developing countries by standing behind payments instead of lending the money. This note gives a framework for measuring the risks of doing so. It models an international version of India's solar intermediary, which buys power in ten countries and sells it to state utilities, with a World Bank guarantee that each host government must repay. Utility arrears, government debt crises and currency crashes are allowed to happen together. In the stylized case, the guarantor expects to lose \$0.4 million a year on 10 gigawatts, against \$11.4 million for a stand-alone fund making the same promise. The difference is the value of a long-term relationship that governments do not want to lose. Currency is the larger risk, at \$49 million a year, and the relationship does not reduce it. Central bank swaps can bridge a shortage of foreign exchange for months but cannot carry a 20-year contract by themselves. The expected credit loss is cents per tonne of carbon dioxide avoided; the capital set aside and the share of plants that would have been built anyway matter far more. Two-stage finance, securitization of future cash flows and a Climate Investment Trust extend the guarantee, and each adds a risk that the same model can measure. Refinancing on the guaranteed contract more than doubles the money of those who build the plant, which speeds building only while equity is scarce. Applied to 5 gigawatts of solar in Egypt, the framework gives the same order of importance: currency and additionality first, credit loss last.
+  The World Bank can make clean power cheaper in developing countries by standing behind payments instead of lending the money. This note gives a framework for measuring the risks of doing so. It models an international version of India's solar intermediary, which buys power in ten countries and sells it to state utilities, with a World Bank guarantee that each host government must repay. Utility arrears, government debt crises and currency crashes are allowed to happen together. In the stylized case, the guarantor expects to lose \$0.4 million a year on 10 gigawatts, against \$11.4 million for a stand-alone fund making the same promise. The difference is the value of a long-term relationship that governments do not want to lose. Currency is the larger risk, at \$49 million a year, and the relationship does not reduce it. Central bank swaps can bridge a shortage of foreign exchange for months but cannot carry a 20-year contract by themselves. The expected credit loss is cents per tonne of carbon dioxide avoided; the capital set aside and the share of plants that would have been built anyway matter far more. Two-stage finance, securitization of future cash flows and a Climate Investment Trust extend the guarantee, and each adds a risk that the same model can measure. Refinancing on the guaranteed contract more than doubles the money of those who build the plant, which speeds building only while equity is scarce. Applied to 5 gigawatts of solar in Egypt, the framework gives the same order of importance: currency and additionality first, credit loss last. Applied to ten real countries, it finds that the guarantor's loss stays small, and that the cost to governments whose utilities do not pay decides where a guarantee makes sense.
 keywords: [guarantees, preferred creditor status, payment intermediary, currency swaps, correlation, securitization, climate finance]
 jel: [F33, F34, G32, H63, O19, Q42]
 bibliography: DeriskingRiskFramework.bib
@@ -27,29 +27,31 @@ format:
   docx: default
 ---
 
-*Theory and Research Note No. 3.5, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only. Its numbers are simulations. The main program is stylized, and the Egypt case uses Egyptian data with assumed correlations; neither is a forecast.*
+*Theory and Research Note No. 3.5, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only. Its numbers are simulations. The main program is stylized. The Egypt and ten-country cases use national data with assumed correlations. None is a forecast.*
 
 # Executive summary {.unnumbered}
 
-**The World Bank's scarcest asset is its standing, not its money.** Governments repay it even when they stop paying others. Across the development banks, loans to governments default at 0.77 percent a year and recover 95.1 percent. A guarantee that carries this standing makes private finance cheaper at little expected loss.
+**The World Bank's scarcest asset is its standing, not its money.** Governments repay it even when they stop paying others. Development banks' loans to governments default at 0.77 percent a year and recover 95.1 percent. A guarantee that carries this standing makes private finance cheaper at little expected loss.
 
 **The case studied is an international version of India's solar intermediary.** One institution buys solar power under a standard contract in ten countries, 1 gigawatt in each, and sells it to state utilities. If a utility does not pay, the host government must. If the government does not pay in time, the World Bank guarantee pays, and the government owes the Bank.
 
-**The relationship cuts the guarantor's expected loss about thirty-fold.** The guarantor loses \$0.4 million a year if governments treat it as they treat development banks, and \$11.4 million if they treat it as an ordinary creditor. The saving has a limit: because more claims strain the relationship, one more dollar of guarantees costs about 2.4 times the average.
+**The relationship cuts the guarantor's expected loss about thirty-fold.** It loses \$0.4 million a year if governments treat it as a development bank, and \$11.4 million if they do not.
 
-**Risks arrive together, and that raises the average loss as well as the worst case.** A guarantee behind a counter-guarantee is called only when the utility and the government fail at once. That is 3.7 times as likely as if the two were independent.
+**Risks arrive together, and that raises the average loss as well as the worst case.** A guarantee behind a counter-guarantee is called only when the utility and the government fail at once. That is 3.7 times as likely as if they were independent.
 
-**Currency is a bigger risk than credit, and preferred standing does not help with it.** Contracts in local currency protect utilities, but someone must then carry an expected loss of \$49 million a year, 5.6 percent of payments. Pooling ten countries cuts the worst-case currency loss by over a third. Adding more does little, because crashes share a global cause.
+**Currency is a bigger risk than credit, and preferred standing does not help with it.** Contracts in local currency protect utilities, but someone must then carry an expected loss of \$49 million a year, 5.6 percent of payments.
 
-**Central bank swaps solve a different problem.** A swap is a short loan of one currency against another. Indian officials have proposed wider ones since 2014. They can keep payments moving for months but cannot protect a 20-year contract.
+**Central bank swaps solve a different problem.** A swap is a short loan of one currency against another. It can keep payments moving for months but cannot protect a 20-year contract.
 
-**Credit loss per tonne is tiny, so the test should be about capital and additionality.** If half the plants would not otherwise be built, the guarantor's expected loss is 7 cents per tonne of carbon dioxide avoided. A charge for capital brings that to \$8, and the host governments' payments to \$21. At \$50 a tonne the program passes if about a fifth of the plants are additional.
+**Credit loss per tonne is tiny, so the test should be about capital and additionality.** If half the plants would not otherwise be built, the guarantor's expected loss is 7 cents per tonne of carbon dioxide avoided. Capital and host payments bring that to \$21. At \$50 a tonne the program passes if about a fifth of the plants are additional.
 
-**Two-stage finance cuts the cost of power by 14 to 19 percent and multiplies the builder's equity.** Each dollar of equity returns about \$2.50 when the plant is refinanced on the guaranteed contract, if the power price does not fall. That speeds building only where equity is scarce. The refinancing market is shut in about one year in six (@sec-mechanisms; @sec-equity).
+**Two-stage finance cuts the cost of power by 14 to 19 percent and multiplies the builder's equity.** Each dollar of equity returns about \$2.50 at refinancing, if the power price does not fall. That speeds building only where equity is scarce (@sec-mechanisms; @sec-equity).
 
-**A climate fund can stand behind the World Bank, so that guarantees grow without the Bank's money.** The host indemnifies the Bank, the Bank guarantees the power contract, and the fund absorbs the losses. With the contract guaranteed, the fund can own solar plants under construction and count them as its buffer. About one plant in 15, owned without debt, keeps the Bank's risk unchanged. Another lender must supply a credit line of the same size, and the rating agencies must agree (@sec-insurer).
+**A climate fund can stand behind the World Bank, so that guarantees grow without the Bank's money.** The host indemnifies the Bank, the Bank guarantees the power contract, and the fund absorbs the losses. With the contract guaranteed, the fund can own solar plants under construction and count them as its buffer. About one plant in 15, owned without debt, keeps the Bank's risk unchanged, if a lender supplies a credit line and rating agencies agree (@sec-insurer).
 
-**Run on Egypt, the framework says: start small, index the contract and choose the plants with care.** For 5 gigawatts the World Bank's expected loss is about \$0.2 million a year, and its worst-year cash need \$248 million. Egypt has already signed for 17.4 gigawatts without such a guarantee, so the case depends on which plants it adds (@sec-egypt).
+**Run on Egypt, the framework says: start small, index the contract and choose the plants with care.** For 5 gigawatts the World Bank expects to lose about \$0.2 million a year. Egypt has already signed for 17.4 gigawatts without such a guarantee, so the case depends on which plants it adds (@sec-egypt).
+
+**Run on ten real countries, it says that unpaid utility bills decide where a guarantee makes sense.** The Bank would expect to lose \$0.4 million a year, as in the stylized case. But in Nigeria, Ghana, Pakistan and Bangladesh, governments would pay \$107 million a year for their utilities, to save \$37 million. Ghana's World Bank guarantee was called before its debt crisis and has been repaid (@sec-tencountries).
 
 # What exists and what this note adds {#sec-adds}
 
@@ -128,7 +130,7 @@ Three results follow, and each is a rule for policy.
 
 **Part of the gain is moved, not made.** If senior lenders are paid first, others are paid later. When creditors as a whole recover 63 percent and senior lenders 95 percent, other creditors recover 55 percent if the senior share of debt is 20 percent and 42 percent if it is 40 percent. Bondholders will price this. A country's senior share should be one of the limits on the program.
 
-# Results for ten countries {#sec-results}
+# Results for ten stylized countries {#sec-results}
 
 The World Bank's expected credit loss is the smallest cost in the program, as @fig-losses shows. The program invests \$8 billion and pays generators \$869 million a year. It saves \$92 million a year in the price of power by removing the utility's payment risk, which paper 3.1 puts at 1.4 points on the cost of capital.
 
@@ -605,11 +607,82 @@ Additionality decides the result in Egypt. Agreements for 17.4 gigawatts are due
 
 **These conclusions survive the changes I tried, but the amounts move.** The guarantor's expected loss stays between \$0.1 million and \$0.35 million a year when the crisis rate, arrears, crash rate and correlations vary. The currency cost ranges from \$32 million to \$47 million, and is highest if the pound recovers more slowly than it did after 2003 and 2017. The worst-year call does not change, because it is set by the size of the contract.
 
+# Ten real countries {#sec-tencountries}
+
+## The countries and what is known about them {#sec-tc-data}
+
+The ten are Egypt, Nigeria, Ghana, Kenya, South Africa, Pakistan, Bangladesh, India, Indonesia and Brazil, with 1 gigawatt of solar in each. The selection is mine. It spans three regions, both of the World Bank's lending arms, and utilities that pay promptly as well as utilities that do not. I used the same model as before and replaced its stylized inputs with each country's own where I could find them. @tbl-tc-inputs in the appendix marks every input as data, a rule applied to data, or an assumption.
+
+**Real crises have been a little rarer than the stylized case assumed.** Since 1990 these currencies have had 15 real crashes, defined as a loss of at least 15 percent of dollar value in a year after inflation. That is 4.3 percent of country-years, against the 6 percent assumed earlier. The average loss was 32 percent, the same as assumed. Pakistan and Bangladesh had none by this measure, because their inflation kept pace with their depreciation. Seven of the ten governments have entered a sovereign debt crisis since 1980 [@LaevenValencia2018; @SP2025Sovereign]. Combining that record with today's credit ratings gives 2.6 percent a year, against the 3 percent assumed.
+
+**The currencies move together about as much as assumed.** The yearly changes in real dollar value have an average correlation of 0.22 between pairs of countries, or 0.29 when ranks are compared. The model assumes 0.30 for the risk behind crashes. Crashes are too few to measure their own correlation, and seven debt crises are far too few to measure the link between crises and currencies. Those correlations remain assumptions.
+
+**Utilities differ far more than governments do.** I sorted them into four groups by payment record.
+
+- *Most of the bill unpaid: Nigeria.* Generators were paid 39 percent of what they invoiced in 2025, and nearly all of the gap was subsidy the government had not funded [@ThisDay2026Gencos].
+- *Chronic arrears: Pakistan, Bangladesh, Ghana.* Pakistan's power sector owes producers about three months of purchases, and a similar sum has been moved into loans [@PakistanPower2026]. Bangladesh is six to fourteen months behind [@BonikBarta2026]. Ghana's main distributor owed the sector \$2.8 billion at the end of 2025 [@IMF2026GhanaEnergy].
+- *Slow but paying: Egypt, Kenya, India.* Kenya Power owed suppliers about four months of purchases in June 2025 [@Nation2025KPLC]. India's old arrears fell from 1.4 trillion rupees to 33 billion in under four years, after rules that cut off late payers [@Outlook2026Discoms].
+- *Current: South Africa, Indonesia, Brazil.* South Africa stands behind \$13 billion or so of contracts with independent producers [@SATreasury2026]. I found no report of a call. For Indonesia and Brazil I found no arrears figure and assume prompt payment.
+
+The arrears rate given to each group is an assumption guided by these facts.
+
+**Below-cost tariffs explain much of this, but not all.** Companion work still in progress, note 6.10, estimates the share of its own costs that each country's electricity sector does not recover. It finds 39 percent in Nigeria, 38 in Ghana, 27 in Bangladesh, 22 in Egypt, 17 in South Africa and about zero in Kenya, India and Brazil. In Nigeria the gap is 53 percent once unpaid bills are counted, close to the 59 percent of the contract that the model leaves to the host in an ordinary year. Two countries do not fit. Indonesia fails to recover 38 percent, but the state budget covers it and producers are paid. Pakistan shows only 6 percent, a weak estimate, despite its arrears. What matters to a guarantor is therefore not the tariff alone but whether the government reliably funds the gap.
+
+## Results for each country and for the pool {#sec-tc-results}
+
+**The guarantor's loss is about what the stylized case said, for different reasons.** The World Bank expects to lose \$0.37 million a year on all ten, against \$0.39 million before. Debt crises are rarer and arrears more common, and the two roughly cancel. A stand-alone fund with no standing would lose \$11 million.
+
+| | Debt crisis, a year | Real crashes since 1990 | Host pays, % of contract | Risk-based fee, % of contract | Currency loss, % of contract |
+|:-------------|------:|------:|------:|------:|------:|
+| Nigeria | 3.5% | 2 | 60 | 0.72 | 6.4 |
+| Ghana | 3.5% | 3 | 24 | 0.51 | 8.5 |
+| Pakistan | 3.5% | 0 | 24 | 0.46 | 1.5 |
+| Bangladesh | 2.4% | 0 | 23 | 0.28 | 1.4 |
+| Egypt | 3.5% | 3 | 10 | 0.31 | 8.6 |
+| Kenya | 2.4% | 1 | 8 | 0.23 | 4.1 |
+| India | 0.8% | 1 | 6 | 0.05 | 4.1 |
+| Brazil | 2.0% | 3 | 6 | 0.14 | 9.7 |
+| South Africa | 2.0% | 1 | 4 | 0.15 | 4.1 |
+| Indonesia | 1.9% | 1 | 4 | 0.11 | 4.1 |
+| **Ten pooled** | **2.6%** | **15** | **18** | **0.32** | **5.3** |
+
+: Ten real countries, 1 gigawatt each, dollar contracts with World Bank standing (simulated). The crisis rate combines ratings with each country's record. The fee is the expected loss plus 8 percent a year on the capital each country needs in the pool. The currency loss would fall on whoever fixes the exchange rate if contracts were in local currency. {#tbl-tc}
+
+**Pooling cuts the capital needed by two-thirds.** Standing alone, each country needs enough to cover a 1-in-200 case, and the ten amounts add up to \$78 million. Together they need \$24 million. For currency, the 1-in-200 loss is 17 percent of payments for the average country alone and 11 percent for the pool.
+
+**A single fee for all would be simple and nearly harmless.** Nigeria's risk-based fee is 14 times India's, but both are small. At a flat 0.32 percent, India would overpay by about \$0.1 million a year for a gigawatt. This holds only while the guarantor has the World Bank's standing. Without it the average fee would be over 6 percent, and the safer countries would leave.
+
+**What divides the countries is the cost to the host, not the risk to the guarantor.** @fig-tc compares what the guarantee saves with what the host pays to cover its utility. In the six countries where utilities mostly pay, the guarantee saves \$36 million a year and hosts pay \$25 million. In the four with chronic arrears it saves \$37 million, and hosts pay \$107 million. Most of that cost exists today, as unpaid bills and unfunded subsidies. A guarantee moves it onto the budget, where it must be paid on time.
+
+![What the guarantee saves and what the host government pays for its utility, by country. Dollar contracts, World Bank standing. The saving assumes that the guarantee removes 17 percent of the cost of capital everywhere, as in Egypt.](2.Source/figures/fig6-countries.png){#fig-tc width=80%}
+
+**So the four need tariff and collection reform before a guarantee, or with it.** In Nigeria the guarantee would in effect be a promise to fund a subsidy of 60 percent of the contract. India shows that arrears can fall quickly when the rules have force.
+
+**India could help to provide the guarantee as well as use it.** It has the lowest risk of the ten, designed the intermediary this note copies, and proposes currency swaps (@sec-india). Its place in the pool lowers the average fee. If India also pledged part of the fund's buffer, the facility would be a partnership between borrowers and not only a service to them.
+
+## Ghana: the guarantee has been tested {#sec-tc-ghana}
+
+**Ghana used two World Bank guarantees, and the case both supports and corrects this framework.** One of \$500 million stood behind payments for gas from the Sankofa field, which fuels power stations. The gas suppliers first drew \$192 million in April 2020, when the state oil company did not pay. By the end of 2024 they had drawn \$489 million [@IEG2026Ghana]. Ghana stopped paying most external creditors in December 2022. IDA then paid three missed coupons on a bond it had partly guaranteed [@WorldBank2023GhanaPBG].
+
+**The Bank was repaid, as preferred standing predicts.** By the end of 2025 Ghana reported repaying \$597 million, interest included, and the Sankofa guarantee was restored in full [@GhanaMoF2026]. It did this while other creditors were taking losses. One case is not proof, but it is the sequence that @sec-counter relies on.
+
+**The first call came more than two years before the debt crisis, which the model does not allow.** In the model, a host outside a crisis always pays its utility's arrears on time. Ghana did not. The evaluators point to overoptimistic revenue forecasts, a payment system that broke down, and reserve accounts that were required but never set up [@IEG2026Ghana]. If hosts in the four chronic countries were also late in a quarter of ordinary years, calls would be about four times as large on average. The worst-year cash need would rise from \$164 million to \$197 million. The expected loss would rise to \$1.5 million if late payments were lost as often as in a crisis, and less if they were repaid as Ghana's were.
+
+Two design rules follow. The reserve account should be funded before the guarantee takes effect, not promised. And the credit line should be sized for late hosts as well as for crises.
+
+## How far to trust these numbers {#sec-tc-trust}
+
+**Standing matters more than any other assumption.** Nigeria, Kenya and Pakistan borrow from both IDA and IBRD, and Ghana and Bangladesh from IDA only. If the relationship protected the Bank only half as well in these five, the expected loss would rise from \$0.4 million to \$1.6 million, and the capital from \$24 million to \$85 million. I know of no evidence that IDA's standing is weaker, and Ghana suggests it is not. Doubling every crisis rate raises the loss only to \$0.7 million. Changing all correlations by half in either direction keeps it between \$0.3 million and \$0.4 million.
+
+**The Bank has more at stake in these countries than @sec-insurer assumed.** Published lists show about \$166 billion of IDA and IBRD exposure to nine of the ten, leaving out South Africa and the IBRD loans to Kenya, Nigeria and Pakistan [@IDA2025FS; @IBRD2026FS]. @tbl-neutral assumed \$50 billion. A deeper relationship supports more guarantees, so the strain at any given volume should be smaller than that table shows. Each percentage point of extra loss would also fall on a larger stock of loans, so the table needs to be run again and not merely scaled.
+
+**If the cover were not refilled, it would protect least where it is needed most.** I assume that three years of cover are restored once the host repays, as in Ghana. If cover instead ran out after three years of arrears in a row, Nigeria's would be gone by the fourth year, and its investors would lose about 2 percent of payments.
+
 # Limits and next steps {#sec-limits}
 
-The results show how the parts interact; they are not forecasts. The correlations, the 3 percent crisis rate and the currency crash process are assumptions. The formula for the relationship is a simple one, with one free number set by the development banks' loss record; how far non-payment falls with the value of the relationship has not been estimated. That record covers many countries safer than the ones this program would serve. The share of years in which refinancing is shut, and the value a government puts on cash in a crisis, are assumptions too. And a guarantee indemnity may not be treated exactly like a loan. Ghana's bond of 2015, partly guaranteed by the World Bank, was restructured with upfront payments from IDA and the end of the guarantee, which was never formally called [@CGD2026Guarantees].
+The results show how the parts interact; they are not forecasts. The correlations, the 3 percent crisis rate and the currency crash process are assumptions. The formula for the relationship is a simple one, with one free number set by the development banks' loss record; how far non-payment falls with the value of the relationship has not been estimated. That record covers many countries safer than the ones this program would serve. The share of years in which refinancing is shut, and the value a government puts on cash in a crisis, are assumptions too. And a guarantee indemnity may not be treated exactly like a loan. Ghana's bond of 2015, partly guaranteed by the World Bank, was later restructured with upfront payments from IDA and the end of the guarantee [@CGD2026Guarantees].
 
-@sec-insurer inherits note 6.9's assumptions, above all the 10 percent return on solar under construction and the cost of waiting for the market to reopen, and scales them in proportion. The speed results also assume that stage-one equity is scarce, which should be tested country by country. Three pieces of work would strengthen it most. The first is to estimate the correlations from data on arrears, defaults and exchange rates. The second is to run more countries beside Egypt, with their own data and trade patterns, and then pool them. The third is to test the relationship effect directly, by comparing what investors charge for the same country risk with and without a development bank in the contract.
+@sec-insurer inherits note 6.9's assumptions, above all the 10 percent return on solar under construction and the cost of waiting for the market to reopen, and scales them in proportion. The speed results also assume that stage-one equity is scarce, which should be tested country by country. Three pieces of work would strengthen it most. The first is to estimate the correlations and the arrears rates from long series; @sec-tencountries does so only for currencies. The second is to let hosts pay late outside a debt crisis, as Ghana did. The third is to test the relationship effect directly, by comparing what investors charge for the same country risk with and without a development bank in the contract.
 
 # References {.unnumbered}
 
@@ -646,3 +719,28 @@ For Egypt, the program is one country of 5 gigawatts, and these values replace t
 | Emissions of gas power; its fuel | 0.446 t/MWh; \$90/MWh at \$12 per million Btu | [@StrettonN34] |
 
 : Egypt parameters. {#tbl-egypt-parameters}
+
+For the ten countries, the values below replace those of @tbl-parameters. D marks data read from a source, R a rule applied to data, and A an assumption.
+
+| Country | S&P rating (D) | Debt crises since 1980 (D) | Arrears: share of years; share the utility clears (A) | Cost of capital, real (R) | Plant, \$/kW |
+|:-------------|:------|:------|:---------------|------:|------:|
+| Egypt | B | 1984 | 20%; 75% | 8.2% | 715 (D) |
+| Nigeria | B | 1983 | 90%; 35% | 9.2% (A) | 800 (A) |
+| Ghana | B– | 2022 | 50%; 60% | 9.2% | 800 (A) |
+| Kenya | B | none | 20%; 75% | 8.1% | 800 (A) |
+| South Africa | BB+ | 1985 | 5%; 60% | 4.9% | 800 (A) |
+| Pakistan | B | 1999 | 50%; 60% | 8.9% | 800 (A) |
+| Bangladesh | B+ | none | 50%; 60% | 6.5% | 800 (A) |
+| India | BBB | none | 20%; 75% | 4.2% | 654 (D) |
+| Indonesia | BBB | 1999 | 5%; 60% | 5.7% | 800 (A) |
+| Brazil | BB | 1983 | 5%; 60% | 6.0% | 800 (A) |
+
+: Inputs for the ten countries. {#tbl-tc-inputs}
+
+- *Ratings* are the latest I found by the end of 2026. Those for Kenya and India date from 2025 and that for Brazil from 2024.
+- *Debt crises* are those of @LaevenValencia2018 to 2017 and of S&P to 2024 [@SP2025Sovereign]. Rescheduling with official creditors alone is not counted, which leaves out agreements by Kenya and later ones by Nigeria.
+- *The crisis rate* is the average of two numbers (R): S&P's five-year default rate for the rating, per year, and the country's own count plus one half, over 46 years.
+- *Crashes* use exchange rates from @PWT2025, @UN2025FX and @BIS2025FX and consumer prices from @WBCPI. The crash rate is the count plus one half, over 35 years (30 for Brazil, which had hyperinflation until 1994). US inflation in 2025 is set at 2.7 percent (A).
+- *The cost of capital* is a published 2018 estimate for solar [@NCC2026WACC] less 2 percent for inflation; the source does not say that its rates are nominal, and I assume it. Nigeria is not covered and is given Ghana's rate. Egypt's is from note 3.4. Base rates have risen since 2018, so today's are probably higher.
+- *Plant cost* for India is from @IRENA2026Costs.
+- *The guarantee* removes 17 percent of the cost of capital in every country (A), which is the 1.4 points of the Egypt case. In a crisis utilities clear half the share shown (A). Correlations are those of @tbl-corr (A).
