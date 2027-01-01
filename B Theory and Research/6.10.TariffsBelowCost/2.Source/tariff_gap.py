@@ -6,7 +6,9 @@ Three tests of the average tariff, each in US cents per kWh delivered to the cus
   1  full cost of supply now    existing mix, fuel at import or export value, losses, networks
   2  delivered new solar        solar at the plant, losses, networks (daytime power, no storage)
   3  new solar at the plant     solar generation alone; the strictest test, as the tariff must also pay for wires
-Inputs marked ASSUMED are judgements, not data. Prices: inputs_prices.csv.
+Inputs marked ASSUMED are judgements, not data. Prices: inputs_prices.csv, with two sources for most countries:
+the IMF's fossil fuel subsidy file (2024, built with CPAT) and the GlobalPetrolPrices survey (2023 to 2026).
+Order of use: national figure (NAT); survey where SURVEY gives a reason; IMF; survey.
 """
 import csv, sys
 from pathlib import Path
@@ -49,6 +51,19 @@ add("ARG", "own", "imp", "mid", 15, "H", "C"); add("VEN CUB", "own", "imp", "mid
 add("SUR", "own", "imp", "mid", 12, "M", "C"); add("ECU", "own", "imp", "mid", 15, "L", "C"); add("BRA", "own", "own", "mid", 15, "H", "B"); add("MEX", "own", "imp", "mid", 12, "H", "B", .27)
 add("COL PER PAN SLV", "own", "imp", "mid", 12, "M", "B"); add("CHL", "lng", "imp", "mid", 6, "H", "A"); add("DOM JAM HND", "lng", "imp", "mid", 25, "M", "B")
 
+add("LBY", "own", "imp", "mid", 30, "H", "C"); add("MNG", "own", "own", "mid", 14, "M", "C"); add("COG GAB GNQ GIN LBR GNB BEN BDI CAF", "own", "imp", "small", 20, "M", "C")
+add("MRT NER TCD SOM GMB YEM DJI ZWE", "lng", "own", "small", 20, "H", "C"); add("MUS MDV COM CPV TLS PNG HTI", "lng", "imp", "small", 15, "M", "C"); add("BRN", "own", "imp", "mid", 8, "M", "A")
+add("NIC GTM CRI GUY BOL", "own", "imp", "mid", 15, "M", "B"); add("URY", "lng", "imp", "mid", 15, "M", "A"); add("MKD", "pipe", "own", "mid", 14, "M", "B")
+
+# ---- survey used instead of the IMF's 2024 price, and why
+SURVEY = {
+ "EGY": "pound fell after 2024; IMF household price is near the top of the published price bands",
+ "ETH": "birr halved after July 2024; the utility's chief executive put households at 0.5 cents in February 2026",
+ "TUN": "IMF household price is a third of the survey's, and below the published price bands",
+ "DZA": "a 2025 press report of the national average is closer to the survey",
+ "SDN": "IMF price uses the official exchange rate", "VEN": "IMF price uses the official exchange rate",
+ "JOR": "IMF household price is more than twice the survey's", "JAM": "IMF household price of 74 cents is not plausible",
+}
 # ---- published national figures, cents per kWh sold: (average tariff, utility's own cost, note). Replace the survey price.
 NAT = {
  "NGA": (7.70, 12.68, "NERC 2025: N2,988bn billed on 25,868 GWh; subsidy N1,928bn; N1,500/$ (ASSUMED rate)"),
@@ -58,6 +73,7 @@ NAT = {
  "SAU": (5.88, 7.26, "Argaam, 2025: SAR77.0bn from customers, SAR95.1bn required, 349.2 TWh; fuel at regulated prices"),
  "KGZ": (1.88, 3.46, "24.kg Mar 2026: som 1.64 and 3.03; som 87.45/$. Old hydro, little new capital"),
  "ETH": (None, 9.20, "Energy for Growth Jul 2026: cost estimate from before 2018"),
+ "RUS": (7.20, None, "Expert, 2026: firms paid RUB6.12 in 2025; RUB84/$ (ASSUMED rate); households from the survey"),
  "PAK": (None, 11.92, "NEPRA Jan 2026: Rs33.38; Rs280/$ (ASSUMED rate)"),
 }
 # ---- share of the utility's own cost not recovered, where it is built another way (share, note)
@@ -99,25 +115,32 @@ def supply_cost(iso, r, own_gas=None, hydro=None, k=1.0):
     gen = sum(q[x]*t[x] for x in q)/tot
     return (gen/(1-loss/100)+NET[n])/10
 
-def tariff(iso, res=None):
-    if iso in NAT and NAT[iso][0] is not None: return NAT[iso][0]
-    p = PRICE[iso]; h, b = p["residential"], p["business"]
-    if not b: return 100*float(h)
-    s = S[iso][6] if S[iso][6] is not None else (RES if res is None else res)
-    return 100*(s*float(h)+(1-s)*float(b))
+num = lambda x: float(x) if x not in ("", None) else None
+def share(iso): return num(PRICE[iso]["imf_household_share"]) if PRICE[iso]["imf_household_share"] else (S[iso][6] if S[iso][6] is not None else RES)
+def average(iso, src):
+    """Average price from one source, cents per kWh; None if the source has no household price."""
+    p = PRICE[iso]; h, b = num(p[src+"_household"]), num(p[src+("_business" if src == "survey" else "_industry")])
+    if h is None or (src == "imf" and b is None): return None
+    return 100*h if b is None else 100*(share(iso)*h+(1-share(iso))*b)
+def tariff(iso):
+    """(tariff, source)"""
+    if iso in NAT and NAT[iso][0] is not None: return NAT[iso][0], "national"
+    f, g = average(iso, "imf"), average(iso, "survey")
+    return (g, "survey") if (iso in SURVEY or f is None) else (f, "IMF")
 
 def run(path, **kw):
     out = []
     for iso, r in load(path).items():
         if iso not in PRICE: continue
         loss, net = S[iso][3]/100, NET[S[iso][2]]/10
-        t, c, sp = tariff(iso), supply_cost(iso, r, **kw), solar(iso); sd = sp/(1-loss)+net
+        (t, src), c, sp = tariff(iso), supply_cost(iso, r, **kw), solar(iso); sd = sp/(1-loss)+net
         sales = float(r["electricity_demand"] or r["electricity_generation"])*(1-loss)
-        n = NAT.get(iso)
-        out.append(dict(iso=iso, country=r["country"], year=r["year"], sales_twh=sales, tariff=t, household=100*float(PRICE[iso]["residential"]), cost=c, solar_plant=sp, solar_delivered=sd,
-            gap=max(0, 1-t/c), gap_bn=max(0, c-t)*sales/100, below_delivered=t < sd, below_plant=t < sp, hh_below_plant=100*float(PRICE[iso]["residential"]) < sp,
+        n = NAT.get(iso); f, g, ic = average(iso, "imf"), average(iso, "survey"), num(PRICE[iso]["imf_cost"]); hh = 100*(num(PRICE[iso]["survey_household" if src == "survey" else "imf_household"]) or num(PRICE[iso]["survey_household"]))
+        known = [t]+[x for x in (f, g) if x is not None and src != "national"]
+        out.append(dict(iso=iso, country=r["country"], year=r["year"], sales_twh=sales, tariff=t, household=hh, cost=c, solar_plant=sp, solar_delivered=sd,
+            gap=max(0, 1-t/c), gap_bn=max(0, c-t)*sales/100, below_delivered=t < sd, below_plant=t < sp, hh_below_plant=hh < sp,
             solar_gap_bn=max(0, sd-t)*sales/100, own_gap=(OWN[iso][0] if iso in OWN else max(0, 1-t/n[1]) if n and n[1] else None), own_cost=(n[1] if n else None),
-            robust=t < .75*c, source="national" if n and n[0] is not None else PRICE[iso]["source"]))
+            robust=t < .75*c, source=src, tariff_imf=f, tariff_survey=g, cost_imf=100*ic if ic else None, both_costs=(t < .75*c and bool(ic) and t < 75*ic), all_prices_below_plant=max(known) < sp, n_prices=len(known)-1))
     return sorted(out, key=lambda x: -x["gap"])
 
 if __name__ == "__main__":
@@ -130,12 +153,16 @@ if __name__ == "__main__":
     def s(lab, xs): print(f"{lab}: {len(xs)} countries, {sum(x['sales_twh'] for x in xs):.0f} TWh ({100*sum(x['sales_twh'] for x in xs)/T:.0f}%), gap ${sum(x['gap_bn'] for x in xs):.0f}bn")
     print(len(o), "countries", round(T), "TWh")
     s("below full cost", [x for x in o if x["gap"] > 0]); s("more than 25% below", [x for x in o if x["robust"]]); s("more than half below", [x for x in o if x["gap"] > .5])
+    s("more than 25% below on both cost estimates", [x for x in o if x["both_costs"]]); print([x["iso"] for x in o if x["robust"] and not x["both_costs"]])
     s("below delivered solar", [x for x in o if x["below_delivered"]]); s("below solar at plant", [x for x in o if x["below_plant"]])
+    print([x["iso"] for x in o if x["below_plant"]]); print("below solar at plant on every price source:", [x["iso"] for x in o if x["all_prices_below_plant"]])
+    d = [(abs(x["tariff_imf"]/x["tariff_survey"]-1), x["iso"]) for x in o if x["tariff_imf"] and x["tariff_survey"]]; print("IMF within 25% of survey:", sum(a < .25 for a, _ in d), "of", len(d)); print("sources used:", {k: sum(x["source"] == k for x in o) for k in ("national", "IMF", "survey")})
+    for i, v in (("NGA", 7.70), ("IDN", 6.76), ("BGD", 8.65), ("KWT", .89), ("SAU", 5.88), ("RUS", 7.20), ("BRA", 13.9)): print("against national", i, v, round(average(i, "imf"), 1), round(average(i, "survey"), 1))
     print("households below solar at plant:", [x["iso"] for x in o if x["hh_below_plant"]])
     print("solar gap $bn:", round(sum(x["solar_gap_bn"] for x in o)))
     for lab, v in (("India, 3.5", 3.5), ("world average, 4.4", 4.4)): print("average tariff below solar in", lab, [x["iso"] for x in o if x["tariff"] < v])
     for lab, k in (("-25%", .75), ("+25%", 1.25)): print("solar cost", lab, "below at plant:", sum(x["tariff"] < k*x["solar_plant"] for x in o))
-    hh = lambda x: (S[x["iso"]][6] or RES)*max(0, x["cost"]-x["household"])*x["sales_twh"]/100
+    hh = lambda x: share(x["iso"])*max(0, x["cost"]-x["household"])*x["sales_twh"]/100
     print("extra household gap where the average covers cost, $bn:", round(sum(hh(x) for x in o if x["gap"] == 0), 1), {x["iso"]: round(hh(x), 1) for x in o if x["gap"] == 0 and hh(x) > 1})
     for lab, kw in (("own gas at $3", dict(own_gas=3.)), ("old hydro at $15", dict(hydro=15.)), ("both", dict(own_gas=3., hydro=15.)), ("fuel +25%", dict(k=1.25)), ("fuel -25%", dict(k=.75))):
-        y = run(p, **kw); print(lab, "gap $bn", round(sum(x["gap_bn"] for x in y)), "countries >25% below", sum(x["robust"] for x in y))
+        y = run(p, **kw); print(lab, "gap $bn", round(sum(x["gap_bn"] for x in y)), "in countries >25% below", round(sum(x["gap_bn"] for x in y if x["robust"])), "countries >25% below", sum(x["robust"] for x in y))
