@@ -15,9 +15,25 @@ LOAD_FEE = M_PRICE                               # fee as a multiple of expected
 FALL = 0.40                                      # fall in clean power equity when a crisis starts or a currency crashes (paper 4.2)
 #            mean real return, yearly s.d. apart from crises, loading on the global factor, countries
 ASSETS = {"bonds": (BOND, 0, 0, None), "world equity": (.05, .17, .5, None),        # STYLIZED
+          "solar being built, guaranteed contracts": (.10, None, None, ("pool", 50, 1)),     # the central case: see pool()
           "clean power, insured countries": (.10, .20, .3, "in"),                   # mean from paper 4.2; rest STYLIZED
           "clean power, other countries": (.10, .20, .3, "out")}
 ALPHA = .005
+# A fund that builds solar plants whose contracts are guaranteed and sells them when they run. Shares of cost.
+OVER_SD, TAIL_P, TAIL = .15, .0244, .75          # overruns: 2.44% of solar projects exceed 50% (Flyvbjerg et al. 2026); spread and tail size STYLIZED
+LOST = .01                                       # plants abandoned with total loss (STYLIZED)
+STOP = .05                                       # share of years in which refinancing is shut for everyone (note 3.5, STYLIZED)
+WAIT = .10+.0485                                 # a year of waiting: no return, and the extra interest of note 3.5
+COMMON = .05                                     # shared shock to equipment and interest costs, half-linked to the global factor (STYLIZED)
+
+
+def pool(d, n, lev, seed, idio=1.0, wait=1.0, common=1.0, frozen=True):
+    """Yearly deviation of a fund of n plants, each built in two years, spread over the insured countries."""
+    rng = np.random.default_rng(seed); G = d["G"]; S, T = G.shape; k = n//2              # k plants finish each year
+    own = (OVER_SD*np.sqrt(k)*rng.standard_normal((S, T))+TAIL*rng.binomial(k, TAIL_P, (S, T))+rng.binomial(k, LOST, (S, T)))/n
+    shut = (d["inS"] | d["hit"]).mean(2); shut = np.where(G < norm.ppf(STOP), 1.0, shut) if frozen else shut   # frozen=False: someone buys the debt in a global freeze
+    both_ = COMMON*(.5*G+np.sqrt(.75)*rng.standard_normal((S, T)))
+    return lev*(common*both_-idio*own-wait*WAIT*shut), shut
 
 
 def outside(d, seed=99):
@@ -30,6 +46,8 @@ def outside(d, seed=99):
 def returns(d, name, seed=5):
     """Yearly gross real returns (simulation, year). The mean is net of the falls in crises."""
     m, sd, a, where = ASSETS[name]; S, T = d["G"].shape
+    if isinstance(where, tuple):
+        x, _ = pool(d, where[1], where[2], seed, *where[3:]); x = np.maximum(1+m+x-x.mean(), .02); return x*(1+m)/x.mean()
     if sd == 0: return np.full((S, T), 1+m)
     z = a*d["G"]+np.sqrt(1-a*a)*np.random.default_rng(seed).standard_normal((S, T))
     fall = 0 if where is None else FALL*(d["hit"] if where == "in" else outside(d)).mean(2)
@@ -112,7 +130,7 @@ def main():
     print("== 4. How fast can it grow if the book grows with the fund?")
     s = res["v=1"]; price = (host["tariff"]-s["tariff"])*MWH-(s["host"]-host["host"])   # the most that users would pay
     face = 3*res["v=1"]["A"].sum()
-    for lab, k, n, fee, Kreg in (("ordinary fund, bonds", "v=0", "bonds", None, None), ("ordinary fund, world equity", "v=0", "world equity", None, None), ("ordinary fund, clean power in insured countries", "v=0", "clean power, insured countries", None, None), ("ordinary fund, clean power elsewhere", "v=0", "clean power, other countries", None, None),
+    for lab, k, n, fee, Kreg in (("ordinary fund, bonds", "v=0", "bonds", None, None), ("ordinary fund, world equity", "v=0", "world equity", None, None), ("ordinary fund, solar being built", "v=0", "solar being built, guaranteed contracts", None, None), ("ordinary fund, clean power in insured countries", "v=0", "clean power, insured countries", None, None), ("ordinary fund, clean power elsewhere", "v=0", "clean power, other countries", None, None),
                                  ("World Bank standing, bonds, fee 2 x own loss", "v=1", "bonds", None, None), ("World Bank standing, bonds, highest price users accept", "v=1", "bonds", price, None), ("World Bank standing, bonds, highest price users accept, capital 20% of face", "v=1", "bonds", price, .2*face)):
         fe = LOAD_FEE*res[k]["el"] if fee is None else fee; K = Kreg or capital_needed(res[k]["loss_y"], ten[n], LOAD_FEE*res[k]["el"])
         g = R25[n]+(fe-r25[k]["loss_y"])/K; A = np.cumprod(np.maximum(g, 0), 1); med = np.median(A[:, -1])**(1/25)-1
@@ -144,6 +162,25 @@ def main():
     for lab, mean, fall, dd, l in (("central", .10, .40, d, lo), ("return 6%", .06, .40, d, lo), ("fall 70%", .10, .70, d, lo), ("shocks cluster (t4)", .10, .40, dt, lt)):
         ASSETS[name] = (mean, *base[1:]); FALL = fall; c, m = credit(dd, l); put(f"sensitivity, {lab}: cash replaced per $, returns kept, first half", c); put(f"sensitivity, {lab}: capital with half in clean power, relative to bonds", m, "x")
     ASSETS[name] = base; FALL = .40
+    print("== 6c. Solar being built: how far does construction risk spread, and what is left?")
+    SB = "solar being built, guaranteed contracts"; keepA = ASSETS[SB]; lo = res["v=0"]["loss_y"]; el0 = res["v=0"]["el"]; B = ten["bonds"]; Kb = capital_needed(lo, B, LOAD_FEE*el0)
+    for lab, par, mean in (("10 plants", (10, 1), .10), ("50 plants", (50, 1), .10), ("200 plants", (200, 1), .10), ("50 plants, construction risk doubled", (50, 1, 2.), .10), ("50 plants, only plant-specific risk", (50, 1, 1., 0., 0.), .10), ("50 plants, only the shut market", (50, 1, 0., 1., 0.), .10), ("50 plants, only shared costs", (50, 1, 0., 0., 1.), .10), ("50 plants, waits cost three times as much", (50, 1, 1., 3.), .10), ("50 plants, debt bought in a global freeze", (50, 1, 1., 1., 1., False), .10), ("50 plants, waits cost three times as much, debt bought in a global freeze", (50, 1, 1., 3., 1., False), .10), ("50 plants, 6% return", (50, 1), .06), ("50 plants, four-fifths debt", (50, 5), .18)):
+        ASSETS[SB] = (mean, None, None, ("pool", *par)); R = returns(d, SB); Sk = capital_needed(lo, B); E = Sk/2
+        Sh = solve(lambda s_: (~survives(lo, s_, E, np.cumprod(R, 1), BOND)).mean() <= ALPHA, 0, Sk); V = np.cumprod(R/R.mean(), 1); S0 = float(np.quantile(lo.sum(1), 1-ALPHA)); Sp = solve(lambda s_: (~survives(lo, s_, S0/2, V)).mean() <= ALPHA, 0, S0)
+        put(f"pool, {lab}: s.d. a year", 100*R.std(), "%"); put(f"pool, {lab}: fund loses value in a year", 100*(R < 1).mean(), "%"); put(f"pool, {lab}: value change over the worst three years for claims", -100*worst_window(lo, R)[0], "%"); put(f"pool, {lab}: same, average", -100*worst_window(lo, R)[1], "%")
+        put(f"pool, {lab}: capital with yearly fee", capital_needed(lo, R, LOAD_FEE*el0), "$m"); put(f"pool, {lab}: cash replaced per $, returns kept", (Sk-Sh)/E); put(f"pool, {lab}: cash replaced per $, returns paid out", (S0-Sp)/(S0/2))
+    def gap(m): ASSETS[SB] = (m, *keepA[1:]); return capital_needed(lo, returns(d, SB), LOAD_FEE*el0) <= Kb
+    put("pool: average return at which solar needs no more capital than bonds", 100*solve(gap, .02, .15, 20), "%")
+    x, sh = pool(d, 50, 1, 5, frozen=False); put("market shut if debt is bought in a global freeze, share of country-years", 100*sh.mean(), "%")
+    ASSETS[SB] = keepA; dev, shut = pool(d, 50, 1, 5); put("market shut, share of country-years", 100*shut.mean(), "%")
+    w3 = np.stack([lo[:, t:t+3].sum(1) for t in range(W.T-2)], 1); s3 = np.stack([shut[:, t:t+3].mean(1) for t in range(W.T-2)], 1); put("market shut, share of country-years in the worst three-year spells for claims", 100*s3[w3 >= np.quantile(w3, 1-ALPHA)].mean(), "%")
+    print("== 6d. Who backs the contract, and what is left for a guarantee on the plants' debt")
+    for lab, m in (("nobody", Mechanism("n", host_backs=False)), ("host only", Mechanism("h")), ("host, then 1 year of cover", Mechanism("b1", cover=1)), ("host, then 3 years of cover", cases["v=1"])):
+        s = settle(d, m); l = s["inv_y"]; put(f"contract backed by {lab}: losses left for a credit guarantee", s["inv_el"], "$m/yr"); put(f"contract backed by {lab}: capital for a credit guarantee, bonds, no fee", capital_needed(l, B), "$m"); put(f"contract backed by {lab}: capital, bonds, fee 2 x loss", capital_needed(l, B, 2*s["inv_el"]), "$m"); put(f"contract backed by {lab}: capital, solar being built, fee 2 x loss", capital_needed(l, ten[SB], 2*s["inv_el"]), "$m")
+    inv3 = r25["v=1"]["inv_y"]; i3 = res["v=1"]["inv_y"]; eli = res["v=1"]["inv_el"]
+    for lab, l20, l25, el_ in (("A: others back the contract, fund takes what is left", i3, inv3, eli), ("B: fund backs the contract", lo, r25["v=0"]["loss_y"], el0), ("A+B: fund backs both", lo+i3, r25["v=0"]["loss_y"]+inv3, el0+eli)):
+        K = capital_needed(l20, ten[SB], 2*el_); A = np.cumprod(np.maximum(R25[SB]+(2*el_-l25)/K, 0), 1); g = np.median(A[:, -1])**(1/25)-1
+        put(f"{lab}: capital, solar being built", K, "$m"); put(f"{lab}: capital, bonds", capital_needed(l20, B, 2*el_), "$m"); put(f"{lab}: median growth if the book grows too", 100*g, "%/yr"); put(f"{lab}: fund halves at some point", 100*(A.min(1) < .5).mean(), "%")
     print("== 7. Return to an investor who pledges shares")
     for k in cases:
         lo = res[k]["loss_y"]; el = lo.mean()

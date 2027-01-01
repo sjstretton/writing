@@ -154,7 +154,7 @@ def settle(d, m, gw=1.0):
     out = dict(mech=m, A=A, el=path[:, -1].mean()/ann, K=K, cash=np.quantile(cash.sum(2).max(1), .995),
                host=(host.sum(2)*df).sum(1).mean()/ann, host_peak=np.quantile(host, .995),
                inv_el=(inv.sum(2)*df).sum(1).mean()/ann, h=h, tariff=tariff, pvA=pvA, ann=ann,
-               by_country=(g_loss*df[None, :, None]).sum(1), path=path, loss_y=lg, cash_y=cash.sum(2),
+               by_country=(g_loss*df[None, :, None]).sum(1), path=path, loss_y=lg, cash_y=cash.sum(2), inv_y=inv.sum(2),
                anycall=(cash.sum((1, 2)) > 0).mean(), short=(short.sum(2)*df).sum(1).mean()/ann,
                claim=call[call > 0].mean() if (call > 0).any() else 0.0)
     for x in (.995,): out["host_year"] = np.quantile(host.max(1), x)     # worst year, one country

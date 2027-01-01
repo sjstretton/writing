@@ -40,5 +40,8 @@ class Checks(unittest.TestCase):
         lo = settle(D, Mechanism("f", cover=3, v=0))["loss_y"]; B = FF.returns(D, "bonds"); K = FF.capital_needed(lo, B)
         self.assertAlmostEqual((~FF.survives(lo, K/2, K/2*1.0001, np.cumprod(B, 1), FF.BOND)).mean(), .005, delta=.0002)
 
+    def test_solar_pool(self):                         # plant-specific risk falls with the square root of the number of plants; the window is shut 16% of the time, as in note 3.5
+        a, b = (FF.pool(D, n, 1, 1, 1., 0., 0.)[0].std() for n in (10, 90)); self.assertAlmostEqual(a/b, 3, delta=.05); self.assertAlmostEqual(FF.pool(D, 50, 1, 1)[1].mean(), .16, delta=.01)
+
 
 if __name__ == "__main__": unittest.main()

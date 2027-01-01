@@ -16,11 +16,13 @@ Sources were checked through web search and abstract pages, by an automated read
 | Gross exposure $9,221m; assets $1,057m; equity $883m | ATIDI annual report 2025 | Extracts. Liabilities of $174m are the difference, computed here |
 | IBRD callable capital of $296bn; a call "extremely remote" | World Bank press release, 12 April 2024 | Page |
 | No major bank has called capital; S&P counts only the highest-rated members | Humphrey et al. 2024 (ODI) | Extracts |
+| Solar: mean overrun 1 percent, 2.44 percent of 41 projects above 50 percent | Flyvbjerg, Budzier and Christodoulou 2026, arXiv 2606.15757 | Extracts. A draft, not peer-reviewed; size of the tail not given |
+| Solar among the best performers of 662 energy projects | Sovacool and Ryu 2025 | Boston University summary, not the article |
 
 ## Assumptions, not evidence
 
-Correlations between and within countries; 3 percent crisis rate; currency crash process; the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. In Section 9, returns on bonds, world equity and clean power, their spread, and the five years to recovery. They are marked STYLIZED in the code or listed in the note's parameter table.
+Correlations between and within countries; 3 percent crisis rate; currency crash process; the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. In Section 9, returns on bonds, world equity and solar, their spread, the cost of waiting while the refinancing market is shut, and the five years to recovery. They are marked STYLIZED in the code or listed in the note's parameter table.
 
 ## Checks on the code
 
-Eleven tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
+Twelve tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
