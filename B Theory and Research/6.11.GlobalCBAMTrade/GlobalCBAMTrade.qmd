@@ -1,0 +1,194 @@
+---
+# MASTER - edit this file; the .docx and .pdf are made from it with render.sh.
+# Numbers: 2.Source/*.csv, written by paper_results.py and the prototypes in the private repository cpmodelai/climate-fiscal-ai-tools, GlobalCBAMTradeModel/.
+title: "Scrap Can Game the Carbon Border Only Where It Can Make the Product"
+subtitle: "A World Trade Model of Steel and Other Goods under Border Carbon Adjustment"
+short-title: "Scrap and the Carbon Border"
+series: "Theory and Research Note No. 6.11"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Europe now charges for the carbon in imported steel, aluminum, cement and fertilizers, plant by plant. An exporter can therefore cut its bill by sending Europe its scrap-based steel and selling its blast-furnace steel elsewhere, with no change in emissions. How much does this matter once exporters compete in a world market? This note sets out a model in which every country demands steel, 33 regions trade it, and primary and secondary producers compete for the same scrap. Run on 2024 trade with a carbon price of \$80 per tonne in Europe, it gives a conditional answer. About 70 percent of Europe's steel imports are flat steel, slab or welded tube, which are hard to make from scrap. If that limit holds, the border sees 40 million tonnes of carbon dioxide against 43 million at each origin's average, and shuffling is small in total though large for China. If scrap-based steel could fill any order, the border would see 19 million against 54 million. The results use stylized costs and are a test of the mechanism, not a forecast. The note then shows what changes for aluminum, fertilizers and cement. Regulators should watch the product mix of imports, and aluminum most of all.
+keywords: [border carbon adjustment, CBAM, steel, scrap, resource shuffling, trade model]
+jel: [F18, H23, L61, Q54, Q56]
+bibliography: GlobalCBAMTrade.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: true
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  sec-prefix: Section
+  eq-prefix: equation
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 6.11, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only and has not been peer-reviewed. Its results come from a prototype with stylized costs; they are not forecasts or estimates for any country.*
+
+# Executive summary {.unnumbered}
+
+**A carbon charge measured plant by plant invites exporters to reroute clean steel instead of making cleaner steel.** The European Union's Carbon Border Adjustment Mechanism (CBAM) charges importers for the carbon in steel, aluminum, cement, fertilizers, hydrogen and electricity. Steel melted from scrap carries about a fifth of the carbon of blast-furnace steel in this note's model. An exporter that makes both can send the first to Europe and the second elsewhere. Its bill falls and its emissions do not.
+
+**This note asks how large that effect is in a world market, and finds that it depends on what scrap can make.** About 70 percent of the carbon and stainless steel Europe imports is carbon flat steel, slab or welded tube. These need low levels of copper and other residues, which scrap tends to carry. In the central case, with a carbon price of \$80 per tonne of CO₂ and the charge fully phased in, the border sees 40 million tonnes (Mt) of CO₂, against 43 Mt if each tonne were charged at its origin's average. If scrap-based steel could fill every order, it would see 19 Mt against 54 Mt.
+
+**The small total hides large differences between exporters.** Chinese steel is charged on 1.15 tonnes of CO₂ per tonne, against an average of 1.84. Korean, Russian, Vietnamese and Taiwanese steel is charged above its average, because what those countries sell to Europe is mostly flat.
+
+**Scrap is scarce, so it limits what a carbon price can do through recycling.** When every region prices carbon at \$80, scrap-based output rises by only 5 percent, because the price of scrap rises.
+
+**Crediting a partner's carbon price signal has a cost that can be measured.** If exporters adopt a feebate at \$80 and Europe credits it in full, European steel output is about 4 Mt lower than if it credits nothing, and the charge raises no revenue.
+
+**The other goods need different models.** Aluminum is the most exposed to shuffling, because recycled metal carries a small fraction of the charged carbon and can fill many orders. Cement is the most exposed to the charge itself, which would exceed the value of the goods at 2024 prices. Fertilizers need a chain that starts with ammonia.
+
+**What to do.** The European Commission should track the product mix and production route of imports by origin. Modelers should stop treating each exporter's sales to Europe in isolation. And anyone using results like these should first improve one number: the share of flat steel orders that scrap can fill.
+
+# A charge at one border needs a model of every market {#sec-intro}
+
+**Europe's carbon border charge is usually assessed one exporter at a time, which leaves out most of what could go wrong.** Such a calculation multiplies a country's exports by their carbon and by the carbon price. It cannot show steel diverted to other markets, production moving out of Europe, or two exporters competing for the same scrap. Each of these needs a model in which what one country sells, another buys.
+
+**The sums at stake are large, and steel is three-quarters of them.** At \$80 per tonne of CO₂, full phase-in and the European Commission's default values, the charge on 2024 imports would be about \$17 billion, of which steel is \$13 billion (@tbl-goods). The charge started in January 2026 [@EU2023], and the United Kingdom's started on 1 January 2027 [@HMRC2026].
+
+**The question is how much of the carbon in imports a plant-by-plant charge fails to see once world markets respond.** The answer is that the product mix decides. Where scrap-based metal can make what the buyer wants, the charge sees about a third of the carbon at origin averages. Where it cannot, the charge sees nearly all of it.
+
+**The note adds trade and a scrap market to two lines of work.** The first is the theory of shuffling. Paper 1.4 in this series shows that under plant-level measurement a single exporter gains by sending its low-carbon output to Europe, and that world emissions do not fall when scrap is scarce [@StrettonWP14]. @MehlingRitz2023 identify the same risk. The second is global modeling. @ClausingColmer2025 model steel and aluminum plants in a world market with one price and find that Europe's charge reduces leakage by 28 percent. They treat primary and secondary metal as perfect substitutes. This note keeps the plants' choice of market apart from their choice of output, and limits the orders that scrap-based steel can fill.
+
+**The early evidence fits a limited effect in flat steel.** @Hamidani2026 finds no broad shift of Europe's flat-steel imports away from origins with high default values in the first half of 2026. @Sandbag2024 estimate that shuffling would cut the charge on imports from China from €590 million to €313 million a year at full phase-in.
+
+# The model has one world market and one world scrap pile {#sec-model}
+
+**Every country uses steel, and use grows with income until it saturates.** Demand in destination $d$ and year $t$ depends on population $N$, income per person $y$ and the delivered price $P$:
+
+$$
+D_{d,t} = D_{d,0}\,\frac{N_{d,t}}{N_{d,0}}\left(\frac{y_{d,t}}{y_{d,0}}\right)^{\eta(y_{d,t})}\left(\frac{P_{d,t}}{P_{d,0}}\right)^{\varepsilon}
+$$ {#eq-demand}
+
+The income elasticity $\eta$ falls as income rises. The prototype below covers a single year, so only the price term acts. The central price elasticity $\varepsilon$ is −0.4. Published values for steel and aluminum together run from about −0.2 [cited in @SoderholmEkvall2020] to −0.93 [@ClausingColmer2025].
+
+**Buyers choose between origins on delivered price, and each origin's price moves until its sales equal its output.** Sales from origin $o$ to destination $d$ are
+
+$$
+X_{od} = \omega_{od}\,D_d\left(\frac{P_o + f_{od} + b_{od}}{P_d}\right)^{-\sigma}, \qquad \sum_d X_{od} = Q_o
+$$ {#eq-trade}
+
+where $f$ is freight, $b$ the border charge, $Q$ output and $\omega$ a weight that reproduces observed trade. World exports equal world imports by construction. The central trade elasticity $\sigma$ is 4, tested from 2 to 8. @Fontagne2022 report a median of about 7 for base metals across detailed products. The prototype leaves out freight.
+
+**Primary and secondary producers compete for scrap.** Primary steel comes from blast furnaces and from direct reduced iron made with gas or coal. Secondary steel comes from scrap. Each supplies more when its price, net of carbon and scrap costs, rises. One world scrap price clears
+
+$$
+\sum_o \left(a^{S} Q^{S}_o + a^{P} Q^{P}_o\right) = \bar S\left(\frac{p^{scrap}}{p^{scrap}_0}\right)^{0.39}
+$$ {#eq-scrap}
+
+where $a^S$ and $a^P$ are tonnes of scrap per tonne of each kind of steel. Supply $\bar S$ responds weakly to price; 0.39 is the estimate for steel scrap reported by @SoderholmEkvall2020. When one country uses more scrap, others use less.
+
+**Routing is a separate decision from production.** Once output is known, exporters send secondary steel first to the market with the highest border charge:
+
+$$
+x^{S}_{od} = \min\left(\varphi_o\,X_{od},\; \text{secondary output not yet shipped}\right)
+$$ {#eq-route}
+
+Here $\varphi$ is the share of orders that scrap-based steel can fill. Rerouting changes the bill and leaves every plant's emissions as they were.
+
+**One formula covers any border carbon adjustment.** The charge per tonne is
+
+$$
+b_{od} = \tau_d\,\max\left(0,\;\hat e_{od} - B_d(1-\gamma_d)\right)\,\max\left(0,\;1-\frac{r_o}{\tau_d}\right), \qquad r_o = p_o + \rho_d\,\max\left(0,\;s_o - p_o\right)
+$$ {#eq-bca}
+
+where $\tau$ is the destination's carbon price, $\hat e$ the measured carbon per tonne, $B$ the free-allocation benchmark, $\gamma$ the phase-in, $p$ the carbon price paid at origin and $s$ the price signal a plant there faces at the margin. A regime is a choice of settings. Measurement can be by plant or by country average. Recognition $\rho$ is 0 if only payments count and 1 if the whole signal counts. The European and British schemes, a climate club or a proposal still in draft are rows in the same table. The rows need dates. A provisional agreement of 30 November 2026 would add 417 downstream products from 2028 and new powers against "harmful resource shuffling" [@Latham2026].
+
+**The credit for a foreign carbon price is proportional, as European rules now provide.** A foreign price equal to half the European price offsets half the obligation, according to the International Carbon Action Partnership's summary of the regulation of November 2026 [@ICAP2026]. Exemptions below an emissions baseline are deducted, so a feebate that returns its revenue earns little or nothing.
+
+# The data are for 2024, and the costs are stylized {#sec-data}
+
+**Trade and output are observed; costs are not.** Trade is from CEPII's BACI database [@GaulierZignago2010], with Iran's exports estimated because the 2024 figure is far below the industry's own. Output by route is from the World Steel Association [@Worldsteel2025], with Climate TRACE plant data for smaller producers [@ClimateTRACE2025]. Direct reduced iron is from @Midrex2025. The European Union is one region among 33. Total output is 1,879 Mt, against a published 1,885 Mt.
+
+**Three simplifications matter most.** Blast-furnace steel carries 2.0 tonnes of CO₂ per tonne and scrap-based steel 0.4 everywhere, as in paper 1.4. All steel starts at \$600 per tonne. Plants cut emissions in proportion to the carbon price they face, up to 60 percent. The levels below follow from these choices, so the comparisons between runs say more than the levels.
+
+**The share of orders scrap can fill is partly a judgment.** I treat long products, seamless tube, stainless steel and semi-finished steel other than slab as open to scrap-based steel. They are 30 percent of Europe's imports by weight. The other 70 percent is carbon flat steel, slab and welded tube. The central case assumes scrap-based steel can fill half of those orders from Türkiye, the United States and Mexico and a tenth elsewhere, which gives 41 percent overall. I found no published split by country. @ECCO2026 call electric-furnace output "a marginal proportion of flat products" in Europe and give copper limits for high-grade flat steel below 0.15 percent.
+
+# Shuffling in steel is limited by the product, not by the rules {#sec-steel}
+
+**With the product limit, plant-by-plant measurement misses little carbon in total.** @tbl-steel compares the runs. Under plant-level measurement the border sees 40.2 Mt of CO₂; the same imports contain 42.7 Mt at origin averages. Country-average measurement gives almost the same European output, revenue and world emissions.
+
+| Run | EU output (Mt) | EU imports (Mt) | CO₂ as charged (Mt) | CO₂ at origin averages (Mt) | EU revenue (\$ billion) | World CO₂ (Mt, change) |
+|:-----------------------|----------:|----------:|----------:|-----------:|-----------:|-----------:|
+| EU carbon price, no border charge | 121.2 | 44.1 | – | 62.1 | 0 | −64 |
+| Charge by plant, central case | 127.7 | 31.0 | 40.2 | 42.7 | 3.2 | −68 |
+| Charge by plant, scrap can fill any order | 123.6 | 38.8 | 19.1 | 54.3 | 1.5 | −65 |
+| Charge by country average | 127.9 | 30.5 | 41.5 | 41.5 | 3.3 | −68 |
+
+: Steel under four border regimes. EU carbon price \$80 per tonne of CO₂, full phase-in, no free allocation. In 2024 the EU made 129.6 Mt and imported 40.3 Mt. Source: author's prototype; `2.Source/`. {#tbl-steel}
+
+**Without that limit, shuffling would hollow out the charge.** @fig-mix moves the share of carbon flat orders that scrap can fill from zero to all. The carbon charged falls from 43 to 19 Mt, while the carbon at origin averages rises from 41 to 54 Mt, because a lower bill lets more imports in. Revenue falls by more than half. At zero, the charge sees slightly more than the average, because Europe's imports are flatter than the exporters' output.
+
+![The more flat steel scrap can make, the less carbon the border sees. CO₂ in EU steel imports under plant-by-plant measurement, as charged and at origin averages. The same share is applied to every origin; the central case in Table 1 uses different shares by origin. Source: author's prototype, `2.Source/phi_sweep.csv`.](2.Source/figures/fig2-product-mix.png){#fig-mix width=92%}
+
+**The effect is concentrated in a few exporters.** @fig-origins compares each origin's average with what the border charges. China's gap is largest among the big suppliers: 1.15 against 1.84. Ukraine and the United Kingdom also gain. Korea, Russia, Vietnam, Taiwan and Japan are charged above their averages. Under plant-level measurement China sells Europe 3.3 Mt; under country averages, 2.5 Mt. So the choice of measurement moves trade between exporters far more than it moves Europe's total.
+
+![China gains most from plant-by-plant measurement; exporters of flat steel lose. Carbon per tonne of steel for the twelve largest single suppliers to the EU, central case. Source: author's prototype, `2.Source/by_origin.csv`.](2.Source/figures/fig1-origins.png){#fig-origins width=92%}
+
+**The border charge stops leakage in this model.** Without it, 7.5 percent of Europe's cut in emissions is offset by increases elsewhere. That is inside the 5 to 25 percent range that @BrangerQuirion2014 find across 25 studies. With the charge, emissions outside Europe fall slightly.
+
+**These findings hold across the elasticities tested.** With central product limits, plant-level measurement charges slightly less carbon than country averages for $\sigma$ from 2 to 8, $\varepsilon$ from −0.2 to −0.93, and scrap supply elasticities from 0 to 1. Of everything varied, only the share of orders scrap can fill changes the conclusion.
+
+## Scarce scrap caps what recycling can add {#sec-scrap}
+
+**A carbon price raises the price of scrap more than it raises recycling.** With \$80 in every region and no border charge, scrap-based output rises from 422 to 445 Mt, or 5 percent, and the scrap price by 4 percent. World steel emissions fall by 40 percent, nearly all of it from the assumed abatement at primary plants. That confirms paper 1.4's second proposition at world scale. Steel made from scrap in one country is largely scrap not used in another.
+
+## Recognizing a price signal costs Europe output and revenue {#sec-recognition}
+
+**Full recognition makes exporters' policy pay, and European producers bear part of the cost.** Suppose every exporter adopts a feebate at \$80: plants above the national average pay, plants below it receive, and the average plant pays nothing. @tbl-recognition shows what happens as Europe credits more of that signal, with measurement by country average.
+
+| Share of the signal credited ($\rho$) | EU output (Mt) | EU imports (Mt) | EU revenue (\$ billion) |
+|:-----------------------------------|----------:|----------:|-----------:|
+| 0: payments only | 123.6 | 35.1 | 2.5 |
+| 0.5 | 121.5 | 39.3 | 1.4 |
+| 1: full signal | 119.2 | 44.2 | 0 |
+
+: Crediting a feebate abroad. Every region outside the EU has a feebate at \$80 per tonne. World emissions fall by about 1,165 Mt in each run because of the feebates, which are assumed. Source: author's prototype, `2.Source/leakage_and_recognition.csv`. {#tbl-recognition}
+
+**The model does not show that recognition causes the feebates.** It takes them as given. The case for recognition rests on whether it would tip a government's decision, which paper 1.4 studies. This note supplies the other side of the account: about 4 Mt of European output and \$2.5 billion a year. That supports the earlier recommendation to phase recognition in as free allocation is phased out.
+
+# Aluminum, fertilizers and cement each break the steel model somewhere {#sec-goods}
+
+**The other goods carry a quarter of the charge, but some are far more exposed than steel.** @tbl-goods sets the charge against the value of the imports.
+
+| Good | Imports charged (Mt) | Value (\$ billion) | CO₂ in scope (Mt) | Charge (\$ billion) | Charge as share of value |
+|:----------------------------|---------:|--------:|---------:|---------:|----------:|
+| Steel, including articles | 50.6 | 60.3 | 163 | 13.0 | 22% |
+| Nitrogen and mixed fertilizers | 16.4 | 7.0 | 20 | 1.6 | 23% |
+| Cement and clinker | 11.4 | 0.9 | 18 | 1.4 | 165% |
+| Aluminum | 6.4 | 22.7 | 16 | 1.3 | 6% |
+
+: What the EU charge would be on 2024 imports at \$80 per tonne, full phase-in and default values before mark-up, if trade did not change. Exempt European Economic Area countries and Switzerland are left out. Hydrogen is negligible, and electricity has no volumes in the trade data. Steel covers more products than in @tbl-steel, and default values are higher than the prototype's intensities. Source: BACI; @EU2025Defaults; `2.Source/exposure_by_good.csv`. {#tbl-goods}
+
+**Aluminum is where shuffling deserves most attention.** Recycled metal has a default value of 0.36 tonnes of CO₂ per tonne, against 1.7 to 3.2 for smelted metal. The unwrought imports that would be charged carry 8.2 Mt of CO₂ at default values. If recycled metal filled only the alloyed orders, 41 percent of the total, 5.4 Mt would be charged. If it filled all of them, 1.5 Mt would be. The charge also leaves out the electricity used in smelting, which could be up to 27 Mt for the same imports if all of it were smelted on average national grids. The steel model carries over, with recycled metal in place of scrap-based steel.
+
+**Cement needs freight.** Applied to cement without transport costs, the trade equations give leakage of 98 percent when Europe prices carbon without a border charge. @DemaillyQuirion2006, whose cement model includes road and sea transport, find about 20 percent. Cement is cheap and heavy, so most of it never meets an import. The model must split demand into a part near ports that imports can reach and a part they cannot, and that split has still to be estimated.
+
+**Fertilizers need a chain.** Urea and ammonium nitrate are made from ammonia: by chemistry, 0.567 tonnes of ammonia per tonne of urea and 0.425 per tonne of ammonium nitrate. Most of their carbon arises at the ammonia plant. The three products must be solved together, and the ammonia's carbon must be passed down to each. Exporters with both gas-based and coal-based ammonia can shuffle between plants as steelmakers can.
+
+# What regulators and modelers should do {#sec-policy}
+
+**The Commission should publish imports by origin, product and production route.** Importers that declare actual emissions already identify the plant. A yearly table of scrap-based and primary steel by origin and product group would show whether shuffling is growing in flat steel, where this note expects little, or in aluminum, where it expects more.
+
+**Rules against shuffling should start with the products where scrap can do the job.** A rule applied to all steel would burden flat-steel exporters that have little room to shuffle. Country-average measurement is a clean remedy for long products and aluminum. In flat steel it would change Europe's totals little while moving sales away from China and the United Kingdom.
+
+**Better electric-furnace steel will make the problem larger.** The limit on scrap in flat steel is technical and commercial, and it is moving. Mills that blend scrap with direct reduced iron can already make flat grades, and @Sandbag2024 assume such a blend in their shuffling scenario. As they do, the charge would move along @fig-mix from left to right. A regulator should not take a small effect today as evidence of a small effect in 2035.
+
+**Exporting countries should compare measurement rules product by product.** Korea and Vietnam would pay less under country averages in this model. China and Ukraine would pay more per tonne.
+
+**The strongest objection is that the key number is a guess.** It is, and the note is built to show what follows from it. If scrap can fill half of flat orders everywhere, the border sees 33 Mt against 47 Mt, which is no longer a small gap. The conclusion that survives is conditional: the size of shuffling is set by product technology. Anyone who wants a number for policy should start by measuring that share, mill by mill.
+
+# Limits and next steps {#sec-limits}
+
+**The prototype tests a mechanism for one year.** It has one steel price per origin, no freight, no investment, no retaliation and no exchange-rate effects. Costs and route intensities are the same across countries where data are missing. Free allocation is set to zero, which will not be true before 2034 at the earliest. Each of these could move the levels.
+
+**The next step is a full global run over time.** The equations are designed to sit inside the Climate Policy Assessment Tool (CPAT), a country model of carbon pricing, where demand would grow with income and fuel use would follow tonnes. Steel comes first, then aluminum, fertilizers and cement. Three inputs decide how soon the results are usable: a reviewed share of flat orders that scrap can fill, a model of scrap supply built from past steel use, and freight costs for cement.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
