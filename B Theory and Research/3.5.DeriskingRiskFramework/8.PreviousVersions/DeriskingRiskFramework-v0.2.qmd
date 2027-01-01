@@ -1,0 +1,351 @@
+---
+# MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
+# Note 3.5, new research awaiting review in B Theory and Research. Joins 3.FinanceAndRisk once reviewed.
+# Every number from the model: 2.Source/model.py -> 2.Source/results.csv; Egypt: 2.Source/egypt.py -> egypt_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+title: "Lend the Standing, Not the Money"
+subtitle: "A Risk Framework for World Bank Derisking of Clean Power"
+short-title: "Lend the Standing, Not the Money"
+series: "Theory and Research Note No. 3.5"
+version: "0.2"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  The World Bank can make clean power cheaper in developing countries by standing behind payments instead of lending the money. This note gives a framework for measuring the risks of doing so. It models an international version of India's solar intermediary, which buys power in ten countries and sells it to state utilities, with a World Bank guarantee that each host government must repay. Utility arrears, government debt crises and currency crashes are allowed to happen together. In the stylized case, the guarantor expects to lose \$0.4 million a year on 10 gigawatts, against \$11.4 million for a stand-alone fund making the same promise. The difference is the value of a long-term relationship that governments do not want to lose. Currency is the larger risk, at \$49 million a year, and the relationship does not reduce it. Central bank swaps can bridge a shortage of foreign exchange for months but cannot carry a 20-year contract by themselves. The expected credit loss is cents per tonne of carbon dioxide avoided; the capital set aside and the share of plants that would have been built anyway matter far more. Applied to 5 gigawatts of solar in Egypt, the framework gives the same order of importance: currency and additionality first, credit loss last.
+keywords: [guarantees, preferred creditor status, payment intermediary, currency swaps, correlation, securitization, climate finance]
+jel: [F33, F34, G32, H63, O19, Q42]
+bibliography: DeriskingRiskFramework.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: true
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  sec-prefix: Section
+  eq-prefix: equation
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 3.5, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only. Its numbers are simulations. The main program is stylized, and the Egypt case uses Egyptian data with assumed correlations; neither is a forecast.*
+
+# Executive summary {.unnumbered}
+
+**The World Bank's scarcest asset is its standing, not its money.** Governments repay it even when they stop paying others. Across the development banks, loans to governments default at 0.77 percent a year and recover 95.1 percent. A guarantee that carries this standing can make private finance cheaper at very small expected loss. This note sets out how to measure that loss, what drives it and what it leaves out.
+
+**The case studied is an international version of India's solar intermediary.** One institution buys solar power under a standard contract in ten countries, 1 gigawatt in each, and sells it to state utilities. If a utility does not pay, the host government must. If the government does not pay in time, the World Bank guarantee pays, and the government owes the Bank. Once plants run, their debt is pooled and sold as notes.
+
+**The relationship cuts the guarantor's expected loss about thirty-fold.** The guarantor loses \$0.4 million a year if governments treat it as they treat development banks, and \$11.4 million if they treat it as an ordinary creditor. A government pays a lender it expects to need again. The saving has a limit: if claims double and the relationship does not grow, the chance of non-payment in a crisis doubles too. The true cost of one more dollar of guarantees is therefore about 2.4 times the average.
+
+**Risks arrive together, and that raises the average loss as well as the worst case.** A guarantee behind a counter-guarantee is called only when the utility and the government fail at once. In the model this happens 3.7 times as often as it would if the two were independent.
+
+**Currency is a bigger risk than credit, and preferred standing does not help with it.** Contracts in local currency protect utilities, but someone must then carry an expected loss of \$49 million a year, 5.6 percent of payments. Pooling ten countries cuts the worst-case currency loss by over a third, and adding more countries does little more, because crashes share a global cause.
+
+**Indian officials and economists have proposed wider central bank swaps since 2014, and swaps solve a different problem.** A central bank swap is a short loan of one currency against another. It can keep payments moving for months. It cannot protect a 20-year contract unless someone is willing to hold the long-term risk. The note shows where swaps between developing countries fit: as the liquidity layer, and where trade between the two countries is balanced enough to use the currency.
+
+**Credit loss per tonne is tiny, so the test should be about capital and additionality.** If half the plants would not otherwise be built, the guarantor's expected loss is 7 cents per tonne of carbon dioxide avoided. Adding a charge for capital brings its cost to \$8, and adding the host governments' payments brings the total to \$21. At \$50 a tonne the program passes that test as long as at least about a fifth of the plants are additional.
+
+**Delay can undo the whole gain.** A one-year delay after construction money is spent raises the cost of power by 10 percent, about as much as the utility's payment risk does.
+
+**Run on Egypt, the framework says: start small, index the contract and choose the plants with care.** For 5 gigawatts of solar selling to the state buyer, the World Bank's expected loss is about \$0.2 million a year. Its worst-year cash need is \$248 million. The pound has lost nearly two-fifths of its real value three times since 2000, and that risk costs \$32 million a year to hold. Egypt has already signed for 17.4 gigawatts without such a guarantee, so the case depends on which plants it adds (@sec-egypt).
+
+# What exists and what this note adds {#sec-adds}
+
+Earlier papers in this series built the parts of this framework, and none joined them. Paper 3.1 designed the payment intermediary and showed that guaranteeing the contract beats guaranteeing the debt [@StrettonWP31]. Paper 3.2 refinanced running plants into pooled notes [@StrettonWP32]. Papers 4.1 and 4.2 priced guarantee capacity and sized a reserve fund [@StrettonWP41; @StrettonWP42]. Note 3.4 observed that preferred standing does not pass to a guarantee by itself [@StrettonN34].
+
+Three things were missing, and this note supplies a first version of each. Those papers treated the development banks' loss record as a given number; here it is the result of a relationship that can be strengthened or used up. They modeled one kind of default at a time; here utility, government and currency risks are correlated. They treated currency in words; here it is a loss that someone bears, and central bank swaps are assessed against it.
+
+# The structure and who owes whom {#sec-structure}
+
+The intermediary copies the Solar Energy Corporation of India. SECI buys from generators and sells on matching terms to state distribution companies, and a three-way agreement lets the central bank debit the account of a state that does not pay. It is rated AAA, has contracted 66 gigawatts at an average of Rs 2.74 a unit, and earns a small trading margin [@ICRA2026]. It has limits too: India's agencies had awarded about 42 gigawatts for which no distributor had signed [@JMK2025]. A guarantee does not create a willing buyer.
+
+**An international version lacks SECI's strongest protection and needs a substitute.** No central bank can debit another country's government. The substitute is the indemnity. Every World Bank (IBRD) guarantee requires a counter-guarantee and indemnity from the member government [@IBRD2023IS], so a payment under the guarantee becomes a debt of the government to the Bank. The Bank's 2013 policy paper proposed that it may suspend all lending to a country that is overdue on such a payment [@WorldBank2013Guarantees]. That threat is what makes the promise credible.
+
+![The international intermediary. Solid arrows are payments or obligations; the dashed arrow is the government's backing for its utility.](2.Source/figures/fig1-structure.png){#fig-structure width=78%}
+
+Each instrument carries a different degree of standing, as @tbl-instruments shows. The question to ask of any product is who owes the guarantor after it has paid.
+
+| Instrument | After a claim, who owes the guarantor? | Preferred standing? | Best use |
+|:-------------------------|:---------------------------|:---------------------------|:-----------------------|
+| World Bank (IBRD or IDA) payment guarantee | The host government, under the indemnity | Yes, as far as the indemnity is treated like a loan | The utility's payments |
+| MIGA cover for breach of contract or unpaid public debt | The government, by taking over the investor's claim; no indemnity | Partly: no claim has been paid on either type so far [@MIGA2026Claims] | Where the state cannot take on a counter-guarantee |
+| Guarantee from a stand-alone fund | The government or utility, as an ordinary creditor | No | Small or experimental layers |
+| Pooled notes | No one: note holders take the loss | No | Refinancing plants that already run |
+| Central bank swap | The other central bank | Informal | Months of foreign exchange |
+| World Bank loan to the state | The government | Yes | Where the state has room to borrow; the simplest route |
+
+: Instruments and the standing each carries. {#tbl-instruments}
+
+# The risks and how they move together {#sec-risks}
+
+Each risk should sit with the party that can best control it, and only the remainder should reach the World Bank. @tbl-register is the register. The last column says whether the model includes the risk.
+
+| Risk | First bearer | What limits it | Moves with | In the model |
+|:-----------------|:-------------------------|:-------------------------------|:-------------------|:-----------|
+| Utility does not pay | Utility, then host government | Letters of credit, tariff reform, one large creditor | Debt crisis, currency | Yes |
+| Government debt crisis | World Bank guarantee | Indemnity, future lending | Global rates, currency | Yes |
+| Currency crash | Utility if the contract is in dollars; the pool if in local currency | Local-currency contracts, pooling, swaps | Debt crisis | Yes |
+| Overrun and delay | Developer | Stage gates, fixed-price contracts (@sec-projects) | Little | Apart |
+| Low output, curtailment | Developer; utility for curtailment | Site data; pay for power available | Grid investment | No |
+| Policy reversal | Host government | Contract terms, lending relationship | Elections, debt crisis | No |
+| No buyer signs | Intermediary | Sign the sale before the purchase | Falling prices | No |
+| Loss of preferred standing | World Bank | Limits on volume; not pricing like a market lender | Everything | Stress case |
+
+: Risk register. {#tbl-register}
+
+**The model joins the first three risks with one global and one country factor.** Each year, in each country, the utility may fall into arrears, the government may enter a three-year debt crisis and the currency may crash. The global factor stands for world interest rates and the dollar. @tbl-corr gives the correlations that result. They are assumptions, chosen to be consistent with the 0.20 used between governments in paper 4.2. The link between debt crises and currencies has strong evidence: across 117 sovereign defaults, the median excess devaluation was 48 percent [@Na2018].
+
+| | Utility | Government | Currency | Same risk in another country |
+|:---|---:|---:|---:|---:|
+| Utility | 1.00 | 0.50 | 0.47 | 0.06 |
+| Government | 0.50 | 1.00 | 0.61 | 0.20 |
+| Currency | 0.47 | 0.61 | 1.00 | 0.30 |
+
+: Correlations of the underlying risks, within a country and between countries (assumed). {#tbl-corr}
+
+**Correlation raises the expected loss because the guarantee needs two failures.** Utilities are in arrears 18 percent of the time and governments in crisis 8 percent. If these were independent, both would happen together 1.5 percent of the time. In the model it is 5.5 percent. Setting all the correlations to zero would cut the guarantor's expected loss by about two-thirds, so an analyst who ignores correlation will underprice the guarantee even before considering the worst case.
+
+# What preferred standing is worth {#sec-standing}
+
+Preferred creditor status is a habit, not a right. No treaty or contract gives the World Bank priority over other lenders. The evidence that the habit is real is strong: multilateral lenders are senior to others in the data [@Schlegl2019], and IBRD reports no loss of principal or contractual interest on any past case, with two cases outstanding [@IBRD2024Defaults]. S&P's rating of IBRD gives explicit credit for it and warns of a downgrade if members stopped honoring it [@SP2026IBRD].
+
+**The habit holds because governments value the next loan more than they value skipping this payment.** Suppose a government in crisis owes the guarantor a claim *C*. Not paying defers the debt; it does not cancel it. The gain is *C* times the premium *m* the government puts on having cash today. Paying preserves the relationship, worth *V*: future loans below market rates, support in the next crisis and access to other lenders who follow the Bank. The government pays when *V* is at least *m* × *C*. If *m* varies from crisis to crisis with an exponential distribution, the chance of non-payment in a crisis is
+
+> *q* = *q*₀^*v*^,  where  *v* = (*V*/*C*) ÷ (*V*₀/*C*₀).
+
+Here *q*₀ is the chance for the benchmark lender and *v* is the value of the relationship per dollar of claims, relative to that benchmark. If debt crises start in 3 percent of years and development banks see defaults in 0.77 percent, then *q*₀ is about 0.26: even in a crisis, governments pay them three times out of four. The 3 percent is an assumption, and *q*₀ moves with it.
+
+Three results follow, and each is a rule for policy.
+
+- **A guarantor outside the relationship starts from nothing.** With *v* = 0, every crisis brings non-payment. Given the losses private creditors have borne, 37 percent on average [@CrucesTrebesch2013], the expected loss is 30 times larger. About a factor of 4 comes from being paid more often and a factor of 7.6 from recovering more.
+- **Length matters.** At a 10 percent discount rate, a relationship with five years left is worth 38 percent of an open-ended one, and the chance of non-payment rises from 26 to 60 percent. With 25 years left it is 29 percent. A facility with a closing date weakens its own guarantee.
+- **Standing can be overused.** Doubling claims without deepening the relationship raises *q* from 26 to 51 percent. At the benchmark, one more dollar of claims adds 2.4 times the average chance of non-payment. This agrees with the theory that preferred lenders keep their status by lending limited amounts on easy terms [@CordellaPowell2021].
+
+**The relationship is worth about \$44 million a year on this program.** That is \$11 million of expected loss avoided and \$33 million of avoided charges for holding capital against a worst case that would otherwise be \$442 million instead of \$26 million. It is a little under half of the \$92 million a year that the guarantee takes off power bills.
+
+**Part of the gain is moved, not made.** If senior lenders are paid first, others are paid later. When creditors as a whole recover 63 percent and senior lenders 95 percent, other creditors recover 55 percent if the senior share of debt is 20 percent and 42 percent if it is 40 percent. Bondholders will price this. A country's senior share should be one of the limits on the program.
+
+# Results for ten countries {#sec-results}
+
+The World Bank's expected credit loss is the smallest cost in the program, as @fig-losses shows. The program invests \$8 billion and pays generators \$869 million a year. It saves \$92 million a year in the price of power by removing the utility's payment risk, which paper 3.1 puts at 1.4 points on the cost of capital.
+
+![Expected cost by risk and bearer. Ten countries, 1 gigawatt each, 20-year contracts, three years of cover. The first two bars are alternatives. The currency bar applies to local-currency contracts; the others are for dollar contracts.](2.Source/figures/fig2-losses.png){#fig-losses width=82%}
+
+**Host governments bear most of the cost, and that is the design.** They expect to pay \$68 million a year for their utilities' arrears. This cost exists today: it falls on generators, who charge for it in the tariff. Counting it, the program saves about \$1.3 for each dollar of public cost. Paper 3.1 finds about \$2, because it does not include debt crises. The gain grows only if utilities pay better, so utility reform is a condition of the program and not an accompaniment to it.
+
+**The guarantor needs cash far more than it needs loss-absorbing capital.** In a 1-in-200 case, the guarantor must pay out \$183 million in the worst year, nearly 500 times its expected annual loss, and recover it slowly. A liquidity line is the right instrument for this, and capital is not.
+
+# Financial structure: cover, pooling and capital {#sec-leverage}
+
+A guarantee on the contract supports more investment per dollar than a guarantee on the debt. One year of payments on ten contracts is \$869 million, which supports \$8 billion of plants, or \$9.2 for each dollar of cover. A guarantee on loans covering 75 percent of the cost supports \$1.3.
+
+**Cover should be set by what the note holders need.** @tbl-cover shows the trade. The cushion is the share of contract value that must be absorbed by junior investors for the notes to survive a 1-in-200 case. The first year of cover lowers it most cheaply in relation to the investment supported. Three years nearly removes it.
+
+| Cover per country | Guarantor's exposure | Investment per dollar | Guarantor's expected loss | Cushion under the notes |
+|:---|---:|---:|---:|---:|
+| None | – | – | – | 4.0% |
+| 1 year | \$0.9bn | \$9.2 | \$0.14m a year | 2.8% |
+| 2 years | \$1.7bn | \$4.6 | \$0.27m a year | 1.7% |
+| 3 years | \$2.6bn | \$3.1 | \$0.39m a year | 0.7% |
+
+: Length of cover, exposure and the cushion needed under pooled notes (simulated). {#tbl-cover}
+
+These cushions cover payment risk only, so they are a floor. Paper 3.2 finds 5 to 8 percent with plant-level defaults, and the first real deal in Asia carried 30 percent [@StrettonWP32]. Selling the notes lowers the cost of capital by a further 0.8 points in that paper's terms and brings the total saving to \$140 million a year.
+
+**Capital rules decide how far this goes.** The World Bank counts only 25 percent of a guarantee against its limit for a country but sets aside provisions as if it were a loan for the full amount [@CGD2026Guarantees]. The first rule encourages guarantees, and the second removes the benefit to the Bank's balance sheet. At 20 percent capital and an 8 percent charge, three years of cover costs \$42 million a year to hold, about 100 times the expected loss. The model supports treating indemnified guarantees as less risky than their face value, with the 2.4-times rule as a check on volume.
+
+# Currency, and what central bank swaps can do {#sec-currency}
+
+## Someone always holds the currency risk {#sec-holder}
+
+If the power contract is in dollars, a currency crash raises the utility's bill just when it can least pay. If it is in local currency, the utility is protected and the investor is not. In the model, moving to local currency lowers utility arrears from 18 to 15 percent of the time and saves host governments \$11 million a year. It hands \$49 million a year of expected loss to whoever holds the currency. Buying protection in the market costs more still: hedges have cost about 2.2 points a year more than the losses they covered [@Persaud2023]. On three-quarters of a plant's cost, 2.2 points adds 0.6 US cents to a 5-cent unit of power and cancels the whole gain from the guarantee.
+
+**Pooling helps quickly and then stops.** @fig-pooling shows that going from one country to five removes almost a third of the worst-case currency loss, and going from ten to twenty removes almost nothing more. What is left is the global factor, and only someone who gains when the dollar rises can offset it.
+
+![Worst-case losses fall with the number of countries, and currency loss stays high.](2.Source/figures/fig3-pooling.png){#fig-pooling width=72%}
+
+## What a central bank swap is {#sec-swap}
+
+A central bank swap is a short-term loan of one currency secured by another. Two central banks exchange currencies at today's rate and agree to reverse the exchange later at the same rate, with interest. Take the Maldives. Under an agreement of October 2024, its central bank can draw up to Rs 30 billion from the Reserve Bank of India, as well as up to \$400 million. It hands over rufiyaa, uses the rupees to pay importers or support its currency, and later returns the rupees with interest. India agreed to roll over the rupee drawing in October 2026 [@Outlook2026Maldives].
+
+**The exchange rate is fixed, and the credit risk is not removed.** If the borrower does not return the currency, the lender is left with the borrower's money. After a crash like the median one, that money is worth about two-thirds of the loan. The collateral loses value exactly when it is needed. Lending central banks rely on the same thing as the World Bank: a relationship the other side wants to keep. The borrowing central bank also bears the risk of lending on to its own banks [@BahajReis2022].
+
+## India's proposals {#sec-india}
+
+Indian officials and economists have pressed for wider swaps for over a decade, and @tbl-india lists the record. The proposals share one argument: dollar swaps from the US Federal Reserve calm markets, but few developing countries can get them.
+
+| Date | Who | Proposal | What happened |
+|:-------------|:-----------------------|:-------------------------------------------|:-------------------------|
+| April 2014 | Raghuram Rajan, governor of the Reserve Bank of India | Route swaps through a body such as the IMF, which would bear the small credit risk [@BS2014Rajan] | Not adopted |
+| September 2014 | Arvind Mayaram, finance secretary, at the G20 deputies' meeting in Cairns | Swap lines among G20 countries; ask the IMF to weigh costs and benefits. "The swap facility may never be used" because its value is confidence [@BS2014Mayaram] | Not adopted |
+| 2022–23 | Barry Eichengreen and Poonam Gupta, in work for India's G20 presidency | Central banks should widen their swap networks and make temporary lines permanent; borrowers can offer collateral [@EichengreenGupta2022; @EichengreenGupta2023] | The leaders' declaration does not mention swaps [@G20Delhi2023]. Gupta became deputy governor of the Reserve Bank in 2025 |
+| June 2024 | Reserve Bank of India | South Asian swap framework for 2024–27: Rs 250 billion in rupees and \$2 billion in dollars or euros [@RBI2024SAARC] | In use |
+| January 2026 | Reserve Bank of India, as reported by Reuters | Link the digital currencies of BRICS central banks, with two-way swaps to settle trade imbalances weekly or monthly [@Reuters2026BRICS] | I found no mention in the September 2026 BRICS declaration [@BRICS2026] |
+
+: Indian proposals for central bank swaps. {#tbl-india}
+
+Two other arrangements set the scale. The BRICS reserve arrangement of 2014 is a network of swap promises worth \$100 billion, most of it tied to an IMF program: India could draw \$5.4 billion without one [@SteilWalker2014]. In 2026 the members noted treaty amendments to make it more flexible [@BRICS2026]. China's central bank has lent more than \$170 billion to countries in crisis through its swap lines, with repeated rollovers [@Horn2023]. That experience is a warning. A line meant for months can become years of undisclosed, expensive debt.
+
+## Where swaps between developing countries fit {#sec-fit}
+
+Swaps can do three jobs in this framework, and the third needs a partner.
+
+1. **Bridge a shortage of foreign exchange.** If a utility has paid in local currency but dollars cannot be bought, a swap line to the host central bank keeps the intermediary paying for months. This matches the \$183 million worst-year cash need in @sec-results. The line should be disclosed and have a maximum number of rollovers.
+2. **Match loans to trade.** India sells solar equipment and lends in rupees. A rupee loan to buy Indian equipment makes sense if the host country earns rupees to repay it. Where trade is lopsided the currency piles up: Russia accumulated rupees it could not easily use [@Reuters2026BRICS]. The test for any pair of countries is the size of their two-way trade.
+3. **Carry long-term risk, with a development bank in the middle.** Brazil shows how. The Inter-American Development Bank supplies long-dated hedges, for up to \$3.4 billion, through Brazil's central bank to local banks and then to investors [@IDB2024Brazil]. The central bank provides the channel, and the market or the development bank must still take the other side.
+
+**A South-South pool would be new.** Ten central banks could each accept local-currency payments from the intermediary into a shared pool, with losses shared by formula. The model puts a 1-in-200 loss at about 12 percent of contract value. Commodity exporters and importers would both need to be members, because their currencies do not always fall together. The BRICS guarantee initiative and the New Development Bank's plans for more local-currency lending [@BRICS2026] are possible homes for it. I found no case of a clean power project financed this way.
+
+# Losses against emissions {#sec-emissions}
+
+The guarantor's expected loss is very small next to the emissions avoided. Ten gigawatts of solar produce 17.5 terawatt-hours a year. If each replaces power emitting 0.6 tonnes per megawatt-hour, and half the plants would not otherwise have been built, the program avoids 5.3 million tonnes a year. @tbl-emissions shows the cost per tonne on three definitions.
+
+| Per tonne of CO₂ avoided | Central: 0.6 t/MWh, half additional | Cautious: 0.4 t/MWh, a quarter additional |
+|:---------------------------------------|-------------------------------:|-------------------------------:|
+| Guarantor's expected loss | \$0.07 | \$0.22 |
+| The same, for a stand-alone fund | \$2.17 | \$6.51 |
+| Plus the capital charge (World Bank) | \$8 | \$24 |
+| Plus payments by host governments | \$21 | \$63 |
+
+: Cost per tonne avoided (simulated). {#tbl-emissions}
+
+**The comparison with expected loss alone is true but too easy.** At \$50 a tonne, the low end of the range a high-level commission gave for 2030 [@HLCCP2017], the emissions avoided are worth almost 700 times the guarantor's expected loss. But capital tied up here cannot be used elsewhere, and host governments' payments are real money. On the full count the program is worth 2.4 times its cost in the central case and less than its cost in the cautious one. It breaks even when about 21 percent of plants are additional, or 31 percent on a cleaner grid. The count leaves out the saving on power bills.
+
+**So the scarce evidence is about additionality, not default.** A framework that spends its effort refining default probabilities will improve the smallest number in the table. The better question for each country is which plants would be built without the guarantee.
+
+# Project management as risk management {#sec-projects}
+
+Time is as costly as credit. In the stylized plant, a 10 percent cost overrun raises the price of power by 9 percent, and a one-year delay after the money is spent raises it by 10 percent. That delay equals 1.4 points on the cost of capital, the same as the payment risk that the whole guarantee structure removes. Both together add 20 percent.
+
+Each stage should release money and move risk only when a test is passed. @tbl-gates sets out five gates.
+
+| Gate | Test before moving on | Who holds the main risk until then |
+|:---------------|:-------------------------------------------------------|:-----------------------------|
+| 1. Country entry | Tariff path and utility reform agreed; indemnity signed; senior share of debt below its limit | No one is exposed |
+| 2. Auction | A utility has signed to buy the power; land and grid connection secured | Host government |
+| 3. Financial close | Fixed-price construction contract; currency plan matched to payments | Developer |
+| 4. Operation | Plant meets its tested output; guarantee on payments begins | Developer and construction lenders |
+| 5. Refinancing | 12 to 24 months of payments on time; debt moves to the pool | Construction lenders |
+
+: Stage gates. {#tbl-gates}
+
+The order matters most at gate 2. India's unsigned gigawatts come from awarding contracts to generators before a buyer had signed.
+
+# Using the framework {#sec-use}
+
+Any proposed derisking operation can be tested with six numbers, in this order.
+
+1. **Saving.** How much does the price of power fall?
+2. **Loss.** What does the guarantor expect to lose, with correlation included, and at 2.4 times the average for additional volume?
+3. **Cash.** What could it have to pay out in the worst year, and where would that come from?
+4. **Liability.** What does the host government expect to pay, and what is its worst case?
+5. **Currency.** Who holds the exchange-rate risk, by name, for the full 20 years?
+6. **Tonnes.** How many would not have been avoided otherwise?
+
+Four decision rules follow. Route guarantees through an institution with an open-ended lending relationship, and not a fund with a closing date. Cap each country's guarantees by its senior share of debt. Begin with one year of cover and extend it if note holders need more. Reject an operation in which no one can name the holder of the currency risk.
+
+# Egypt: the framework applied {#sec-egypt}
+
+## The operation tested {#sec-egypt-operation}
+
+The test is 5 gigawatts of solar selling to the Egyptian Electricity Transmission Company (EETC) for 20 years, with three years of World Bank cover. The size is my choice. It costs \$3.6 billion and produces 11.7 terawatt-hours a year, about 5 percent of Egypt's electricity. Plant costs, output and the cost of capital come from note 3.4 [@StrettonN34]. The correlations are those of @tbl-corr, because none has been estimated for Egypt.
+
+**Four facts set the risks, and each replaces a stylized number.**
+
+- *The buyer has paid late.* In July 2026 the government was reported to have cut about \$500 million from arrears to foreign independent power producers and to be paying them about \$60 million a month [@Enterprise2026IPP]. That is about eight months of payments. The model lets a three-year spell of arrears leave nine months unpaid.
+- *The pound crashes and recovers.* After inflation it lost 37 to 39 percent of its dollar value in 2000–03, 2015–17 and 2021–24 (@fig-pound). I count three crashes in 36 years, or 8 percent a year.
+- *The government is rated B.* S&P finds that 17.4 percent of B-rated governments default on foreign-currency debt within five years [@SP2025Sovereign], or 3.7 percent a year. In 1991 the Paris Club forgave half of the \$20.2 billion Egypt owed its members [@CSM1991].
+- *The state already stands behind the buyer.* The 1.1-gigawatt Obelisk plant has a 25-year dollar contract with a sovereign guarantee [@pvmag2026Obelisk]. MIGA has covered Egyptian solar investors against breach of contract [@MIGA2022Scatec]. I found no World Bank (IBRD) payment guarantee for a power producer in Egypt.
+
+![Dollar value of the Egyptian pound after inflation in both countries. Shaded: the three crashes. Official rates, so the fall before March 2024 is understated. US inflation is set at 2.5 percent a year. Sources: @FRED2026Egypt; @CEIC2026Egypt; author's calculation.](2.Source/figures/fig4-egypt-pound.png){#fig-pound width=76%}
+
+## The six numbers {#sec-egypt-six}
+
+Credit loss is the smallest number and currency the largest risk, as @tbl-egypt shows.
+
+| Test | Egypt, 5 gigawatts | What it means |
+|:-------------|:-------------------------------|:---------------------------------------------|
+| 1. Saving | \$39 million a year: 3.4 to 3.0 US cents a unit | An upper bound, because investors already have a sovereign guarantee |
+| 2. Loss | \$0.2 million a year; \$6.3 million for a stand-alone fund | One chance in seven of any call in 20 years |
+| 3. Cash | \$248 million in the worst year, and up to three such years | 70 percent of a year's payments; needs a credit line |
+| 4. Liability | \$30 million a year for the Treasury | Mostly a cost it already bears through EETC |
+| 5. Currency | \$32 million a year, 9 percent of payments; 24 percent in a 1-in-200 case | Falls on EETC under today's dollar contracts |
+| 6. Tonnes | 5.2 million a year if every plant is additional | Breaks even at \$50 a tonne if 18 percent are |
+
+: The framework's six tests for Egypt (simulated). {#tbl-egypt}
+
+**The guarantee's largest credit cost falls on the Bank's existing loans.** IBRD has \$12.4 billion of loans outstanding in Egypt and \$2.3 billion still to disburse, by my count from its loan data. Three years of cover adds \$1.1 billion of possible claims. If the relationship does not deepen to match, the chance of non-payment in a crisis rises from 26 to 28 percent for the old loans as well as for the guarantee. That costs \$0.6 million a year, more than twice the loss on the guarantee itself. This is an upper estimate, because it treats the full cover as if it were owed.
+
+**The limits on volume are close for other lenders, not for the Bank.** IBRD's loans are 55 percent of the lower of its two limits for a single country [@IBRD2026FS]. But multilateral lenders already hold 26 percent of Egypt's external debt [@Ahram2026Debt]. In the calculation of @sec-standing, other creditors would then recover 52 percent in a default, against 63 percent for creditors as a whole. The IMF program also calls for guarantees to the state oil company to fall by a quarter [@IMF2026Egypt56]. A new counter-guarantee should replace an existing sovereign guarantee and not add to it.
+
+**One country is a much weaker base for notes than ten.** Without cover, notes on Egyptian contracts alone need a cushion of 10.8 percent. The same program spread over ten similar countries would need 5.0 percent.
+
+## Who should hold the pound {#sec-egypt-pound}
+
+Dollar contracts put the crash on the party least able to bear it. A crash of the usual size raises EETC's bill by 64 percent in pounds of constant value, and arrears follow.
+
+**A pound contract linked to inflation would have kept its dollar value over 20 years, though not over ten.** I valued such a contract for every starting year since 1991. Over 20 years its average dollar value was 10 percent above its starting value, and 14 percent below in the worst case, a 1999 start. Over ten years the worst case was 29 percent below. The pound recovered most of its losses after 2003 and 2017 because Egyptian prices then rose much faster than the exchange rate fell. It has not yet done so since 2024. The starting years overlap and contain only three crashes, so this is an indication and not a proof. It also assumes that tariffs follow inflation, which reached 34 percent in 2023.
+
+**So the gap to finance is the years after a crash, and that is closer to what a swap line can do.** One crash costs this program about \$138 million in its first year and \$550 million until the pound recovers. Egypt's swap lines compare as follows.
+
+- *United Arab Emirates.* A line of 5 billion dirhams, about \$1.4 billion, was renewed for five years in September 2026 [@CBUAE2026Swap]. It is large and long enough. Egypt sold the Emirates about \$7 billion of goods in 2025 [@Ahram2026Exports], so it earns dirhams to repay with. The dirham is fixed to the dollar, so this is dollar credit in practice.
+- *China.* A line of 30 billion renminbi was renewed for three years in June 2026 [@Xinhua2026Swap]. Egypt imported \$19.9 billion from China in 2025 and exported \$0.8 billion [@DNE2026China]. Renminbi would buy Chinese equipment but be hard to earn back.
+- *India.* I found no swap line. Trade is the best balanced: Egypt bought \$3.9 billion and sold \$2.6 billion in 2025–26 [@EconoTimes2026India]. That makes a rupee line for Indian equipment a reasonable proposal, and sales at this level would cover its repayment.
+
+I could not establish how much of the two existing lines is already drawn. Neither is meant for power contracts, and using one would need the central bank's agreement.
+
+## Which plants would not be built otherwise {#sec-egypt-additional}
+
+Additionality decides the result in Egypt. Agreements for 17.4 gigawatts are due to enter service in 2027 and 2028 [@IMF2026Egypt7], without the guarantee studied here. Covering those plants again would avoid almost no emissions. If only one plant in ten is additional, the full public cost is \$90 a tonne; if half are, it is \$18. Each additional plant is worth a great deal. Five gigawatts of solar would save about \$1 billion a year of gas at the price of imports, nearly three times what the power costs, before the cost of grids and storage.
+
+**I would therefore recommend a smaller operation than the one tested.**
+
+1. Begin with one year of cover, a \$355 million exposure. It still supports \$10 of investment for each dollar.
+2. Offer it only to plants that have not signed, or that have signed and cannot reach financial close.
+3. Link the contract to Egyptian inflation, and name the holder of the crash risk before signing.
+4. Use the World Bank's indemnity in place of the existing sovereign guarantee.
+5. Make monthly payment by EETC a condition, building on the schedule set up in 2026.
+
+**These conclusions survive the changes I tried, but the amounts move.** The guarantor's expected loss stays between \$0.1 million and \$0.35 million a year when the crisis rate, arrears, crash rate and correlations vary. The currency cost ranges from \$32 million to \$47 million, and is highest if the pound recovers more slowly than it did after 2003 and 2017. The worst-year call does not change, because it is set by the size of the contract.
+
+# Limits and next steps {#sec-limits}
+
+The results show how the parts interact; they are not forecasts. The correlations, the 3 percent crisis rate and the currency crash process are assumptions. The formula for the relationship is a simple one, with one free number set by the development banks' loss record; how far non-payment falls with the value of the relationship has not been estimated. That record covers many countries safer than the ones this program would serve. And a guarantee indemnity may not be treated exactly like a loan. Ghana's bond of 2015, partly guaranteed by the World Bank, was restructured with upfront payments from IDA and the end of the guarantee, which was never formally called [@CGD2026Guarantees].
+
+Three pieces of work would strengthen it most. The first is to estimate the correlations from data on arrears, defaults and exchange rates. The second is to run more countries beside Egypt, with their own data and trade patterns, and then pool them. The third is to test the relationship effect directly, by comparing what investors charge for the same country risk with and without a development bank in the contract.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Appendix. Model and parameters {#sec-appendix .unnumbered .appendix}
+
+The model simulates 40,000 histories of ten countries over 20 years. Tails are 99.5th percentiles. Losses are discounted at 4 percent in real terms and, where stated per year, converted to an annuity. Losses for a stand-alone fund and for the World Bank use the same histories, so the difference between them comes only from how governments treat the claim. Between the two records, loss after non-payment is interpolated on a log scale.
+
+| Parameter | Value | Source |
+|:-------------------------|:-------------------------------------------|:-----------------------------------|
+| Plant cost, output, life | \$800/kW, 1,752 kWh/kW a year, 25 years | Series standard [@StrettonWP31] |
+| Utility arrears | 13% of years; 60% repaid (30% in a debt crisis) | [@StrettonWP31]; crisis figure assumed |
+| Debt crisis starts | 3% a year, lasting 3 years | [@StrettonWP41]; length assumed |
+| Development bank record | 0.77% a year; 95.1% recovered | [@GEMs2025] |
+| Ordinary creditor's loss | 37% | [@CrucesTrebesch2013] |
+| Currency crash | 6% a year; 32% of dollar value lost, a quarter of it regained each year | Size from [@Na2018]; the rest assumed |
+| Effect of a crash on a dollar contract | Raises utility distress by one standard deviation | Assumed |
+| Capital and its charge | 20% of exposure at 8% | Assumed, near IBRD's 18% minimum equity-to-loans ratio [@WorldBank2024Equity] |
+| Cost of capital | 9.4% with payment risk, 8.0% guaranteed, 7.2% with pooled notes | [@StrettonWP31; @StrettonWP32] |
+
+: Parameters. {#tbl-parameters}
+
+For Egypt, the program is one country of 5 gigawatts, and these values replace those above.
+
+| Parameter | Value for Egypt | Source |
+|:-------------------------|:-------------------------------------------|:-----------------------------------|
+| Plant cost, output | \$715/kW, 2,330 kWh/kW a year | [@StrettonN34] |
+| Cost of capital, real | 8.2% today, 6.8% with a payment guarantee | [@StrettonN34] |
+| Arrears | 20% of years before the effect of crashes, 27% after; 75% repaid | Assumed, to fit the arrears cleared in 2026 |
+| Debt crisis starts | 3.7% a year | B-rated governments [@SP2025Sovereign] |
+| Currency crash | 8.3% a year; 39% of dollar value lost | Three crashes, 1990–2025 |
+| Emissions of gas power; its fuel | 0.446 t/MWh; \$90/MWh at \$12 per million Btu | [@StrettonN34] |
+
+: Egypt parameters. {#tbl-egypt-parameters}

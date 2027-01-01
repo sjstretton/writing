@@ -34,3 +34,14 @@ Web pages were read through an automated reader that returns extracts, not by ey
 | UAE swap AED 5bn, five years | Central Bank of the UAE release | PDF. China swap: Xinhua, as in note 3.4 |
 | Trade: UAE exports about $7bn; China $19.9bn and $0.8bn; India $3.9bn and $2.6bn | Ahram; Daily News Egypt; EconoTimes | Pages. UAE sales may include gold; not stated |
 | IBRD $12.38bn outstanding, $2.31bn undisbursed; 17.4 GW signed; plant costs | Note 3.4's evidence check, 20 Nov 2026 | Not rechecked |
+
+## Two-stage finance, securitization and the Trust (v0.3)
+
+| Claim | Source | How read |
+|---|---|---|
+| Two-stage structure, cushions, 19 and 14 percent savings | Paper 3.2; reproduced by `mechanisms.py` | Whole relevant sections. IFC's 2026 cushion used here in place of Bayfront's 30 percent |
+| Trust design; former name Climate Incentives Trust | Paper 4.2, v0.3 | Whole relevant sections |
+| IFC securitization of June 2026: $370m senior, $80m mezzanine, $59m equity | World Bank release | Page. Tranches sum to $509m; 27 percent is my sum |
+| EGPC 2005: $1.55bn; uninsured tranche BBB/Baa1 against sovereign BB+/Ba1 | Asset Securitization Report, 25 July 2005 | Page |
+| IBRD negative pledge; waivers rare | Kirklar, Latham.London, 2016 | Page; a law firm's reading, not the clause itself. Current wording not checked |
+| Canal revenue $10.2bn (2023), about $4bn (2024), $4.67bn (FY2025/26) | Ahram Online | Page; headline says $4.6bn. 61 percent fall from Egypt Today headline |
