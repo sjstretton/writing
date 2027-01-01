@@ -47,3 +47,26 @@ Web pages and PDFs were read through an automated reader that returns extracts, 
 | Yields | Trading Economics | Page shows no date for prices; forecasts revised 26 Dec 2026. Its US figure is 5.21; 5.05 (29 Dec) kept for consistency |
 | Euro, yen, franc rates | FRED (Penn World Table 11.0) | Transcribed by the reader |
 | Swap markets in euro, yen and franc are the deepest | General knowledge | No source cited |
+
+## Local contracts, Egypt, Madagascar and the market (v0.3)
+
+| Claim | Source | How read, and doubts |
+|---|---|---|
+| Contract currencies by country; Zambia $1.8bn owed; loans of 4-6 years; no recorded long TCX hedge for an African IPP | Kruger and Cassimon, IOB WP 2025.12 | Extract. August 2025. Its two figures for the kwacha's fall do not agree; neither is used |
+| South Africa: rand, 20 years, 20-50% partial link, 68% from five banks | Eberhard and Naude | Extract, first 100,000 characters; no year on the page, data to November 2016, 2017 from the file name |
+| India: fixed Rs/kWh for 25 years | SECI standard contract, Tranche XI, Article 9.1 | Extract; undated |
+| Kenya currency charge, 0.89 shillings | Kenyans.co.ke | Page |
+| Kenya 15-year shilling loans at 12%, 2022 | Energy for Growth Hub PDF | Extract. It also says shilling contracts were piloted in 2020-24, which Kruger and Cassimon do not mention; not used |
+| Egypt tariffs, EGP 104.2bn subsidy | EnterpriseAM, 2 Aug 2026 | Page |
+| Madagascar 631 against 729 ariary | Midi Madagasikara via AllAfrica | Page, in French; article title not recorded exactly |
+| Egypt debt by currency | Daily News Egypt | Page |
+| Egypt samurai: 80bn yen, 2.87% and 3.5% | EnterpriseAM, 1 July 2026 | Page; no mention of a swap, which is not proof there was none |
+| Egypt solar contracts in dollars; guarantee facility | EnterpriseAM, 14 Oct 2026 | Page; the facility is reported as not yet approved |
+| Madagascar debt shares, end 2023 | World Bank-IMF debt analysis | Extract; exact report title to be checked |
+| Ambatolampy loan | PIDG release | Page. The currency of the plant's power contract was not checked |
+| Kenya's saving: $386m package, $24m from the benchmark | AidData blog | Page; present values |
+| TCX $5bn plan | TCX submission, July 2025 | Page |
+| IFC-Nigeria | IFC release | Page; does not say who holds the risk |
+| World Bank conversion | World Bank Treasury | Page |
+| Consumer prices | FRED (World Bank), 12 series | Transcribed by the reader |
+| TCX and AfDB on local-currency contracts, March 2026 | Seen in search only | Could not be opened; not cited |

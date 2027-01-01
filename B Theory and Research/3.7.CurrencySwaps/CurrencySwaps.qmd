@@ -1,19 +1,19 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 3.7, new research awaiting review in B Theory and Research. Joins 3.FinanceAndRisk once reviewed. (3.6 is left for the paper on central banks and the final debt.)
-# Every simulated number: 2.Source/swap_pool.py -> 2.Source/results.csv; the facility section: 2.Source/funding_mix.py -> mix_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every simulated number: 2.Source/swap_pool.py -> 2.Source/results.csv; the facility section: 2.Source/funding_mix.py -> mix_results.csv; inflation links: 2.Source/index_link.py -> index_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Borrow the Market, Not the Currency"
 subtitle: "Currency Swaps for Clean Power between Developing Countries"
 short-title: "Borrow the Market, Not the Currency"
 series: "Theory and Research Note No. 3.7"
-version: "0.2"
+version: "0.3"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "January 2027"
 abstract: |
-  India and China have what other developing countries need to build solar power cheaply: factories, experienced developers and deep pools of savings. What stops others from using them for a 20-year plant is currency. This note asks how far swaps can remove that obstacle. Two different things share the name. A swap as a derivative fixes the exchange rate on a loan for its whole life, and someone must hold the risk. A swap between central banks is a short loan of one currency against another. India has proposals of both kinds, made separately: hedging facilities for its own borrowers, and central bank lines for itself and its neighbors. The note joins them. A development bank would raise rupees or renminbi from local savers, a pool built on the Currency Exchange Fund would swap them into the partner's currency, and a disclosed central bank line would cover shortages lasting months. Using 24 years of exchange rates for 12 partner countries, pooling cuts the worst-case loss from 43 to 24 percent of the payments swapped. Lending in an equal mix of rupees and renminbi cuts it to 17 percent; adding yen, euros and Swiss francs does not help. Ten gigawatts would need about \$1.5 billion of capital to absorb losses and a cash line of about \$260 million. Swaps do not make a cheap currency cheap to borrow. They let a country use another's market while a pool built for the purpose holds the risk.
-keywords: [currency swaps, central bank swap lines, South-South finance, India, China, Currency Exchange Fund, solar power]
+  A solar plant that is paid in local currency and owes dollars will fail when the currency falls, unless the utility or the state pays the difference. This note proposes to remove the mismatch at its source. The power contract is written in local currency. The plant is then financed in one of two ways: by a local loan, guaranteed if need be to make it long enough, or by a foreign loan swapped into local currency for its whole life. The foreign branch is where India and China come in, with solar industries and savings that other countries could use. It needs two different instruments that share the name of swap. A derivative swap fixes the exchange rate for 15 years, and needs capital to absorb losses. A central bank swap is a loan for months. A development bank would raise rupees, renminbi or other currencies, a pool built on the Currency Exchange Fund would swap them, and a disclosed central bank line would cover shortages of cash. Using 24 years of exchange rates for 12 partner countries, pooling cuts the worst-case loss from 43 to 24 percent of the payments swapped, and lending in rupees and renminbi equally cuts it to 17 percent. Ten gigawatts financed entirely from abroad would need about \$1.5 billion of capital. Linking the power price to inflation softens the jumps for customers but does not reliably shrink the pool's risk.
+keywords: [local-currency power contracts, currency swaps, central bank swap lines, South-South finance, India, China, Currency Exchange Fund, solar power]
 jel: [F31, F33, F34, G15, O19, Q42]
 bibliography: CurrencySwaps.bib
 csl: https://www.zotero.org/styles/chicago-author-date
@@ -31,6 +31,12 @@ format:
 
 # Executive summary {.unnumbered}
 
+**Pay solar plants in local currency, and make what they owe match.** The plant's contract with the utility should be in shillings, pounds or kwacha. Its debt should then be either a local loan or a foreign loan with a swap that turns it into local currency for its whole life. Then no one who sells or buys power has to guess the exchange rate (@sec-local).
+
+**Use the local loan where banks can lend for long enough, and the swapped foreign loan where they cannot.** South African banks supplied about two-thirds of the debt for that country's solar and wind program. In Nigeria, Ghana and Zambia, local loans for infrastructure run for only four to six years. Guarantees can stretch them, as in Madagascar. A 15-year swap fills the rest of the gap.
+
+**Most of this note is about the second branch, because that is the part that does not yet exist at scale.** It asks how other countries could use the solar industries and savings of India and China, and who would hold the currency risk.
+
 **India and China have the solar markets that other developing countries lack.** India had 180.5 gigawatts of solar power in November 2026 and had added almost 45 in eleven months. China shipped 23 gigawatts of panels to Africa in the year to June 2026. Both have large domestic savings. A Kenyan or Egyptian utility earns neither rupees nor renminbi in quantity, so it cannot safely owe either for 20 years.
 
 **"Swap" means two things, and each solves half the problem.** A swap as a derivative fixes an exchange rate for the life of a loan. A central bank swap lends foreign currency for months. The first needs capital to absorb losses. The second needs only trust and a repayment date.
@@ -39,13 +45,15 @@ format:
 
 **China is further ahead in practice and shows the risks.** Foreign issuers may take renminbi raised in China abroad, and Pakistan did so in May 2026 at 2.5 percent, with 95 percent of the bond guaranteed. But Pakistan must still find renminbi to repay. China's central bank lines have been rolled over for years in countries under stress.
 
-**A cheap currency is not cheap once it is swapped.** At end-2026 yields, a renminbi loan beats a dollar loan only if the renminbi rises by less than 3.5 percent a year. A swap charges for that gap. The real savings come from pooling, from longer maturities and from capital that accepts a low return.
+**A cheap currency is not cheap once it is swapped.** At end-2026 yields, a renminbi loan beats a dollar loan only if the renminbi rises by less than 3.5 percent a year. A swap charges for that gap. The real savings come from pooling, longer maturities and capital that accepts a low return.
 
 **Pooling does most of the work, and the mix of lending currencies does some.** For one partner currency the 1-in-200 loss is 43 percent of the payments swapped. For 12 together it is 24 percent in dollars, 21 percent in rupees, 20 percent in renminbi and 17 percent in an equal mix of the last two.
 
 **The same facility can borrow in several global currencies, if it treats them differently.** Yen, euro and Swiss franc debt should be swapped into dollars at once, which is what the World Bank does. Left open, yen debt would raise the pool's worst-case loss to 38 percent. Rupee and renminbi debt is worth keeping. Borrowing widely brings more lenders, and a saving of perhaps 0.1 to 0.3 points (@sec-facility).
 
-**The proposal has three layers.** A highly rated development bank raises rupees or renminbi. A South-South window at the Currency Exchange Fund (TCX) swaps them into local currency, with first-loss capital from member states. A disclosed central bank line covers shortages of cash. For 10 gigawatts, the pool needs about \$1.5 billion and the line about \$260 million. A pilot of 1 gigawatt in six countries needs about \$160 million of capital.
+**The foreign branch has three layers.** A highly rated development bank raises rupees or renminbi. A South-South window at the Currency Exchange Fund (TCX) swaps them into local currency, with first-loss capital from member states. A disclosed central bank line covers shortages of cash. For 10 gigawatts, the pool needs about \$1.5 billion and the line about \$260 million. A pilot of 1 gigawatt in six countries needs about \$160 million of capital.
+
+**Egypt and Madagascar show what would change.** Egypt already borrows in dollars, euros, yen and renminbi, and its solar contracts are in dollars, so the state holds the currency risk. Madagascar relies on cheap official loans, which it should keep, and has financed a solar extension with a guaranteed loan from its own banks. Most parts of this proposal are already in the market. What is missing is a long swap, at scale, tied to a local power contract (@sec-compare).
 
 **India would need to change one rule first.** Rupee bonds sold in India by international institutions would have to be allowed to fund projects abroad. China made the equivalent change in 2023 (@sec-proposal).
 
@@ -122,7 +130,7 @@ China has gone further than India in most channels, and its experience shows wha
 
 **The guarantee removes credit risk and leaves the currency risk with Pakistan.** An issuer with no renminbi income must buy renminbi every year. Hedging is possible, but the onshore market in long swaps is thin. One estimate puts a hedged, guaranteed renminbi bond about one point *above* the cost of borrowing in dollars, and finds that it usually costs more than domestic debt [@FDL2026].
 
-**Kenya shows the same trade.** In October 2025 it converted railway loans of about \$3.5 billion from dollars to renminbi, and expects to save \$215 million a year [@Intellinews2025Kenya]. The dollar rate was 6.37 percent and was expected to halve [@SCMP2025Kenya]. Halving it would save about \$110 million, so the published figure must include something else, which I could not trace. In either case Kenya now gains if the renminbi falls and loses if it rises. It sold China \$226 million of goods in 2025 and bought \$10.1 billion [@ChinaData2026Kenya].
+**Kenya shows the same trade.** In October 2025 it converted railway loans of about \$3.5 billion from dollars to renminbi, and expects to save \$215 million a year [@Intellinews2025Kenya]. The dollar rate was 6.37 percent and was expected to halve [@SCMP2025Kenya]. Halving it would save about \$110 million. AidData explains the gap: the deal also cut margins, lengthened the loans and added grace periods. It values the whole package at about \$386 million today, of which the change of interest benchmark alone gives about \$24 million [@AidData2025Kenya]. The relief came from better terms more than from the currency. Kenya now gains if the renminbi falls and loses if it rises. It sold China \$226 million of goods in 2025 and bought \$10.1 billion [@ChinaData2026Kenya].
 
 # What TCX already does {#sec-tcx}
 
@@ -183,9 +191,53 @@ I simulated a pool that swaps payments for 12 partner countries: Bangladesh, Egy
 
 **These losses are about twice those in note 3.5.** That note assumed a crash in 6 percent of years with part of the fall regained, and found 12 percent for a pool of ten. The history used here includes long slides as well as crashes, and it does not assume recovery. I would size the pool on the larger number.
 
-# The proposal: three layers {#sec-proposal}
+# The main proposal: a local contract, financed in one of two ways {#sec-local}
 
-The proposal gives each risk to the instrument that suits it, as @fig-layers shows.
+The proposal starts with the power contract, because that is where the currency risk is handed out. Once the contract is in local currency, the question becomes who can supply debt to match it.
+
+**Most contracts in Africa put the risk on the utility.** In Kenya and Zambia independent plants are paid in hard currency. In Uganda and Malawi they are paid in local currency but the price follows the dollar, which leaves the utility with the same loss [@KrugerCassimon2025]. Zambia shows how that ends. By 2021 its utility owed independent producers \$1.8 billion, and it was paying up to 11 US cents a unit for power that it sold for less than half that [@KrugerCassimon2025].
+
+**Retail prices rarely catch up in time.** Kenya comes closest: it adds a currency charge to bills each month, which was 0.89 shillings a unit in December 2026 [@KenyansCoKe2026]. That protects the utility by passing the whole fall to customers. Egypt raises prices by government decision. Household prices rose by an average of 12 percent in August 2026 after a freeze, and the budget for the year still sets aside 104 billion pounds for electricity subsidies [@Enterprise2026Tariff]. In Madagascar the utility sold power at an average of 631 ariary a unit in 2024, when it cost 729 to produce [@Midi2026Jirama].
+
+**Local contracts work where they have been tried at scale.** India's standard solar contract fixes a price in rupees for 25 years [@SECI2023PPA]. South Africa's contracts are in rand for 20 years, and wholly or partly linked to inflation [@Eberhard2017]. Kruger and Cassimon recommend local currency as the starting point for African contracts, with any departure justified. They also warn that fully local contracts have so far worked mainly in deep markets or stable economies [@KrugerCassimon2025]. The swap is meant for the others.
+
+| | Local loan | Foreign loan with a swap |
+|:-------------------|:----------------------------------|:----------------------------------|
+| Who lends | Local banks, pension funds, insurers | A development bank that borrows in dollars, rupees, renminbi or other currencies |
+| Who holds the currency risk | No one; there is none | The swap pool, with first-loss capital |
+| What limits it | Short loans, high rates, small banks | Cost of the swap; size of the pool |
+| What public money does | Guarantees the later years of the loan | Pays in capital that absorbs the first losses |
+| Where it fits | South Africa, Kenya in part, large banking systems | Countries where local loans stop at four to six years |
+| What the utility sees | One price in its own currency | One price in its own currency |
+
+: Two ways to finance a plant that is paid in local currency. {#tbl-branches}
+
+**Try the local loan first.** It creates no currency risk, so it needs no pool and no central bank line. Five banks had supplied 68 percent of the outside debt of the South African program by about 2016 [@Eberhard2017]. Elsewhere loans are too short: infrastructure loans average four to six years in Nigeria, Ghana and Zambia, and lending rates in Ghana and Zambia exceed 25 percent [@KrugerCassimon2025]. A plant that must refinance every five years faces a different risk, but not a smaller one. A guarantee can lengthen a loan. It cannot do much about a rate of 25 percent.
+
+**A high local rate is not by itself a reason to borrow abroad.** A swap charges for expected depreciation, so a swapped loan also looks expensive beside a dollar loan. The fair test is to ask for both prices at the same length and choose the lower. I expect the swapped loan to win on length more often than on rate. A single plant may use both, with local banks taking the early repayments and the swapped loan the later ones.
+
+## Should the price follow inflation? {#sec-inflation}
+
+**A link to inflation makes the price jump less than a link to the dollar, though not in every country.** @tbl-index compares the largest rises that each link would have produced between 2000 and 2023. Across the 12 countries the worst single year averages 27 percent with inflation and 41 percent with the dollar. Over three years the gap is smaller, because prices follow the currency with a delay. In Kenya the order is reversed: consumer prices rose faster than the dollar did.
+
+| | Worst year, dollar link | Worst year, inflation link | Worst three years, dollar link | Worst three years, inflation link |
+|:-----------|----------:|----------:|----------:|----------:|
+| Egypt | 77% | 34% | 151% | 69% |
+| Ghana | 104% | 42% | 197% | 117% |
+| Kenya | 19% | 26% | 31% | 59% |
+| Average of 12 | 41% | 27% | 81% | 68% |
+
+: Largest rise in a power price that follows the dollar or consumer prices, annual averages, 2000 to 2023. Consumer prices: @FRED2026CPI. {#tbl-index}
+
+**A link to inflation does not reliably protect the pool.** I expected it to, because inflation follows a fall in the currency. For one country it does a little: the 1-in-200 loss drops from 43 to 39 percent. For the pool of 12 it drops only from 24 to 23 percent, and the answer changes with the method. It is 17 percent if only the years since 2010 are used, and 27 percent if years are drawn in runs of three. The pool should not count on it.
+
+**I would therefore link only the part of the price that pays running costs.** Wages and repairs rise with inflation. Debt payments do not, if the loan or the swap is fixed. The larger part of the price should follow the same schedule as the debt: flat, or rising by a fixed step each year. South Africa allowed a version of this, with 20 to 50 percent of the price linked [@Eberhard2017]. Customers would then face steps that are known when the contract is signed.
+
+**The local contract moves the risk; it does not remove it.** On the past record, partner currencies fall by about 7 percent a year on average, and a fair swap would have local payments rise by about 6 percent a year to cover it, before any charge for capital. A utility will see a higher yearly rise than in a dollar contract that assumes no fall. The gain is that the rise is steady and known, and that the losses in a crash land on a pool built to take them.
+
+# The foreign branch: three layers {#sec-proposal}
+
+The foreign branch gives each risk to the instrument that suits it, as @fig-layers shows.
 
 ![Three layers. The development bank borrows the market, the pool holds the currency risk, and the central bank line covers a shortage of cash.](2.Source/figures/fig1-layers.png){#fig-layers width=88%}
 
@@ -259,6 +311,48 @@ Layer 1 need not stop at two currencies. A development bank could borrow whereve
 
 **An existing institution should run it.** A new issuer would have no rating and no trading history, and would pay more than the swap could save. The World Bank, the Asian Infrastructure Investment Bank or the New Development Bank could each open such a program under its own name, with the pool at TCX behind it.
 
+# How this differs from what exists now {#sec-compare}
+
+Egypt is one of the 12 partners in the simulation. Madagascar is not, and is used here only as a case of a small, low-income borrower.
+
+## Egypt and Madagascar
+
+**Egypt already borrows in many currencies and keeps the risk of all of them.** Its external debt was \$163.7 billion in September 2025, of which 69 percent was in dollars, \$20.1 billion in euros, \$5.9 billion in renminbi and \$3.7 billion in yen [@DNE2026Debt]. In 2023 it sold a renminbi bond in China, guaranteed by two development banks [@AIIB2023Egypt]. In June 2026 it sold 80 billion yen of bonds, about \$500 million, at 2.87 percent for five years and 3.5 percent for ten, with a guarantee from the African Development Bank [@Enterprise2026Samurai]. The guarantees cover the lender if Egypt does not pay. I found no sign in these reports that the currency was swapped into pounds.
+
+**Its solar contracts repeat the pattern.** Prices for private solar and wind plants are set in dollars, the loans are mostly foreign, and they run for up to 20 years [@Enterprise2026IPP]. The state utility collects pounds and owes dollars. For Egypt the proposal changes the currency of the contract first. Its size and its banks may allow part of the debt to be local.
+
+**Madagascar borrows mostly from official lenders, and should go on doing so.** At the end of 2023 about 72 percent of its public debt was external. Multilateral lenders held 43 percent of the total and commercial lenders 1 percent [@WorldBank2025MDG]. The ariary fell by about 5.3 percent a year between 1999 and 2023 [@FRED2026FX]. A dollar loan at 1 percent would therefore have cost the state about 6 percent a year in ariary. A swapped market loan is unlikely to match that. The proposal is for private plants that such loans do not reach.
+
+**Madagascar also has a working example of the local branch.** In 2023 a 20-megawatt extension of the Ambatolampy solar plant, with storage, was financed by 33 billion ariary (about €7.1 million) from local banks for nine years. GuarantCo and the African Guarantee Fund guaranteed the loan [@PIDG2023]. It is small. It is still longer than the four to six years that is usual in larger African markets.
+
+| | Egypt | Madagascar | Under this proposal |
+|:---------------|:----------------------|:----------------------|:----------------------|
+| Main lenders | Multilateral and Gulf lenders, bond buyers | Multilateral lenders | Local banks, or a development bank with a swap |
+| Solar contract | Dollars | Not checked; the loan at Ambatolampy is in ariary | Local currency |
+| Who pays if the currency falls | The utility, then the state | The state on its foreign debt | The pool |
+| What to keep | Guarantees on its bonds | Cheap official loans; guaranteed local loans | |
+
+: How two countries borrow now, and what would change. {#tbl-compare}
+
+## What is already in the market
+
+**Almost every part of this proposal exists somewhere.** @tbl-market lists the closest examples. The new element is the combination: a local power contract, a swap as long as the debt, and a pool large enough for a national program.
+
+| Innovation | What it does | What it leaves open |
+|:-----------------------|:----------------------------------|:-----------------------------|
+| TCX and the Trade and Development Bank, 2026 [@TDB2026Ignite] | Hedged \$30 million in five currencies for a solar company | Small; not a national power contract |
+| TCX's plan for 2030 [@TCX2024Plan] | \$5 billion of public money for up to \$40 billion of hedging; an option to convert any development bank loan into local currency | A request to donors in July 2025; I found no report that it was met |
+| World Bank conversion [@WorldBank2026LCY] | Converts its own loans into local currency where it can hedge | Depends on the market that is missing in the poorest countries |
+| IFC with central banks, as in Nigeria [@IFC2024Nigeria] | Aims to lend more than \$1 billion, with currency risk managed in partnership with the central bank | The release does not say who holds the risk |
+| Brazil's hedging line [@IDB2024Brazil] | The development bank passes up to \$3.4 billion of long hedges through the central bank, which takes no currency risk | Relies on domestic banks to pass the hedges on |
+| Guaranteed panda and samurai bonds | Lower the rate for Egypt and Pakistan | The borrower keeps the currency risk |
+| GuarantCo and similar guarantees [@PIDG2023] | Lengthen local loans | Limited by the size of local banks |
+| Egypt's proposed guarantee facility [@Enterprise2026IPP] | \$150 million from the World Bank to draw in about \$370 million of commercial loans | Covers payment; the contracts stay in dollars |
+
+: Innovations already in the market or proposed. {#tbl-market}
+
+**The record of long swaps for power plants is close to empty.** Kruger and Cassimon found no recorded case of an independent power producer in Africa using TCX for a long-term hedge, although TCX offers swaps of up to 20 years in some currencies. They name the cost of long swaps as a barrier [@KrugerCassimon2025]. That was in August 2025; the Ignite deal came later and is for small distributed systems. So the demand is unproven at today's price. This is the best argument for putting donor money into first-loss capital, and for asking for prices before building anything.
+
 # What would still go wrong {#sec-wrong}
 
 No swap gives a country access to another's market "without issues". @tbl-issues lists what remains after the three layers are in place.
@@ -267,7 +361,7 @@ No swap gives a country access to another's market "without issues". @tbl-issues
 |:----------------------|:---------------------------------------------|:--------------------------------|
 | The lender shuts the door | On 1 April 2026 the Reserve Bank barred banks from offering offshore-style rupee derivatives to anyone; it withdrew the ban on 20 April [@MUFG2026April; @5paisa2026] | Written exemption for the window; contracts that continue if rules change |
 | Capital controls | China's capital account is only partly open [@BOFIT2026] | Use approved channels; settle in dollars if transfer stops |
-| The partner does not pay | The swap covers currency, not credit | The payment guarantee of papers 3.1 and 3.5 |
+| The utility does not pay | A local contract and a swap cover currency, not credit | The payment guarantee of papers 3.1 and 3.5 |
 | Hidden debt | Rollovers of Chinese lines [@Horn2023] | Publish drawings; cap renewals |
 | Politics between states | India and China are rivals in the same markets | One pool, separate windows; partners may use either |
 | Same crisis everywhere | A pool of 12 still loses 24 percent at worst | First-loss capital; stop new swaps when it falls below a set share |
@@ -275,20 +369,21 @@ No swap gives a country access to another's market "without issues". @tbl-issues
 
 : Issues that remain, and what can be done. {#tbl-issues}
 
-**The strongest objection is that partners should borrow at home.** Domestic debt has no currency risk, and the estimate cited above finds it cheaper than swapped renminbi debt in most of the cases studied. I agree where the domestic market is deep enough. Where the longest local loan runs for five or seven years, a 15-year swap supplies something that the home market does not. The window should be closed to countries with a working long-term market, and should aim to make itself unnecessary in the others.
+**The strongest objection is that partners should borrow at home.** I agree, and the proposal puts the local loan first. Domestic debt has no currency risk, and the estimate cited above finds it cheaper than swapped renminbi debt in most of the cases studied. A cheap public swap could slow the growth of local lending. The window should therefore be closed to projects that can get a local loan of the same length, and should aim to make itself unnecessary.
 
 **The second objection is that the dollar is simpler.** Rupee lending saves the pool about \$190 million of capital on 10 gigawatts, which would not by itself justify a new channel. An equal mix of rupees and renminbi saves about \$450 million, which is a better argument but needs both countries. The rest of the case rests on new lenders and new owners. If Indian insurers will not buy the bonds and India will not fund the pool, the same pool should lend in dollars.
 
 # First steps {#sec-steps}
 
-1. **Price it.** Ask TCX for indicative 10- and 15-year prices for six partner currencies, against the dollar, the rupee and the renminbi. This tests @sec-pool at no cost.
-2. **Ask the Reserve Bank for the permission.** Request a pilot quota under which a multilateral bank may use rupees raised in India for solar plants abroad. Check whether its 2015 rule on swaps with multilateral banks still stands and would cover the pool.
-3. **Run a pilot of 1 gigawatt in six countries.** It needs about \$160 million of first-loss capital. The International Solar Alliance, based in India, could bring the projects together.
-4. **Open the lines last, with their limits.** A line opened before the pool exists will be used in its place.
+1. **Write the contract.** Draft a standard solar contract in local currency, with a fixed step for the debt and an inflation link for running costs. Kenya is a good first case. Its bills already show customers the cost of the currency, and it has some long local lending: one study reports 15-year shilling loans at 12 percent in 2022 [@BaldeTesfaye2025].
+2. **Ask for two prices.** For each plant, seek a guaranteed local loan and a swapped foreign loan of the same length. Ask TCX for indicative 10- and 15-year prices for six partner currencies, against the dollar, the rupee and the renminbi. This tests @sec-pool at no cost.
+3. **Ask the Reserve Bank for the permission.** Request a pilot quota under which a multilateral bank may use rupees raised in India for solar plants abroad. Check whether its 2015 rule on swaps with multilateral banks still stands and would cover the pool.
+4. **Run a pilot of 1 gigawatt in six countries.** If all its debt is swapped, it needs about \$160 million of first-loss capital. The International Solar Alliance, based in India, could bring the projects together.
+5. **Open the lines last, with their limits.** A line opened before the pool exists will be used in its place.
 
 # Limits of this note {#sec-limits}
 
-The simulation rests on 24 years of annual averages for 12 countries. Averages hide the worst months. Official rates in Egypt, Ethiopia and Nigeria hid pressure that came out later in one fall. Changes after 2023 are not included, and they include further falls in several of these currencies. I assume that the pool prices each swap at the country's own past average, which no one could have known in advance. The rules in India and China were read in press and research reports; legal advice is needed before anything is built on them. And I have not modeled default on the swap itself, which is likeliest when the pool is owed most.
+The simulation rests on 24 years of annual averages for 12 countries. Averages hide the worst months. Official rates in Egypt, Ethiopia and Nigeria hid pressure that came out later in one fall. Changes after 2023 are not included, and they include further falls in several of these currencies. The capital figures assume that all the debt is foreign and swapped; every local loan reduces them in proportion. I assume that the pool prices each swap at the country's own past average, which no one could have known in advance. The rules in India and China were read in press and research reports; legal advice is needed before anything is built on them. And I have not modeled default on the swap itself, which is likeliest when the pool is owed most.
 
 # References {.unnumbered}
 
@@ -306,6 +401,8 @@ The simulation rests on 24 years of annual averages for 12 countries. Averages h
 **Cost of capital.** The yearly charge is the capital share times the return that its owners ask, which assumes that capital is released as the loans are repaid. A charge of one point on three-quarters of the cost of a plant adds about \$2.80 a megawatt-hour [@StrettonN35].
 
 **Mixed lending currencies.** The pool owes equal amounts of each currency at signing and does not rebalance. Everything else is the same. Rates for the euro before 2002 are German marks converted at the fixed rate.
+
+**Inflation links.** The local payment rises each year with that country's consumer prices [@FRED2026CPI], times a constant rate set so that the swap still breaks even on average. The lending currency is the dollar. Linking a quarter or half of the payment gives a pool loss of 23 percent. Drawing years in runs of three keeps inflation that arrives after a fall. It gives 27 percent with the link and 23 percent without it.
 
 **Robustness.** In dollars, the pool's 1-in-200 loss is 21 percent for 10-year swaps and 26 percent for 20-year swaps. It is 29 percent if each year's surprise is a quarter larger, and 22 percent if only the years from 2010 are used.
 
