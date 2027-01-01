@@ -109,7 +109,7 @@ Read through fetch summaries, not in full, unless marked. Tags D, R and A are in
 | IDA paid on Ghana's 2030 bond in April and October 2023 and April 2024 | World Bank factsheet | Extract. Press reports of a $372m payment give the guarantee's limit, not the sum paid. v0.6 said the guarantee was "never formally called"; removed |
 | IDA exposure Dec 2025; IBRD exposure March 2026 | Financial statements, top-ten lists | Extracts |
 | Solar cost of capital by country, 2018 | Nature Communications supplement | Extract. Authors, and whether real or nominal, not seen. CHECK |
-| Share of cost not recovered | Note 6.10, in progress, another thread | Its message of 1 January 2027 |
+| Share of cost not recovered | Note 6.10, in progress, another thread | Its messages of 1 January 2027; Pakistan revised from 6% to 0-6% |
 
 Not reachable: World Bank and IMF data services, the Bank of Canada default database file, the Paris Club site (closed until 4 January 2027).
 
