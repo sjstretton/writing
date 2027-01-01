@@ -88,7 +88,7 @@ def main():
         for K in (100, 200, 300): put(f"fee {fee}: chance of exhaustion with ${K}m", 100*(net > K).mean(), "%")
 
     print("== 4. Allocation among unlike countries")
-    pS = tuple(np.repeat([.01, .02, .03, .04, .05], 2)); pU = tuple([.06, .13]*5)
+    pS = tuple(np.repeat([.006, .013, .019, .025, .032], 2)); pU = tuple([.06, .13]*5)
     dh = scenarios(replace(W, pS=pS, pU=pU, sims=60_000))
     for nm, m in (("fund", CATALOG[4]), ("bank", CATALOG[2])):
         s = settle(dh, m); X = s["by_country"]; ES, al = shortfall_allocation(X); el = X.mean(0)/s["ann"]; pr = el+KAPPA*al; flat = pr.mean()
@@ -114,7 +114,7 @@ def main():
     for chi in (0, .02, .05, .10): v = .10/(.10+chi); put(f"bank, political turnover {chi}: q", standing(v)[0]); put(f"bank, political turnover {chi}: expected loss", settle(d, Mechanism("o", cover=3, v=v))["el"], "$m/yr")
 
     print("== 6. Country types")
-    for nm, pu, ps in (("sound", .06, .01), ("weak utility", .25, .03), ("crisis-prone", .13, .07)):
+    for nm, pu, ps in (("sound", .06, .01), ("weak utility", .25, P_CRISIS), ("crisis-prone", .13, .05)):
         dd = scenarios(replace(W, pU=(pu,), pS=(ps,), sims=20_000)); h_ = settle(dd, CATALOG[1]); n_ = settle(dd, CATALOG[0])
         put(f"{nm}: host guarantee against no backing", value(h_, n_)[1], "$m/yr")
         for i in (2, 4, 6, 7, 8): put(f"{nm}: {CATALOG[i].name}, net against host guarantee", value(settle(dd, CATALOG[i]), h_)[1], "$m/yr")

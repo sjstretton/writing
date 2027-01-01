@@ -34,10 +34,14 @@ Sources were checked through web search and abstract pages, by an automated read
 | Ghana: $597.15m repaid with interest by 31 December 2025, facility restored | Ghana Ministry of Finance | Page extract; the government's own statement |
 | About $166bn of IDA and IBRD loans to nine of ten countries | IDA (December 2025) and IBRD (March 2026) statements | Added up in note 3.5; not checked again here. Leaves out South Africa and IBRD loans to Kenya, Nigeria and Pakistan |
 
+## Parameters
+
+From v0.6 the crisis and crash rates, crash depth, links between countries and the World Bank's loss record are estimates from `5.Notes/ParameterEstimates/`. That supplement lists its sources and how each was read. I checked its method and reran its results, and did not read its sources again. The solar return (8 percent) and the shut market (15 percent of years) are judgments.
+
 ## Assumptions, not evidence
 
-Correlations between and within countries; 3 percent crisis rate; currency crash process; the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. In Section 10, the Bank's $50 billion of loans to the ten countries (tested at $166 billion), how often a host pays late outside a crisis (25 percent) and the link from the saving to the relationship value. In Section 9, returns on bonds, world equity and solar, their spread, the cost of waiting while the refinancing market is shut, and the five years to recovery. They are marked STYLIZED in the code or listed in the note's parameter table.
+The link between arrears and debt crises (0.50); the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. In Section 10, the Bank's $50 billion of loans to the ten countries (tested at $166 billion), how often a host pays late outside a crisis (25 percent) and the link from the saving to the relationship value. In Section 9, returns on bonds, world equity and solar, their spread, the cost of waiting while the refinancing market is shut, and the five years to recovery. They are marked STYLIZED in the code or listed in the note's parameter table.
 
 ## Checks on the code
 
-Eighteen tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
+Twenty tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.

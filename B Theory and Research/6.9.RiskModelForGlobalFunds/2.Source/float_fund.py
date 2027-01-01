@@ -14,16 +14,17 @@ LAG = 5                                          # years from a call to recovery
 LOAD_FEE = M_PRICE                               # fee as a multiple of expected loss: the price of risk in paper 3.1
 FALL = 0.40                                      # fall in clean power equity when a crisis starts or a currency crashes (paper 4.2)
 #            mean real return, yearly s.d. apart from crises, loading on the global factor, countries
+SOLAR = .08                                      # real return on solar being built (judgment from IEA surveys; range 6-10%)
 ASSETS = {"bonds": (BOND, 0, 0, None), "world equity": (.05, .17, .5, None),        # STYLIZED
-          "solar being built, guaranteed contracts": (.10, None, None, ("pool", 50, 1)),     # the central case: see pool()
+          "solar being built, guaranteed contracts": (SOLAR, None, None, ("pool", 50, 1)),     # the central case: see pool()
           "clean power, insured countries": (.10, .20, .3, "in"),                   # mean from paper 4.2; rest STYLIZED
           "clean power, other countries": (.10, .20, .3, "out")}
 ALPHA = .005
 # A fund that builds solar plants whose contracts are guaranteed and sells them when they run. Shares of cost.
 OVER_SD, TAIL_P, TAIL = .15, .0244, .75          # overruns: 2.44% of solar projects exceed 50% (Flyvbjerg et al. 2026); spread and tail size STYLIZED
 LOST = .01                                       # plants abandoned with total loss (STYLIZED)
-STOP = .05                                       # share of years in which refinancing is shut for everyone (note 3.5, STYLIZED)
-WAIT = .10+.0485                                 # a year of waiting: no return, and the extra interest of note 3.5
+STOP = .15                                       # share of years in which refinancing is shut for everyone (judgment; range 5-30%)
+WAIT = SOLAR+.0485                                # a year of waiting: no return, and the extra interest of note 3.5
 COMMON = .05                                     # shared shock to equipment and interest costs, half-linked to the global factor (STYLIZED)
 
 
@@ -168,7 +169,7 @@ def main():
     SB = "solar being built, guaranteed contracts"; keepA = ASSETS[SB]; B = ten["bonds"]
     for k, T in (("v=0", ""), ("v=1", "v=1, ")):
         lo = res[k]["loss_y"]; el0 = res[k]["el"]; Kb = capital_needed(lo, B, LOAD_FEE*el0)
-        for lab, par, mean in (("10 plants", (10, 1), .10), ("50 plants", (50, 1), .10), ("200 plants", (200, 1), .10), ("50 plants, construction risk doubled", (50, 1, 2.), .10), ("50 plants, only plant-specific risk", (50, 1, 1., 0., 0.), .10), ("50 plants, only the shut market", (50, 1, 0., 1., 0.), .10), ("50 plants, only shared costs", (50, 1, 0., 0., 1.), .10), ("50 plants, waits cost three times as much", (50, 1, 1., 3.), .10), ("50 plants, debt bought in a global freeze", (50, 1, 1., 1., 1., False), .10), ("50 plants, waits cost three times as much, debt bought in a global freeze", (50, 1, 1., 3., 1., False), .10), ("50 plants, 6% return", (50, 1), .06), ("50 plants, four-fifths debt", (50, 5), .18)):
+        for lab, par, mean in (("10 plants", (10, 1), SOLAR), ("50 plants", (50, 1), SOLAR), ("200 plants", (200, 1), SOLAR), ("50 plants, construction risk doubled", (50, 1, 2.), SOLAR), ("50 plants, only plant-specific risk", (50, 1, 1., 0., 0.), SOLAR), ("50 plants, only the shut market", (50, 1, 0., 1., 0.), SOLAR), ("50 plants, only shared costs", (50, 1, 0., 0., 1.), SOLAR), ("50 plants, waits cost three times as much", (50, 1, 1., 3.), SOLAR), ("50 plants, debt bought in a global freeze", (50, 1, 1., 1., 1., False), SOLAR), ("50 plants, waits cost three times as much, debt bought in a global freeze", (50, 1, 1., 3., 1., False), SOLAR), ("50 plants, 6% return", (50, 1), .06), ("50 plants, 10% return", (50, 1), .10), ("50 plants, four-fifths debt", (50, 5), SOLAR+.08)):
             ASSETS[SB] = (mean, None, None, ("pool", *par)); R = returns(d, SB); Sk = capital_needed(lo, B); E = Sk/2
             Sh = solve(lambda s_: (~survives(lo, s_, E, np.cumprod(R, 1), BOND)).mean() <= ALPHA, 0, Sk); V = np.cumprod(R/R.mean(), 1); S0 = float(np.quantile(lo.sum(1), 1-ALPHA)); Sp = solve(lambda s_: (~survives(lo, s_, S0/2, V)).mean() <= ALPHA, 0, S0)
             put(f"{T}pool, {lab}: s.d. a year", 100*R.std(), "%"); put(f"{T}pool, {lab}: fund loses value in a year", 100*(R < 1).mean(), "%"); put(f"{T}pool, {lab}: value change over the worst three years for claims", -100*worst_window(lo, R)[0], "%"); put(f"{T}pool, {lab}: same, average", -100*worst_window(lo, R)[1], "%")

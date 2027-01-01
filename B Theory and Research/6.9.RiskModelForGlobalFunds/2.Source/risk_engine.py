@@ -20,11 +20,14 @@ DISC = 0.04          # real discount rate for losses (STYLIZED)
 M_PRICE = 2.0        # price of risk: investors charge twice the expected loss (paper 3.1)
 KAPPA = 0.08         # annual charge on public capital (note 3.5)
 # ---- creditor records
-PD_MDB, L_MDB = 0.0077, 0.049                   # GEMs 2025: default rate, loss given default
+# Estimates are from 5.Notes/ParameterEstimates, the supplement to this note. Versions up to 0.5 used assumptions: see ASSUMED in parameters.py
+P_CRISIS = 0.019                                # chance a debt crisis starts (estimate, 1976-2024; 90% range 0.010-0.032)
+Q0, L_MDB = 0.34, 0.099                         # World Bank's own record, 1981-2023: defaults on it per debt crisis; average loss when not repaid
+PD_MDB = P_CRISIS*Q0                            # chance a year that the World Bank is not repaid
 L_ORD = 0.37                                    # Cruces and Trebesch 2013: average haircut
-P_CRISIS = 0.03                                 # benchmark chance a debt crisis starts (STYLIZED)
-Q0 = PD_MDB/P_CRISIS                            # chance a preferred creditor is not paid in a crisis
-LOAD = dict(U=(0.25, 0.60), S=(0.45, 0.65), X=(0.55, 0.55))   # (global, country) loadings (STYLIZED)
+# (global, country) loadings. S and X estimated. U: the global part from defaults of public companies, the rest set so that arrears and debt crises
+# in one country correlate at 0.50, which no data source pins down (STYLIZED)
+LOAD = dict(S=(0.31, 0.65), X=(0.31, 0.65), U=(0.20, (0.50-0.20*0.31)/0.65))
 
 
 def crf(r, n=LIFE): return r/(1-(1+r)**-n)
@@ -47,14 +50,15 @@ class World:
     T: int = 20
     pU: tuple = (0.15/1.15,)     # chance of arrears in a year (paper 3.1)
     pS: tuple = (P_CRISIS,)      # chance a debt crisis starts
-    pX: tuple = (0.06,)          # chance of a real currency crash (STYLIZED)
+    pX: tuple = (0.051,)         # chance of a real currency crash (estimate)
     Dc: int = 3                  # years a debt crisis lasts (STYLIZED)
     recU: float = 0.60           # arrears the utility repays itself (paper 3.1)
     recUc: float = 0.30          # the same in a debt crisis (STYLIZED)
-    xloss: float = 1-1/1.48      # dollar value lost in a crash (Na et al. 2018)
-    xkeep: float = 0.75          # share of that loss left a year later (STYLIZED)
+    xloss: float = 0.25          # real dollar value lost in a crash (estimate)
+    xkeep: float = 0.86          # share of that loss left a year later (estimate)
     shift: float = 1.0           # dollar contract: a crash raises utility distress by 1 s.d. (STYLIZED)
     dollar: bool = True
+    spell: float = None          # average length of a spell of arrears in years, same share of years in arrears; None = each year drawn afresh
     nu: float = None             # degrees of freedom of a t copula; None = Gaussian
     corr: float = 1.0            # multiplies every correlation
     sims: int = 20_000
@@ -96,10 +100,13 @@ def scenarios(w):
     rng = np.random.default_rng(w.seed); ld = loads(w); S, T, N = w.sims, w.T, w.N
     ppf = norm.ppf if w.nu is None else (lambda p: student.ppf(p, w.nu))
     c = {k: ppf(w.vec("p"+k)) for k in "USX"}
+    if w.spell:                                        # a spell starts with chance p/(1-p)/spell and ends with chance 1/spell; own random stream
+        pu = w.vec("pU"); c["U"] = ppf(pu/(1-pu)/w.spell); rs = np.random.default_rng(w.seed+2000); on = rs.random((S, N)) < pu
     short = np.zeros((S, T, N), np.float32); inS = np.zeros((S, T, N), bool)
     run = np.zeros((S, T, N), np.int8); udraw = np.zeros((S, T, N), np.float32); fx = np.zeros((S, T, N), np.float32)
     G = np.zeros((S, T), np.float32); hit = np.zeros((S, T, N), bool)   # global factor; crisis starts or currency crashes
     left = np.zeros((S, N), int); stuck = np.zeros((S, N), bool); rn = np.zeros((S, N), int)
+    if w.spell: rn = np.where(on, rs.geometric(1/w.spell, (S, N)), 0)
     u = np.ones((S, N)); f = np.zeros((S, N))
     for t in range(T):
         g, cf = rng.standard_normal((S, 1)), rng.standard_normal((S, N))
@@ -112,6 +119,7 @@ def scenarios(w):
         G[:, t] = g[:, 0]; hit[:, t] = start | X
         left = np.where(start, w.Dc, left); cr = left > 0
         u = np.where(start, new_u, u); stuck = np.where(start, U, stuck & cr)
+        if w.spell: U = on = U | on & (rs.random((S, N)) > 1/w.spell)
         arr = U | stuck; rn = np.where(arr, rn+1, 0)
         short[:, t] = arr*np.where(cr, 1-w.recUc, 1-w.recU); inS[:, t] = cr; run[:, t] = np.minimum(rn, 100); udraw[:, t] = u
         f = np.where(X, np.maximum(f*w.xkeep, w.xloss), f*w.xkeep); fx[:, t] = f

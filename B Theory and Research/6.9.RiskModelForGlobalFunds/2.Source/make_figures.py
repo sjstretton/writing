@@ -24,7 +24,7 @@ save(f, "fig1-link.png")
 
 # 2. capital against number of countries
 f, axs = plt.subplots(1, 2, figsize=(7.4, 3.0)); ns = [1, 2, 5, 10, 20, 40]
-for ax, key, t, top in zip(axs, ("counter-indemnified fund capital", "fund capital"), ("Counter-indemnified fund", "Ordinary fund (test)"), (95, 1150)):
+for ax, key, t, top in zip(axs, ("counter-indemnified fund capital", "fund capital"), ("Counter-indemnified fund", "Ordinary fund (test)"), (190, 1050)):
     for k, c, lab in (("t4", ORANGE, "shocks strike together (t copula)"), ("Gaussian", BLUE, "standard (Gaussian copula)")):
         y = [R[f"{n} countries, {k}: {key}"] for n in ns]; ax.plot(range(6), y, color=c, lw=2, marker="o", ms=5, label=lab)
         for i in (3, 5): ax.annotate(f"{y[i]:,.0f}", (i, y[i]), xytext=(0, 7 if k == "t4" else -14), textcoords="offset points", ha="center", fontsize=8)
@@ -33,7 +33,7 @@ for ax, key, t, top in zip(axs, ("counter-indemnified fund capital", "fund capit
 axs[0].set_ylabel("Capital, $ million"); axs[1].legend(frameon=False, loc="upper right", fontsize=7.5); f.tight_layout(w_pad=1.5); save(f, "fig2-capital.png")
 
 # 3. net value of each mechanism against two starting points
-names = [("Counter-indemnified fund, pledged accounts", "Counter-indemnified, pledged accounts"), ("Counter-indemnified fund, future-flow account", "Counter-indemnified, future flows"), ("Counter-indemnified fund", "Counter-indemnified fund, 3 years"), ("World Bank guarantee, 1 year", "Counter-indemnified fund, 1 year"), ("Future-flow account", "Ordinary fund, future flows"), ("Fund, first loss under notes", "First loss under notes"), ("Fund with pledged trust accounts", "Ordinary fund, pledged accounts"), ("Fund, ordinary creditor", "Ordinary fund"), ("Fund, no host indemnity", "No indemnity")]
+names = [("Counter-indemnified fund, pledged accounts", "Counter-indemnified, pledged accounts"), ("Counter-indemnified fund, future-flow account", "Counter-indemnified, future flows"), ("Counter-indemnified fund", "Counter-indemnified fund, 3 years"), ("World Bank guarantee, 1 year", "Counter-indemnified fund, 1 year"), ("Future-flow account", "Ordinary fund, future flows"), ("Fund with pledged trust accounts", "Ordinary fund, pledged accounts"), ("Fund, first loss under notes", "First loss under notes"), ("Fund, ordinary creditor", "Ordinary fund"), ("Fund, no host indemnity", "No indemnity")]
 f, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), sharey=True)
 for ax, ref, t in zip(axs, ("no backing", "host guarantee"), ("Where nothing backs the utility", "Where the host already guarantees it")):
     y = [R[f"{n}: net value against {ref}"] for n, _ in names]; ax.barh(range(len(y)), y, height=.55, color=[BLUE]*4+[ORANGE]*5); ax.axvline(0, color=MUT, lw=.8)
@@ -55,7 +55,7 @@ save(f, "fig4-virtual.png")
 
 # 5. a fund that absorbs the strain on the Bank's own loans, against the 20 percent capital rule
 Z = {r[0]: float(r[1]) for r in list(csv.reader(open(H/"scale_results.csv")))[1:]}
-cs = [("full value", "2.1 points or more"), ("saving of 1.4 points", "1.4 points"), ("host would guarantee anyway", "0.4 points (host guarantees anyway)"), ("cover adds nothing the host would miss", "nothing")]
+cs = [("full value", "2.1 points or more"), ("saving of 1.4 points", "1.4 points"), ("host would guarantee anyway", "0.2 points (host guarantees anyway)"), ("cover adds nothing the host would miss", "nothing")]
 a, b = [Z[f"{c}, 50 GW: fund in solar"] for c, _ in cs], [Z[f"{c}, 50 GW: fund in solar that absorbs the strain too"] for c, _ in cs]; rule = Z["full value, 50 GW: capital at 20% of the amount covered"]
 f, ax = plt.subplots(figsize=(7.2, 2.6)); ax.barh(range(4), a, height=.5, color=BLUE, label="losses on the guarantees"); ax.barh(range(4), [y-x for x, y in zip(a, b)], left=a, height=.5, color=ORANGE, edgecolor="white", lw=1, label="added losses on the Bank's own loans")
 for i, v in enumerate(b): ax.text(v+25, i, f"{v:,.0f}", va="center", fontsize=8)

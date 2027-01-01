@@ -5,12 +5,14 @@ import feasibility as F
 import float_fund as FF
 import scale as S
 import extensions as X, incentives_link as L
+import parameters as P
+import risk_engine as E
 W = World(sims=20_000); D = scenarios(W)
 
 
 class Checks(unittest.TestCase):
     def test_reproduces_note_35(self):                 # note 3.5, results.csv: 0.39, 11.4, 183
-        b, f = settle(D, Mechanism("b", cover=3)), settle(D, Mechanism("f", cover=3, v=0))
+        with P.using(P.ASSUMED) as w: d = scenarios(w(20_000)); b, f = settle(d, Mechanism("b", cover=3)), settle(d, Mechanism("f", cover=3, v=0))
         self.assertAlmostEqual(b["el"], .39, delta=.02); self.assertAlmostEqual(f["el"], 11.4, delta=.4); self.assertAlmostEqual(b["cash"], 183, delta=2)
     def test_reproduces_paper_42_buffers(self):        # 0.49% and 9.25%
         self.assertAlmostEqual(one_factor_buffer(20, .0077, .2, .049, .01), .0049, places=4)
@@ -43,7 +45,8 @@ class Checks(unittest.TestCase):
         self.assertAlmostEqual((~FF.survives(lo, K/2, K/2*1.0001, np.cumprod(B, 1), FF.BOND)).mean(), .005, delta=.0002)
 
     def test_solar_pool(self):                         # plant-specific risk falls with the square root of the number of plants; the window is shut 16% of the time, as in note 3.5
-        a, b = (FF.pool(D, n, 1, 1, 1., 0., 0.)[0].std() for n in (10, 90)); self.assertAlmostEqual(a/b, 3, delta=.05); self.assertAlmostEqual(FF.pool(D, 50, 1, 1)[1].mean(), .16, delta=.01)
+        a, b = (FF.pool(D, n, 1, 1, 1., 0., 0.)[0].std() for n in (10, 90)); self.assertAlmostEqual(a/b, 3, delta=.05); 
+        with P.using(P.ASSUMED) as w: self.assertAlmostEqual(FF.pool(scenarios(w(20_000)), 50, 1, 1)[1].mean(), .16, delta=.01)
 
     def test_bank_own_loans(self):                     # full standing returns the Bank's record; cover worth as much as a loan leaves it unchanged; worthless cover does not
         a = S.bank_losses(D, 1.0).sum(1).mean()/W.T; self.assertAlmostEqual(a/(S.STOCK*D["inS"][:, 0].mean()*Q0*L_MDB), 1, delta=.12)
@@ -58,6 +61,13 @@ class Checks(unittest.TestCase):
     def test_late_host(self):                          # late payments repaid in full add calls and no loss; every dollar still has a bearer
         a, b, c = settle(D, Mechanism("a", cover=3)), settle(D, Mechanism("b", cover=3, late=.25)), settle(D, Mechanism("c", cover=3, late=np.full(10, .25), late_loss=.049))
         self.assertAlmostEqual(a["el"], b["el"], places=6); self.assertGreater(b["cash_y"].mean(), 2*a["cash_y"].mean()); self.assertAlmostEqual((c["host"]+c["el"]+c["inv_el"])/c["short"], 1, places=3)
+    def test_spells(self):                             # spells of four years: same share of years in arrears, and they last four years on average
+        d = scenarios(World(sims=20_000, dollar=False, spell=4., pS=(1e-9,), seed=8)); a = d["short"] > 0; self.assertAlmostEqual(a.mean(), W.pU[0], delta=.006)
+        self.assertAlmostEqual(a[:, 1:][a[:, :-1]].mean(), .75, delta=.02)
+    def test_settings_are_restored(self):
+        q = E.Q0, FF.WAIT, dict(E.LOAD)
+        with P.using(P.HIGH): self.assertNotEqual(E.Q0, q[0])
+        self.assertEqual(q, (E.Q0, FF.WAIT, dict(E.LOAD)))
     def test_storage_cost(self): self.assertAlmostEqual(X.storage(.07), 65, places=6)   # Ember 2025
     def test_link(self):                               # a gain of zero changes nothing; more gain, more action; the loop settles
         self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4

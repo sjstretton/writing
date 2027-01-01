@@ -44,7 +44,7 @@ def tech_pool(d, name, n=50, seed=5):
     _, _, _, mean, tail, yrs = TECH[name]; old = FF.TAIL_P
     try: FF.TAIL_P = old if tail is None else tail; x, _ = FF.pool(d, int(n*2/yrs), 1, seed)
     finally: FF.TAIL_P = old
-    return x, np.maximum(1.10+x-x.mean(), .02)
+    return x, np.maximum(1+FF.SOLAR+x-x.mean(), .02)
 
 
 def main():
