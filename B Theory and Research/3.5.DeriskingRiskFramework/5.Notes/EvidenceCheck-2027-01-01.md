@@ -45,3 +45,14 @@ Web pages were read through an automated reader that returns extracts, not by ey
 | EGPC 2005: $1.55bn; uninsured tranche BBB/Baa1 against sovereign BB+/Ba1 | Asset Securitization Report, 25 July 2005 | Page |
 | IBRD negative pledge; waivers rare | Kirklar, Latham.London, 2016 | Page; a law firm's reading, not the clause itself. Current wording not checked |
 | Canal revenue $10.2bn (2023), about $4bn (2024), $4.67bn (FY2025/26) | Ahram Online | Page; headline says $4.6bn. 61 percent fall from Egypt Today headline |
+
+## Equity returns and speed (v0.4)
+
+| Claim | Source | How read |
+|---|---|---|
+| Doubling of equity on refinancing; South African equity returns 17 to 9.5 percent real | *Time and Chance*, ch. 18 and ch. 10 region | Manuscript. The original source for the returns could not be found; check before publication |
+| South Africa: at least 50 percent of refinancing gain to consumers as lower tariff | DMRE protocol, January 2023 | Document (clauses 2.1.7, 2.1.9) |
+| Three plants, more than R1bn saved over 12 years | Engineering News, 10 Aug 2021 | Page |
+| Yieldco raising $8.9bn then $1.5bn; SunEdison bankruptcy | Utility Dive, May 2016; same figures in Mitidieri and Glucksman (NYU Stern) | Pages |
+| Climate Investor One: one of 15 active projects exited by March 2023 | FMO mid-term evaluation | Most of the report |
+| Cover of 1.35 and 1.20, buyers' yields of 12 and 10 percent | Assumed | No source found with numbers |

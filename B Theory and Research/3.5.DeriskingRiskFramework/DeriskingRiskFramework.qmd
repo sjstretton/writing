@@ -1,18 +1,18 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 3.5, new research awaiting review in B Theory and Research. Joins 3.FinanceAndRisk once reviewed.
-# Every number from the model: 2.Source/model.py -> 2.Source/results.csv; Egypt: 2.Source/egypt.py -> egypt_results.csv; Section 7: 2.Source/mechanisms.py -> mechanisms_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every number from the model: 2.Source/model.py -> 2.Source/results.csv; Egypt: 2.Source/egypt.py -> egypt_results.csv; Section 7: 2.Source/mechanisms.py -> mechanisms_results.csv; Section 8: 2.Source/equity.py -> equity_results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Lend the Standing, Not the Money"
 subtitle: "A Risk Framework for World Bank Derisking of Clean Power"
 short-title: "Lend the Standing, Not the Money"
 series: "Theory and Research Note No. 3.5"
-version: "0.3"
+version: "0.4"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "January 2027"
 abstract: |
-  The World Bank can make clean power cheaper in developing countries by standing behind payments instead of lending the money. This note gives a framework for measuring the risks of doing so. It models an international version of India's solar intermediary, which buys power in ten countries and sells it to state utilities, with a World Bank guarantee that each host government must repay. Utility arrears, government debt crises and currency crashes are allowed to happen together. In the stylized case, the guarantor expects to lose \$0.4 million a year on 10 gigawatts, against \$11.4 million for a stand-alone fund making the same promise. The difference is the value of a long-term relationship that governments do not want to lose. Currency is the larger risk, at \$49 million a year, and the relationship does not reduce it. Central bank swaps can bridge a shortage of foreign exchange for months but cannot carry a 20-year contract by themselves. The expected credit loss is cents per tonne of carbon dioxide avoided; the capital set aside and the share of plants that would have been built anyway matter far more. Two-stage finance, securitization of future cash flows and a Climate Investment Trust extend the guarantee, and each adds a risk that the same model can measure. Applied to 5 gigawatts of solar in Egypt, the framework gives the same order of importance: currency and additionality first, credit loss last.
+  The World Bank can make clean power cheaper in developing countries by standing behind payments instead of lending the money. This note gives a framework for measuring the risks of doing so. It models an international version of India's solar intermediary, which buys power in ten countries and sells it to state utilities, with a World Bank guarantee that each host government must repay. Utility arrears, government debt crises and currency crashes are allowed to happen together. In the stylized case, the guarantor expects to lose \$0.4 million a year on 10 gigawatts, against \$11.4 million for a stand-alone fund making the same promise. The difference is the value of a long-term relationship that governments do not want to lose. Currency is the larger risk, at \$49 million a year, and the relationship does not reduce it. Central bank swaps can bridge a shortage of foreign exchange for months but cannot carry a 20-year contract by themselves. The expected credit loss is cents per tonne of carbon dioxide avoided; the capital set aside and the share of plants that would have been built anyway matter far more. Two-stage finance, securitization of future cash flows and a Climate Investment Trust extend the guarantee, and each adds a risk that the same model can measure. Refinancing on the guaranteed contract more than doubles the money of those who build the plant, which speeds building only while equity is scarce. Applied to 5 gigawatts of solar in Egypt, the framework gives the same order of importance: currency and additionality first, credit loss last.
 keywords: [guarantees, preferred creditor status, payment intermediary, currency swaps, correlation, securitization, climate finance]
 jel: [F33, F34, G32, H63, O19, Q42]
 bibliography: DeriskingRiskFramework.bib
@@ -35,7 +35,7 @@ format:
 
 **The case studied is an international version of India's solar intermediary.** One institution buys solar power under a standard contract in ten countries, 1 gigawatt in each, and sells it to state utilities. If a utility does not pay, the host government must. If the government does not pay in time, the World Bank guarantee pays, and the government owes the Bank.
 
-**The relationship cuts the guarantor's expected loss about thirty-fold.** The guarantor loses \$0.4 million a year if governments treat it as they treat development banks, and \$11.4 million if they treat it as an ordinary creditor. The saving has a limit: if claims double and the relationship does not grow, the chance of non-payment in a crisis doubles too. The true cost of one more dollar of guarantees is therefore about 2.4 times the average.
+**The relationship cuts the guarantor's expected loss about thirty-fold.** The guarantor loses \$0.4 million a year if governments treat it as they treat development banks, and \$11.4 million if they treat it as an ordinary creditor. The saving has a limit: because more claims strain the relationship, one more dollar of guarantees costs about 2.4 times the average.
 
 **Risks arrive together, and that raises the average loss as well as the worst case.** A guarantee behind a counter-guarantee is called only when the utility and the government fail at once. That is 3.7 times as likely as if the two were independent.
 
@@ -45,9 +45,9 @@ format:
 
 **Credit loss per tonne is tiny, so the test should be about capital and additionality.** If half the plants would not otherwise be built, the guarantor's expected loss is 7 cents per tonne of carbon dioxide avoided. A charge for capital brings that to \$8, and the host governments' payments to \$21. At \$50 a tonne the program passes if about a fifth of the plants are additional.
 
-**Three further mechanisms complete the structure.** Two-stage finance refinances plants once they run and cuts the cost of power by 14 to 19 percent, but the refinancing market is shut in about one year in six. Securitization turns the contracted payments into bonds, with a first loss that someone must hold. A Climate Investment Trust can hold that layer and back the guarantee. Its buffer needs \$6 million for losses, but \$122 million if it must also pay claims in cash (@sec-mechanisms).
+**Three further mechanisms complete the structure.** Two-stage finance cuts the cost of power by 14 to 19 percent, but the refinancing market is shut in about one year in six. Securitization needs someone to hold the first loss. A Climate Investment Trust can hold it and back the guarantee, if it has a credit line (@sec-mechanisms).
 
-**Delay can undo the whole gain.** A one-year delay after construction money is spent raises the cost of power by 10 percent, about as much as the utility's payment risk does.
+**Cheap refinancing multiplies the builder's equity.** Each dollar put into building returns about \$2.50 when the plant is refinanced on the guaranteed contract, if the power price does not fall. That can speed building where equity is scarce. Where sites, grids or buyers are the limit, it only enriches investors (@sec-equity). A one-year delay raises the cost of power by 10 percent.
 
 **Run on Egypt, the framework says: start small, index the contract and choose the plants with care.** For 5 gigawatts of solar selling to the state buyer, the World Bank's expected loss is about \$0.2 million a year. Its worst-year cash need is \$248 million. Holding the risk of a crash in the pound costs \$32 million a year. Egypt has already signed for 17.4 gigawatts without such a guarantee, so the case depends on which plants it adds (@sec-egypt).
 
@@ -227,6 +227,62 @@ Two kinds of future cash flow can be sold, and they carry opposite risks.
 
 **The Trust's own money should stay out of clean power.** Plants in a country lose value in the same crisis that brings claims on the guarantee. The first-loss stakes therefore need a separate fund, with separate investors, as paper 4.2 also concludes.
 
+# Cheap capital, equity returns and the speed of building {#sec-equity}
+
+## From the cost of capital to the cost of power and of carbon {#sec-wacc}
+
+**One point off the cost of capital is worth about as much as a carbon price of \$4 to \$8 a tonne.** A solar plant buys its fuel in advance, so its cost is mostly interest. In the standard plant of this series, one point lowers the cost of power by about \$3.70 a megawatt-hour. Against a gas plant that is \$8 a tonne; against a coal plant it is \$4, because each unit of solar power avoids more carbon.
+
+**The full structure is worth about \$20 a tonne.** One loan at 10 percent gives power at \$62 a megawatt-hour. Two-stage finance on a guaranteed contract gives \$50. On a grid that emits 0.6 tonnes per megawatt-hour, the \$12 difference equals a carbon price of \$20.
+
+**Finance decides the outcome only where the contest is close.** Solar power costs less than the fuel for a gas plant at any cost of capital below about 18 percent when gas is \$12 per million Btu. At \$6 gas, the limit is 6.7 percent. Against an old coal plant that costs \$35 a megawatt-hour to run, it is 3.6 percent, which no guarantee can deliver. There a carbon price or a payment to close the plant is needed as well. These comparisons leave out grids and storage.
+
+## What refinancing does for stage-one equity {#sec-stageone}
+
+**If the last stage of debt relies on the guaranteed contract, each dollar of stage-one equity becomes about \$2.50.** Take one kilowatt costing \$800. Equity pays \$160 and a construction loan at 10.5 percent pays the rest. With interest, the plant has cost \$868 when it starts. The same income, now backed by a guaranteed contract, is worth \$1,101 to long-term lenders and buyers of shares, or 27 percent more. All of that gain goes to the thin slice of equity:
+
+> cash returned per dollar of equity = 1 + (gain in the plant's value ÷ equity put in) = 1 + 233 ÷ 160 = 2.5.
+
+**The guarantee creates the gain, and leverage concentrates it.** With equity at a fifth of the cost, a 27 percent rise in the plant's value becomes a rise of nearly 150 percent for its owners. @tbl-equity separates the two effects. The example in *Time and Chance* gives a doubling [@StrettonTC, ch. 18], and the result here is close to it. The gain comes in about a year on average, so a yearly rate of return would be above 100 percent. That figure misleads, because it cannot be earned for 25 years.
+
+| How the plant is financed once it runs | Debt rate | New debt, share of cash cost | Cash per \$1 of stage-one equity |
+|:---------------------------------------------|----------:|---------------:|-------------------:|
+| One loan kept for life | 8.0% | – | Dividends of \$0.20 a year |
+| Refinanced, no guarantee | 8.0% | 89% | \$1.50 |
+| Refinanced on the guaranteed contract | 5.7% | 89% | \$2.46 |
+| The same, with the thicker cushion of recent deals | 6.6% | 89% | \$2.18 |
+| As much debt as the contract can carry | 5.7% | 133% | \$3.16 |
+
+: What stage-one equity gets back when the plant is sold on completion, with the power price fixed at the one-loan bid of 6.2 cents. New debt is 80 percent of cost including interest, except in the last row. Buyers of the shares are assumed to want 10 percent with the guarantee and 12 percent without. {#tbl-equity}
+
+**The same leverage works on losses.** A 10 percent cost overrun takes away \$0.50 of each dollar. Waiting for a shut market to reopen also eats into it. With both risks included, the average falls from \$2.46 to \$2.29 while the power price stays at the old bid. If competition pushes the price all the way down, so that stage one earns 18 percent only when nothing goes wrong, it loses money on average. To earn 18 percent after these risks, it must keep about a fifth of the gain.
+
+**The last row of the table should be refused.** Debt above the cost of the plant lets its builders take out more than they put in and leaves later owners with little at stake. A limit on refinanced debt belongs in the guarantee contract.
+
+## Can high returns speed up renewable energy? {#sec-speed}
+
+**Yes, while equity is the scarce input; no, once something else is.** Selling finished plants frees equity to build again, and a profit on each sale makes the pool grow. Suppose equity can fund 5 gigawatts a year at the start, each plant takes three years from first spending to sale, and all proceeds are reinvested. If owners keep their shares for life, the pool builds 64 gigawatts in 12 years. If they sell and keep half the gain, it builds up to 137 gigawatts, where sites, grids and buyers can grow by 15 percent a year.
+
+![Plants built in 12 years, as a share of what sites, grids and buyers allow, by how much of the refinancing gain goes to power bills (simulated averages).](2.Source/figures/fig5-equity-speed.png){#fig-speed width=76%}
+
+**The useful return is the one that makes equity grow as fast as sites do.** @fig-speed shows the trade. Where sites grow by 5 percent a year, four-fifths of the gain can go to power bills with almost no loss of speed. At 15 percent, about half can. At 30 percent, equity needs nearly all of it. Anything beyond the useful return is profit without a plant to show for it: if investors keep the whole gain while sites grow at 15 percent, 40 percent of their equity finds nothing to buy.
+
+**South Africa already splits the gain.** Its refinancing rules of 2023 give at least half to consumers, as a lower power price for the rest of the contract [@DMRE2023Refinancing]. One refinancing of three plants in 2021 was expected to save the state utility more than 1 billion rand over 12 years [@EngNews2021Globeleq]. Half is also the right order in the 15 percent case here.
+
+**The strongest objection is that growth built on refinancing can stop overnight.** American solar companies used this model in 2014 and 2015, selling finished plants to listed funds and building more with the proceeds. Those funds raised about \$8.9 billion in the first seven months of 2015 and \$1.5 billion in the next seven, and SunEdison, a leading sponsor, went bankrupt in 2016 [@UtilityDive2016]. In developing countries the cycle has also been slow. Climate Investor One is built to recycle equity in this way, and by March 2023 one of its 15 active projects had exited [@CIO2023Evaluation]. If the cycle takes five years and not three, growth on half the gain falls from 18 to 10 percent a year. A standing commitment to refinance is therefore worth more to speed than a higher return.
+
+**The model counts only equity that grows from its own profits.** High returns would also draw in new investors, which would speed building further while equity is short. They would compete the returns away sooner too. In the South African auctions, real equity returns fell from 17 to about 9.5 percent over four rounds, by the figures in *Time and Chance*.
+
+## What this means for global incentives {#sec-incentives}
+
+**Cheaper capital shrinks the reward a government needs for acting.** In the framework of note 6.6, a government acts when outside rewards and its own benefits cover its cost [@StrettonGIM]. Cutting that cost by \$20 a tonne cuts the reward by at least \$20. If the reward is fixed and technology keeps getting cheaper, the government also has to be paid not to wait, and the saving is larger: with a 6 percent discount rate and costs falling at 7 percent, each dollar off the cost removes \$2.20 of reward [@StrettonUIOLI].
+
+**It is also a cheaper way to give the incentive.** A cash subsidy with the same effect on power costs would take \$206 million a year for ten gigawatts. Holding capital for three years of guarantee costs about \$42 million. That leaves out the host governments' \$68 million, which they already bear, and the cost of backing the promise to refinance.
+
+**The equity gain can itself be an incentive.** If the power price did not fall at all, the surplus over an 18 percent return would be \$204 million a gigawatt, or about \$8 for each tonne avoided over the plant's life. It can be divided among power bills, builders and the host country. A share held for the host in the Climate Investment Trust would reward it for each plant built. A share that shrinks for later joiners would reward it for moving early, as *Time and Chance* proposes. The rule should be fixed before the auction. Otherwise bidders cannot price it, and the gain becomes a windfall.
+
+**Three design rules follow.** Publish the refinancing terms and the split of the gain with each auction. Set the builders' share by the speed at which sites and grid connections can grow, and lower it over time. Let a public fund hold part of stage-one equity, so that part of the profit pays for the next plants.
+
 # Currency, and what central bank swaps can do {#sec-currency}
 
 ## Someone always holds the currency risk {#sec-holder}
@@ -396,7 +452,7 @@ Additionality decides the result in Egypt. Agreements for 17.4 gigawatts are due
 
 The results show how the parts interact; they are not forecasts. The correlations, the 3 percent crisis rate and the currency crash process are assumptions. The formula for the relationship is a simple one, with one free number set by the development banks' loss record; how far non-payment falls with the value of the relationship has not been estimated. That record covers many countries safer than the ones this program would serve. The share of years in which refinancing is shut, and the value a government puts on cash in a crisis, are assumptions too. And a guarantee indemnity may not be treated exactly like a loan. Ghana's bond of 2015, partly guaranteed by the World Bank, was restructured with upfront payments from IDA and the end of the guarantee, which was never formally called [@CGD2026Guarantees].
 
-Three pieces of work would strengthen it most. The first is to estimate the correlations from data on arrears, defaults and exchange rates. The second is to run more countries beside Egypt, with their own data and trade patterns, and then pool them. The third is to test the relationship effect directly, by comparing what investors charge for the same country risk with and without a development bank in the contract.
+The speed results also assume that stage-one equity is scarce, which should be tested country by country. Three pieces of work would strengthen it most. The first is to estimate the correlations from data on arrears, defaults and exchange rates. The second is to run more countries beside Egypt, with their own data and trade patterns, and then pool them. The third is to test the relationship effect directly, by comparing what investors charge for the same country risk with and without a development bank in the contract.
 
 # References {.unnumbered}
 
