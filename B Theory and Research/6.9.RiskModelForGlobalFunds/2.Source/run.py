@@ -19,6 +19,10 @@ CATALOG = [
     Mechanism("Fund, first loss under notes", first_loss=.02, v=0),
     Mechanism("Future-flow account", cover=3, v=0, capture=.75),
     Mechanism("Fund with pledged trust accounts", cover=3, v=0, pledge=25.),
+    # World Bank standing is the default for a fund: the host's indemnity is owed to the Bank (Section 5.1)
+    Mechanism("Counter-indemnified fund", cover=3),
+    Mechanism("Counter-indemnified fund, future-flow account", cover=3, capture=.75),
+    Mechanism("Counter-indemnified fund, pledged accounts", cover=3, pledge=25.),
 ]
 
 
@@ -144,6 +148,20 @@ def main():
                 b = F.best(lim, tax_only=True, relief=rl, displaced=disp*sig); put(f"{lab}, {100*disp:.0f}% displaces incumbents, {tag}: best tax", b[1], "$/t"); put(f"{lab}, {100*disp:.0f}% displaces incumbents, {tag}: abatement", b[0], "%")
                 if lab == "default limits" and rl: put(f"{100*disp:.0f}% displaces incumbents: F3 used by the program alone", F.screen(0, 0, displaced=disp*sig)[3], "% of revenue")
     for n in ("World Bank guarantee, 3 years", "Fund, ordinary creditor"): put(f"F4, {n}: host worst year", 100*R[n]["host_year"]/F.GDP, "% of GDP"); put(f"F4, {n}: largest program inside limit", F.LIMITS['F4']/(100*R[n]["host_year"]/F.GDP), "GW per country")
+    print("== 9. World Bank standing as the default: how safe is it?")
+    for v in (0, .25, .5, .75, 1):
+        s = settle(d, Mechanism("x", cover=3, v=v)); tag = f"standing {v}"
+        put(f"{tag}: non-payment in a crisis", 100*standing(v)[0], "%"); put(f"{tag}: loss on an unpaid claim", 100*standing(v)[1], "%"); put(f"{tag}: expected loss", s["el"], "$m/yr"); put(f"{tag}: capital", s["K"], "$m"); put(f"{tag}: cash", s["cash"], "$m"); put(f"{tag}: net against host guarantee", value(s, host)[1], "$m/yr"); put(f"{tag}: net against no backing", value(s, none)[1], "$m/yr")
+    a, b = fund["path"][:, -1], mdb["path"][:, -1]; n = len(a)
+    def mix(p):                                        # with chance p the indemnity carries no standing at all
+        k = int(round(p*100)); x = np.concatenate([np.repeat(a, k), np.repeat(b, 100-k)]); K = np.quantile(x, .995); return K, p*fund["el"]+(1-p)*mdb["el"]
+    for p in (.01, .02, .05, .10, .25, .5):
+        K, el = mix(p); ho = p*fund["host"]+(1-p)*mdb["host"]; put(f"chance {100*p:.0f}% that standing fails: capital", K, "$m"); put(f"chance {100*p:.0f}% that standing fails: expected loss", el, "$m/yr"); put(f"chance {100*p:.0f}% that standing fails: net against host guarantee", (host["tariff"]-mdb["tariff"])*MWH-(ho-host["host"])-el-KAPPA*K, "$m/yr")
+    for N in (1, 2, 5, 10, 20, 40):
+        for nu in (None, 4):
+            s = settle(scenarios(replace(W, N=N, nu=nu, sims=40_000 if N <= 10 else 20_000)), CATALOG[9], gw=GWN/N); put(f"{N} countries, {'Gaussian' if nu is None else 't4'}: counter-indemnified fund capital", s["K"], "$m")
+    for fee in (1, 1.5, 2):
+        net = np.maximum.accumulate(mdb["path"]-fee*mdb["el"]*np.cumsum(d["df"]), 1)[:, -1]; put(f"counter-indemnified fund, fee {fee} x expected loss: capital", np.quantile(net, .995), "$m")
     with open(Path(__file__).with_name("results.csv"), "w", newline="") as fh: csv.writer(fh).writerows([("quantity", "value", "unit"), *rows])
 
 

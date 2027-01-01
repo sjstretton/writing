@@ -3,6 +3,7 @@ import unittest
 from risk_engine import *
 import feasibility as F
 import float_fund as FF
+import scale as S
 W = World(sims=20_000); D = scenarios(W)
 
 
@@ -42,6 +43,13 @@ class Checks(unittest.TestCase):
 
     def test_solar_pool(self):                         # plant-specific risk falls with the square root of the number of plants; the window is shut 16% of the time, as in note 3.5
         a, b = (FF.pool(D, n, 1, 1, 1., 0., 0.)[0].std() for n in (10, 90)); self.assertAlmostEqual(a/b, 3, delta=.05); self.assertAlmostEqual(FF.pool(D, 50, 1, 1)[1].mean(), .16, delta=.01)
+
+    def test_bank_own_loans(self):                     # full standing returns the Bank's record; cover worth as much as a loan leaves it unchanged; worthless cover does not
+        a = S.bank_losses(D, 1.0).sum(1).mean()/W.T; self.assertAlmostEqual(a/(S.STOCK*D["inS"][:, 0].mean()*Q0*L_MDB), 1, delta=.12)
+        self.assertTrue((S.standing_path(D, 50, 1.0, 60.86) > 1-1e-3).all()); v = S.standing_path(D, 50, 0.0, 60.86); self.assertAlmostEqual(v.min(), 1/(1+50*60.86/(S.STOCK*S.SERVICE)), delta=.001)
+        self.assertGreater(S.bank_losses(D, v).mean(), S.bank_losses(D, 1.0).mean())
+    def test_credit_line(self):                        # calls repaid after five years: three in a row stand together, six years apart they do not
+        c = np.zeros((1, 12)); c[0, [0, 1, 2, 8]] = 1; self.assertEqual(S.peak_line(c), 3)
 
 
 if __name__ == "__main__": unittest.main()
