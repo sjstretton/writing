@@ -26,4 +26,11 @@ for k, v in TRUST10.items():
     put(f"   building rate that allows", v/(K["ordinary creditor"]/1000/PLANT)/10, "$bn/yr")
 # 25% fee on the stage-one gain of Section 8 (after risks $1.29 per $1, three-year cycle), half of it left to power bills
 put("fee on stage-one gains, $95bn of equity", 95*.25*1.29/2/3, "$bn/yr"); put("fee in paper 4.2 (25% of a 10% return)", 95*.25*.10, "$bn/yr")
+# Fixed against floating: 20-year level-payment senior debt at the 5.7% of Section 8, cover of 1.20, fixed contract income
+ann = lambda r, n=20: r/(1-(1+r)**-n)
+lo, hi = 0, .2
+for _ in range(60): mid = (lo+hi)/2; lo, hi = (mid, hi) if ann(.057+mid)/ann(.057) < 1.2 else (lo, mid)
+put("floating debt: rate rise that uses up cover of 1.20", 100*lo, "points")
+put("floating debt: cover after a 3-point rise", 1.2*ann(.057)/ann(.087), "x")
+put("fixed bond: price after a 3-point rise", 100*ann(.057)/ann(.087), "% of face")
 csv.writer(open("scale_results.csv", "w", newline="")).writerows([("quantity", "value", "unit")]+rows)
