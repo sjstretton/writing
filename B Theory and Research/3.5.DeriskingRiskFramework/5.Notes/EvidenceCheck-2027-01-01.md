@@ -71,3 +71,16 @@ All read through a fetch summary of the page or file, not in full.
 | Tropical forest fund: $7.8bn pledged, $25bn sponsor target | Dialogue Earth, 29 Oct 2026 |
 | 41 solar projects, 1% average overrun | Flyvbjerg and others; note 6.9's check |
 | 2024 plan: $5bn, $95bn, $400bn, seven regional funds | Archived May 2024 draft, read in the repo |
+
+## Counter-indemnified fund (v0.6)
+
+All read through a fetch summary, not in full.
+
+| Claim | Source |
+|---|---|
+| Angola reimburses on demand; after 60 days' notice the Bank may suspend or cancel other loans | Indemnity Agreement G-2900, sections 2.01 and 4.01 |
+| ADB facility: guarantors cover sovereign loans, ADB stays lender of record, recoveries passed on; dilution listed as a risk; Paris Club secretariat saw none in principle (ADB's report of it) | IF-CAP establishment paper, amended 2026, paras 15-16 and risk table |
+| IBRD shareholders' first-loss guarantee, $1.1bn at June 2025; not counted as capital, lowers risk weights | S&P on IBRD, 1 April 2026, pp. 4 and 7 |
+| IDA behind MIGA guarantees, about $5 of guarantees per dollar | MIGA web page, figures to 1 November 2023 |
+
+The sequence after a missed payment and the recovery-sharing terms in Section 9.2 are this note's design, not a description of an existing contract. Needs a lawyer's view.
