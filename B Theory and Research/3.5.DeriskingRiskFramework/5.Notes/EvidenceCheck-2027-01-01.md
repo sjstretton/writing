@@ -112,3 +112,5 @@ Read through fetch summaries, not in full, unless marked. Tags D, R and A are in
 | Share of cost not recovered | Note 6.10, in progress, another thread | Its message of 1 January 2027 |
 
 Not reachable: World Bank and IMF data services, the Bank of Canada default database file, the Paris Club site (closed until 4 January 2027).
+
+v0.7.1: the $166 billion results in Sections 9.5 and 15.4 come from note 6.9 v0.5, Table 7 (`scale_results.csv`), branch `claude/project-thread-4k8sut`.
