@@ -1,12 +1,13 @@
 """Section 9: what the 2024 Climate Incentives Trust plan needs, by simple scaling of note 6.9's results.
 
-Nothing is simulated here. Inputs are copied from note 6.9 v0.2 (2.Source/float_results.csv), which holds
+Nothing is simulated here. Inputs are copied from note 6.9 v0.3 (2.Source/float_results.csv), which holds
 the model: ten countries, 10 GW, $8bn of plant, three years of cover, fee of twice expected loss.
 Scaling assumes the same mix of ten countries at any size. Run: python3 scale.py -> scale_results.csv
 """
 import csv
 PLANT = 8.0                                                    # $bn of plant per 10 GW
-K = {"World Bank standing": 20.2597, "ordinary creditor": 216.297, "20% of amount covered": 521.658}   # $m
+K = {"World Bank standing": 20.2597, "ordinary creditor": 216.297, "20% of amount covered": 521.658,
+     "World Bank backs contract, fund covers the rest": 61.0}   # $m
 CASH = {"World Bank standing": 182.58, "ordinary creditor": 365.161}                                  # $m, worst year
 TRUST10 = {"$95bn private equity": 37.8596, "$10bn private equity": 8.28248}   # $bn after 10 years, ordinary losses, median
 STOCK, CYCLE, LAUNCH = 500, 2, 5                               # $bn; years; $bn (May 2024 proposal)

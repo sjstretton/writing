@@ -56,3 +56,18 @@ Web pages were read through an automated reader that returns extracts, not by ey
 | Yieldco raising $8.9bn then $1.5bn; SunEdison bankruptcy | Utility Dive, May 2016; same figures in Mitidieri and Glucksman (NYU Stern) | Pages |
 | Climate Investor One: one of 15 active projects exited by March 2023 | FMO mid-term evaluation | Most of the report |
 | Cover of 1.35 and 1.20, buyers' yields of 12 and 10 percent | Assumed | No source found with numbers |
+
+## Climate insurer (v0.5)
+
+All read through a fetch summary of the page or file, not in full.
+
+| Claim | Source |
+|---|---|
+| Berkshire float $176bn, end 2025 | 2025 annual report (note 6.9's check) and the results release of 28 Feb 2026 |
+| Float cheaper than Treasury bills over the decades | Frazzini, Kabiller and Pedersen; read in the NBER version |
+| MIGA, year to June 2026: net premiums $150.1m, investment income $105.6m, gross cover $41.4bn, 69% reinsured, twelve claims on its own account, $94.2m | Management discussion and financial statements |
+| GuarantCo losses in 2021 and 2022 from large calls | PIDG page on Moody's review, 11 June 2025 |
+| Green Guarantee Company: $100m for up to $1bn | London Stock Exchange page |
+| Tropical forest fund: $7.8bn pledged, $25bn sponsor target | Dialogue Earth, 29 Oct 2026 |
+| 41 solar projects, 1% average overrun | Flyvbjerg and others; note 6.9's check |
+| 2024 plan: $5bn, $95bn, $400bn, seven regional funds | Archived May 2024 draft, read in the repo |
