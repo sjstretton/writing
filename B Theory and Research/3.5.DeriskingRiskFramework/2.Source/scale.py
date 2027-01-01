@@ -33,4 +33,6 @@ for _ in range(60): mid = (lo+hi)/2; lo, hi = (mid, hi) if ann(.057+mid)/ann(.05
 put("floating debt: rate rise that uses up cover of 1.20", 100*lo, "points")
 put("floating debt: cover after a 3-point rise", 1.2*ann(.057)/ann(.087), "x")
 put("fixed bond: price after a 3-point rise", 100*ann(.057)/ann(.087), "% of face")
+# Section 8.4: a fixed reward must also offset the gain from waiting, so it scales with (r+g)/r times the cost
+for r in (.10, .06): put(f"fixed reward removed per $1 off the cost, r = {100*r:.0f}%, costs falling 7% a year", (r+.07)/r, "$")
 csv.writer(open("scale_results.csv", "w", newline="")).writerows([("quantity", "value", "unit")]+rows)
