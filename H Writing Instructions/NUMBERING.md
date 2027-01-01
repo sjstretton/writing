@@ -43,6 +43,7 @@ On 31 Oct 2026 (later the same day) papers 1.3 and 1.4 swapped places so that th
 | | 6.5 | The Macro-Fiscal-Energy Scenario Tool | 5.2 |
 | | 6.6 | Model Technology Where It Decides Emissions (Global Incentives Model plan; new, 3 Nov 2026; awaiting review in `B Theory and Research/`) | – |
 | | 6.8 | Pricing the Measures: Investment Needs, Abatement Costs and Public Money in CPAT (methodology note; new, 18 Nov 2026; awaiting review in `B Theory and Research/`) | – |
+| | 6.9 | Price the Promise: A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries (new, 1 Jan 2027; awaiting review in `B Theory and Research/`) | – |
 | `7.AdditionalAnalytics` | 7.0 | Overview: Diagnostics on Data Ministries Already Hold | 5.0 |
 | | 7.1 | The Excise-Fiscal Diagnostic | 5.1 |
 | | 7.2 | A Global Fiscal Indicators Dashboard | 5.3 |

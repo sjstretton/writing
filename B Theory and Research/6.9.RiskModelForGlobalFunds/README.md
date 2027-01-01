@@ -1,0 +1,21 @@
+# 6.9 Price the Promise: A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries
+
+Theory and Research Note No. 6.9, v0.1, 1 January 2027. New research awaiting Stephen's review; not peer-reviewed; not on the site. Public sources only.
+
+**Question.** How can one model compare World Bank guarantees, global funds and payment intermediaries, and be run with the political feasibility model?
+**Answer.** Draw utility arrears, debt crises and currency crashes once, then describe each mechanism as a list of settings that says who pays. In the test program the same cover needs $26 million of capital from the World Bank and $442 million from a fund that is an ordinary creditor.
+
+| File | What it is |
+|---|---|
+| `RiskModelForGlobalFunds.qmd` (master), `.bib`, `.docx`, `.pdf` | The note |
+| `2.Source/risk_engine.py` | The risk model: `scenarios` (what goes wrong) and `settle` (who pays) |
+| `2.Source/feasibility.py` | The link to the political feasibility screen |
+| `2.Source/run.py`, `results.csv` | Every number in the note. `python3 run.py` (about a minute; needs numpy and scipy) |
+| `2.Source/test_model.py` | Eight checks, including that it reproduces note 3.5 and papers 4.2 and 6.5. `python3 -m unittest test_model` |
+| `2.Source/make_figures.py`, `figures/` | The figures (needs matplotlib) |
+| `5.Notes/EvidenceCheck-2027-01-01.md` | What each new source supports and how it was read |
+| `render.sh` | Word and PDF without Quarto (needs `libreoffice-math`, or equations vanish from the PDF) |
+
+**Builds on.** Papers 3.1, 3.2, 4.1, 4.2 and 6.5 and note 3.5. Note 3.5 is the policy framework; this note is the mathematics.
+
+**Open points for Stephen.** (1) The correlations, the 3 percent crisis rate, the value of standing for a new fund and the political limits are assumptions, not estimates. (2) "Political feasibility model" was read as the price feasibility screen of paper 6.5, not the six-driver political economy metric. (3) Countries in the test program are stylized; none is real. (4) In the PDF, the closing bracket of equation (9) is drawn round instead of square.
