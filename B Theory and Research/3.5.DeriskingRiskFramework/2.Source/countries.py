@@ -108,6 +108,13 @@ def main():
     report("IDA borrowers at half standing", replace(m, v=np.where(ida, .5, 1.)))
     for k in (.5, 1.5): report(f"correlations x{k}", m, e.scenarios(replace(W, corr=k)))
     report("crisis rates doubled", m, e.scenarios(replace(W, pS=tuple(2*pS))))
+    # The World Bank's own record (26 defaults against 76 debt crises, 9.6% average loss) in place of the GEMs pooled one,
+    # then also the weaker links between countries estimated in the supplement to note 6.9
+    Q, Lm, load = e.Q0, e.L_MDB, dict(e.LOAD); e.Q0, e.L_MDB = .34, .096
+    report("World Bank's own record", m)
+    for g in "SX": e.LOAD[g] = (.31, load[g][1])
+    report("own record, weaker links between countries", m, e.scenarios(W))
+    e.Q0, e.L_MDB = Q, Lm; e.LOAD.update(load)
     # Ghana test: the host is also late outside debt crises. Calls rise; the loss on them is what is uncertain
     rng = np.random.default_rng(11); late = rng.random(d["u"].shape) < q
     nc = short*cov*(d["inS"] & (d["u"] < q) | ~d["inS"] & late & (pU >= .5)); y = nc.sum(2)

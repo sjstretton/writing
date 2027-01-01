@@ -94,7 +94,7 @@ Read through fetch summaries, not in full, unless marked. Tags D, R and A are in
 | Exchange rates 1990-2023 | Penn World Table 11.0, CC BY 4.0, from github.com/datasets/penn-world-table | Full data file |
 | Exchange rates 2024; 2025 | UN Statistical Yearbook 68; BIS averages on statisticsoftheworld.com; Ghana 2024 from FocusEconomics (14.48) | Extracts. Egypt 2025 is 49.23 here and 50.66 in the Egypt section (CEIC) |
 | Consumer prices 1990-2025 | World Bank CPI, from github.com/datasets/cpi. US 2025 set at +2.7% | Full data file |
-| Debt crises: Egypt 1984, Nigeria 1983, South Africa 1985, Indonesia 1999, Brazil 1983; none for Ghana, Kenya, Pakistan, Bangladesh, India to 2017 | Laeven and Valencia, WP/18/206, annex | Extract. The column for South Africa was garbled; 1985 default and 1993 restructuring is my reading. CHECK in the PDF |
+| Debt crises: Egypt 1984, Nigeria 1983, South Africa 1985, Indonesia 1999, Brazil 1983; none for Ghana, Kenya, Pakistan, Bangladesh, India to 2017 | Laeven and Valencia, WP/18/206, annex | Extract. South Africa's column was garbled; 1985 default and 1993 restructuring confirmed by another thread from the IMF table |
 | S&P defaults: Pakistan January 1999, Indonesia 1999, 2000, 2002, Ghana December 2022; five-year rates BBB 2.44%, BB 3.74%, B 17.36% | S&P 2024 sovereign study | Extract |
 | Ratings: Nigeria B (May 2026), Pakistan B (July 2026), Bangladesh B+ negative (July 2026), Ghana B- (Sept 2026), South Africa BB+ (Nov 2026), Indonesia BBB (July 2026), Egypt B (2026) | News reports of S&P actions | Extracts. Kenya B and India BBB are 2025; Brazil BB is 2024 |
 | Nigeria: generators invoiced N3.16tn in 2025, 39% paid | THISDAY, 31 March 2026, on regulator data | Extract |
@@ -114,3 +114,5 @@ Read through fetch summaries, not in full, unless marked. Tags D, R and A are in
 Not reachable: World Bank and IMF data services, the Bank of Canada default database file, the Paris Club site (closed until 4 January 2027).
 
 v0.7.1: the $166 billion results in Sections 9.5 and 15.4 come from note 6.9 v0.5, Table 7 (`scale_results.csv`), branch `claude/project-thread-4k8sut`.
+
+v0.7.2: World Bank's own record (26 defaults, 9.6% average loss) from the 2024 IBRD default study, and 76 debt crises and weaker cross-country links from the parameter supplement to note 6.9 (shared folder `risk-parameters`, 1 January 2027). The $489m Sankofa figure was fetched a second time from the IEG page and matches; still read as an extract.
