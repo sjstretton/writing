@@ -11,11 +11,16 @@ Sources were checked through web search and abstract pages, by an automated read
 | One-factor portfolio loss | Vasicek 2002 | Existence and journal confirmed; **volume and pages not confirmed** |
 | Capital in a one-factor model adds up across loans | Gordy 2003 | JFI 12(3):199–232 confirmed |
 | t copula has joint extremes | Demarta and McNeil 2005 | ISR 73(1) confirmed; **pages not confirmed** |
+| Float of $176bn (2025), $88bn (2015); over $370bn in cash and Treasuries | Berkshire Hathaway 2025 annual report | Extracts of the report. The cash figure is for the group, not the insurers alone |
+| Leverage about 1.6; float 36 percent of liabilities; float cost over 3 points below Treasury bills | Frazzini, Kabiller and Pedersen 2018 | NBER working paper version; journal reference confirmed (IDEAS) |
+| Gross exposure $9,221m; assets $1,057m; equity $883m | ATIDI annual report 2025 | Extracts. Liabilities of $174m are the difference, computed here |
+| IBRD callable capital of $296bn; a call "extremely remote" | World Bank press release, 12 April 2024 | Page |
+| No major bank has called capital; S&P counts only the highest-rated members | Humphrey et al. 2024 (ODI) | Extracts; **first names of two authors not confirmed** |
 
 ## Assumptions, not evidence
 
-Correlations between and within countries; 3 percent crisis rate; currency crash process; the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. They are marked STYLIZED in `2.Source/risk_engine.py` or listed in the note's parameter table.
+Correlations between and within countries; 3 percent crisis rate; currency crash process; the value of standing for a new fund; the 2 percent first loss, 75 percent pledged receipts and $25 million national accounts; the limits in the political feasibility screen. In Section 9, returns on bonds, world equity and clean power, their spread, and the five years to recovery. They are marked STYLIZED in the code or listed in the note's parameter table.
 
 ## Checks on the code
 
-Eight tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and check that losses are conserved and fees add up.
+Eleven tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.

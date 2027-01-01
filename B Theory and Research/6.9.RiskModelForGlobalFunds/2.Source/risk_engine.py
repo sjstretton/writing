@@ -96,6 +96,7 @@ def scenarios(w):
     c = {k: ppf(w.vec("p"+k)) for k in "USX"}
     short = np.zeros((S, T, N), np.float32); inS = np.zeros((S, T, N), bool)
     run = np.zeros((S, T, N), np.int8); udraw = np.zeros((S, T, N), np.float32); fx = np.zeros((S, T, N), np.float32)
+    G = np.zeros((S, T), np.float32); hit = np.zeros((S, T, N), bool)   # global factor; crisis starts or currency crashes
     left = np.zeros((S, N), int); stuck = np.zeros((S, N), bool); rn = np.zeros((S, N), int)
     u = np.ones((S, N)); f = np.zeros((S, N))
     for t in range(T):
@@ -106,13 +107,14 @@ def scenarios(w):
         X = z["X"] < c["X"]
         start = (z["S"] < c["S"]) & (left == 0)
         U = z["U"]-(w.shift*X if w.dollar else 0) < c["U"]
+        G[:, t] = g[:, 0]; hit[:, t] = start | X
         left = np.where(start, w.Dc, left); cr = left > 0
         u = np.where(start, new_u, u); stuck = np.where(start, U, stuck & cr)
         arr = U | stuck; rn = np.where(arr, rn+1, 0)
         short[:, t] = arr*np.where(cr, 1-w.recUc, 1-w.recU); inS[:, t] = cr; run[:, t] = np.minimum(rn, 100); udraw[:, t] = u
         f = np.where(X, np.maximum(f*w.xkeep, w.xloss), f*w.xkeep); fx[:, t] = f
         left = np.maximum(left-1, 0)
-    return dict(w=w, short=short, inS=inS, run=run, u=udraw, fx=fx, df=(1+DISC)**-np.arange(1, T+1))
+    return dict(w=w, short=short, inS=inS, run=run, u=udraw, fx=fx, G=G, hit=hit, df=(1+DISC)**-np.arange(1, T+1))
 
 
 def contract_payment(mech=None):
@@ -152,7 +154,7 @@ def settle(d, m, gw=1.0):
     out = dict(mech=m, A=A, el=path[:, -1].mean()/ann, K=K, cash=np.quantile(cash.sum(2).max(1), .995),
                host=(host.sum(2)*df).sum(1).mean()/ann, host_peak=np.quantile(host, .995),
                inv_el=(inv.sum(2)*df).sum(1).mean()/ann, h=h, tariff=tariff, pvA=pvA, ann=ann,
-               by_country=(g_loss*df[None, :, None]).sum(1), path=path,
+               by_country=(g_loss*df[None, :, None]).sum(1), path=path, loss_y=lg, cash_y=cash.sum(2),
                anycall=(cash.sum((1, 2)) > 0).mean(), short=(short.sum(2)*df).sum(1).mean()/ann,
                claim=call[call > 0].mean() if (call > 0).any() else 0.0)
     for x in (.995,): out["host_year"] = np.quantile(host.max(1), x)     # worst year, one country

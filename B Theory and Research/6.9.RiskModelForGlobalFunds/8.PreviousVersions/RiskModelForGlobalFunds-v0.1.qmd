@@ -1,0 +1,340 @@
+---
+# MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
+# Note 6.9, new research awaiting review in B Theory and Research. Joins 6.ModularUpgrades once reviewed.
+# Every model number: 2.Source/run.py -> 2.Source/results.csv. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+title: "Price the Promise"
+subtitle: "A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries"
+short-title: "Price the Promise"
+series: "Theory and Research Note No. 6.9"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Development banks and climate funds increasingly promise to pay if someone else does not. Comparing those promises needs one model that treats a World Bank guarantee, a stand-alone fund, a payment intermediary and a securitized pool as versions of the same contract. This note sets out such a model. Utility arrears, government debt crises and currency crashes are drawn together from linked distributions; each mechanism is a short list of numbers saying who pays, in what order and with what claim on the host government; and the output is expected loss, capital, cash, tariff and net value. In a stylized program of 10 gigawatts of solar in ten countries, a World Bank guarantee needs about \$26 million of capital on its loss record, and a fund treated as an ordinary creditor needs about \$440 million for the same promise. Where the host government already stands behind its utility, a new fund adds value only if governments treat it at least 37 percent as well as they treat a development bank. A flat fee drives safe countries out of a global fund; a fee based on each country's share of the tail does not. The model passes tariffs and host payments to a political feasibility screen, and takes back arrears and political turnover. The two compete: if the new plants displace existing coal and oil generators, the politically feasible carbon tax falls from \$35 to \$17 a tonne.
+keywords: [guarantees, global funds, credit risk, preferred creditor status, risk allocation, political feasibility]
+jel: [C63, F34, G22, G32, H63, Q48]
+bibliography: RiskModelForGlobalFunds.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: true
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  sec-prefix: Section
+  eq-prefix: equation
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 6.9, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only. Its results are simulations of a stylized program, not forecasts or estimates for any country.*
+
+# Executive summary {.unnumbered}
+
+**A guarantee, a global fund and a payment intermediary are the same contract with different settings.** Each promises to pay when someone else does not. They differ in who pays first, for how long, and what the guarantor can claim afterward. This note puts them in one model, so that a finance ministry or development bank can compare them on the same risks and the same scale.
+
+**The claim on the host government is worth more than the money in the fund.** The test program is 10 gigawatts of solar in ten countries, with three years of payment cover. A World Bank guarantee that governments honor as they honor its loans needs about \$26 million of capital. A fund that governments treat as an ordinary creditor needs about \$440 million for the same promise. A fund with no claim on the host at all needs \$1.8 billion and costs more than it saves.
+
+**What a mechanism is worth depends on what it replaces.** Where nothing stands behind the utility, most designs pass: the World Bank guarantee is worth \$108 million a year net of public cost, and the ordinary fund \$75 million. Where the host government already guarantees its utility, the first is worth \$10 million and the second loses \$23 million. A new fund then has to earn at least 37 percent of a development bank's standing to be worth creating.
+
+**Capital rules can reverse the answer.** Against an existing host guarantee, the World Bank's guarantee adds value only if the capital held is below about 6 percent of the amount covered. At 20 percent it loses \$30 million a year.
+
+**A global fund has a minimum size of capital that more members cannot remove.** Going from one country to ten cuts capital by more than half. Going from ten to forty cuts it by about a fifth, because the countries share global shocks. If extreme shocks strike together more often than the standard model allows, a ten-country fund needs about a fifth more.
+
+**Flat fees break a global fund and risk-based fees hold it together.** With one fee for all, 54 possible groups of countries would do better on their own. With each country charged its share of the fund's worst losses, none would.
+
+**Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
+
+# What exists and what this note adds {#sec-adds}
+
+Seven earlier pieces in this series contain parts of a risk model, and @tbl-existing lists them. Each was built for one mechanism. They share parameters, such as the development banks' loss record, but not a structure, so their results cannot be set side by side.
+
+| Piece | What it models | What this note takes from it |
+|:------------------------------|:-----------------------------------------|:------------------------------------|
+| 3.1 Payment intermediary [@StrettonWP31] | Arrears, the premium investors charge, layers of backing | Arrears rate, recovery, price of risk |
+| 3.2 Asset classes [@StrettonWP32] | Losses on pooled plants, tranches | Tranche rule |
+| 4.1 Guarantee capacity [@StrettonWP41] | Value and cost of guarantees as a reward | Loss cases, value of a spread |
+| 4.2 Climate Investment Trust [@StrettonWP42] | Buffer of a fund, one global factor | Buffer definition; used as a check |
+| 3.5 Derisking framework [@StrettonN35] | Three linked risks; value of the lending relationship | The risk process and the standing formula |
+| 6.5 Macro-fiscal tool [@StrettonWP65] | Carbon pricing under three political limits | The feasibility screen |
+| 6.6 Global Incentives Model [@StrettonWP66] | Plan for policies, finance and government choice | The place this model plugs in |
+
+: Existing models in the series and what is reused. {#tbl-existing}
+
+**This note adds four things.** It makes the mechanism an input. It adds the mathematics a *global* fund needs: how far pooling works, what happens when shocks cluster, and how to share the cost among unlike countries. It derives the standing a new fund can earn for itself. And it connects the risk model to the political feasibility screen in both directions.
+
+# The model in outline {#sec-outline}
+
+The model separates what goes wrong from who pays for it. The first step draws arrears, debt crises and currency crashes for every country and year. The second runs each mechanism over the same draws. Differences between mechanisms are therefore differences in design and not in luck. @fig-link shows how the results pass to the feasibility model and back.
+
+![How the risk model and the feasibility model connect. F1 to F4 are the political limits in @sec-feas; v measures how well governments treat a creditor (@sec-standing).](2.Source/figures/fig1-link.png){#fig-link width=88%}
+
+# What goes wrong {#sec-risks}
+
+Three events can strike a country in a year: its utility stops paying (*U*), its government enters a debt crisis (*S*), and its currency crashes (*X*). Each happens when a hidden variable falls below a threshold. For event $k$ in country $i$ and year $t$,
+
+$$Z_{k,i,t} = a_k\,G_t + b_k\,C_{i,t} + \sqrt{1-a_k^2-b_k^2}\;\varepsilon_{k,i,t}, \quad \text{ with the event if } Z_{k,i,t} < \Phi^{-1}(p_{k,i})$$ {#eq-factor}
+
+where $G$ is a global factor such as world interest rates, $C$ a country factor, $\varepsilon$ noise, all standard normal, and $p$ the yearly chance of the event. Two events in one country have correlation $a_ja_k+b_jb_k$. The same event in two countries has correlation $a_k^2$. This is the structure of standard credit portfolio models [@Vasicek2002; @Gordy2003], with a second factor for the country.
+
+**Crises last, and crashes feed arrears.** A debt crisis lasts three years, and a utility in arrears when it starts stays in arrears. The utility later repays 60 percent of what it withholds, or 30 percent in a crisis. If the contract is in dollars, a crash raises the utility's distress by one standard deviation. With contract payments $A_i$, the shortfall left for others to cover is $D_{i,t} = A_i\,s_{i,t}$, where $s_{i,t}$ is the share of the year's payment that the utility never makes.
+
+**Shocks may cluster in the extremes.** In @eq-factor very bad years for all countries at once are rare by construction. To test this I multiply every $Z$ in a year by a common random scale, which gives a *t* copula. It keeps each event's own chance and makes joint extremes more likely [@DemartaMcNeil2005].
+
+**Proposition 1 (two failures).** *A guarantee backed by a host government is called only if the utility and the government fail together. The chance of that is*
+
+$$\pi = \Phi_2\!\left(\Phi^{-1}(p_U),\,\Phi^{-1}(p_S);\,\rho_{US}\right)$$ {#eq-double}
+
+*which exceeds $p_Up_S$ whenever $\rho_{US}>0$ and rises with $\rho_{US}$.* With the chances used here, 13 percent and 3 percent, and a correlation of 0.50, the chance that both strike in a given year is 1.5 percent. If they were independent it would be 0.4 percent. Ignoring the link underprices the guarantee nearly fourfold in the year a crisis begins.
+
+# Who pays {#sec-pays}
+
+A mechanism is a list of settings. They are: whether the host government backs its utility; the years of arrears covered, $c$; the standing of the guarantor, $v$; the share of pool losses a fund takes first, $f$; the share of claims met from receipts held abroad, $\lambda$; any balance the host has pledged, $B$; the currency of the contract; and the cost of capital before payment risk, $r_0$. Losses then run down a fixed order.
+
+1. The utility repays what it can. The shortfall $D$ remains.
+2. In the first $c$ years of an episode, the guarantor pays investors. Outside a debt crisis, the host repays the guarantor.
+3. In a crisis, the host fails to repay with chance $q(v)(1-\lambda)$, and the guarantor finally loses a share $\ell(v)$ of the claim, after any pledged balance.
+4. Beyond the cover, investors claim on the host as ordinary creditors and lose 37 percent in a crisis, the average in past restructurings [@CrucesTrebesch2013].
+
+So the guarantor's final loss from country $i$ in year $t$ is
+
+$$\Lambda_{i,t} = \ell(v)\,D_{i,t}\,\mathbf{1}\{\text{covered}\}\,\mathbf{1}\{\text{crisis}\}\,\mathbf{1}\{\text{host does not repay}\}$$ {#eq-loss}
+
+and if a fund takes the first loss on a pool of contract value $W$, its cumulative loss is $\text{min}(\sum\Lambda^{inv},\, fW)$, where $\Lambda^{inv}$ is what investors would have lost. Every dollar of shortfall ends with the host, the guarantor or the investors, and the code checks that the three add up.
+
+@tbl-encode shows the settings for the main mechanisms. Anything that can be written as a row can be compared.
+
+| Mechanism | Host backs utility | Cover, years | Standing $v$ | Other settings |
+|:-------------------------------|:---------|:---------|:---------------|:-------------------------------|
+| World Bank (IBRD) guarantee | Yes | 1–3 | 1 | Indemnity from the host |
+| Stand-alone global fund | Yes | 3 | 0 or earned | Capital paid in by donors |
+| Fund with no indemnity | No | 3 | 0 | Claim on the utility only |
+| Payment intermediary | Yes | 1–3 | As guarantor | Pools all countries' contracts |
+| First loss under pooled notes | Yes | 0 | 0 | $f$ = 2 percent of contract value |
+| Two-stage finance | Yes | Any | Any | Lower $r_0$ after plants run |
+| Future-flow securitization | Yes | 3 | 0 | $\lambda$ = 0.75 |
+| Trust with national accounts | Yes | 3 | 0 | $B$ = \$25 million per country |
+| Currency pool or swap line | Yes | 1–3 | Any | Pool bears currency crashes |
+| Development bank loan | Yes | – | 1 | State owns plant and owes the bank |
+
+: Mechanisms as settings of one model. Values in the last column are those used in @sec-results where the mechanism is run. {#tbl-encode}
+
+# Standing: why some guarantors are repaid {#sec-standing}
+
+Note 3.5 derives the chance of repayment from what the host would lose. A government in crisis owes a claim $C$. Not paying is worth $mC$, where $m$ is how much it values cash today. Paying preserves a relationship worth $V$. It pays if $V \ge mC$. If $m$ varies across crises with an exponential distribution, the chance of non-payment is
+
+$$q(v) = q_0^{\,v}, \quad \text{ where } \quad v = \frac{V/C}{V_0/C_0}$$ {#eq-standing}
+
+where $q_0$ and $V_0/C_0$ belong to the development bank benchmark [@StrettonN35]. The loss on an unpaid claim runs from 37 percent at $v=0$ to 4.9 percent at $v=1$, on a log scale. The benchmark comes from the development banks' record of a 0.77 percent yearly default rate and 95.1 percent recovery on loans to governments [@GEMs2025]. If crises start in 3 percent of years, which is an assumption, then $q_0 = 0.26$.
+
+**A new fund can earn standing, but only from what it alone provides.** Suppose the fund saves the host $s$ a year compared with its next-best option. The host loses that if it defaults on the fund.
+
+**Proposition 2 (earned standing).** *Let the host discount at rate $r$, and let political turnover end the relationship at rate $\chi$ a year. A fund with no closing date earns*
+
+$$v = \frac{s\,/\,[(r+\chi)\,C]}{V_0/C_0}$$ {#eq-own}
+
+*so $v$ falls to zero as the host's next-best option approaches what the fund offers.* The benchmark is a 3-point interest saving kept for good, against one year's payment on a ten-year loan at 5 percent. At a 10 percent discount rate $V_0/C_0$ is 2.3.
+
+In the test program the result turns on the fallback. If the utility would otherwise have no backing, the fund saves each country \$19 million a year and earns $v=1.3$, more than the benchmark. If the host could instead use its own guarantee, the fund saves it \$2 million a year, $v$ is 0.17, and the host would fail to pay in 80 percent of crises. Borrowed standing, from a World Bank indemnity or a clause that links default on the fund to other lending, is then the only route.
+
+**Political turnover weakens any guarantor.** If each year there is a 5 percent chance that a new government no longer values the relationship, the World Bank's own chance of non-payment in a crisis rises from 26 to 40 percent and its expected loss triples, from \$0.4 million to \$1.2 million a year.
+
+**The strongest objection is that reputation alone cannot support repayment.** @BulowRogoff1989 show that a country able to save abroad on fair terms would rather default and save, unless creditors have direct sanctions. The model does not escape that argument; it uses it. Standing here comes from a stream of benefits that stops, which is a sanction, and it vanishes when the country can get the same benefits elsewhere. What the model takes from data is only the level of the benchmark.
+
+# Price, capital and value {#sec-value}
+
+Investors charge for the losses that reach them, and the public side pays for the rest. The tariff that lets a plant break even is
+
+$$P = \frac{P_0(r_0)}{1-h}, \quad \text{ with } \quad h = \mu\,\frac{\mathrm{E}[\text{present value of investors' losses}]}{\text{present value of contract payments}}$$ {#eq-tariff}
+
+where $P_0$ is the cost of power at cost of capital $r_0$ with no payment risk, and $\mu=2$ is the price of risk in paper 3.1: investors charge twice the expected loss.
+
+**Capital is the loss that is exceeded once in 200 contracts.** With $\Lambda$ summed over countries and discounted over 20 years, capital $K$ is its 99.5th percentile. Cash is counted separately, as the worst year of payments before recovery at the same confidence, because a credit line can supply it.
+
+**A mechanism is worth what it saves, less what it costs the public.** Against a reference case,
+
+$$\Delta = (P_{ref}-P)\,Q - \Delta H - \text{EL} - \kappa K$$ {#eq-value}
+
+where $Q$ is power sold, $\Delta H$ the change in what the host pays, $\text{EL}$ the guarantor's expected loss and $\kappa = 8$ percent a year the charge for tying up capital. The measure counts public money and power bills. It leaves out emissions, which are the same for every mechanism here because the plants are the same.
+
+# Results: the same program through seven designs {#sec-results}
+
+Every design except one is worth having where nothing backs the utility, and only the World Bank guarantee is where the host already does. The program invests \$8 billion and pays generators \$869 million a year at the risk-free tariff. Utilities fall short by \$77 million a year. @tbl-results and @fig-value give the results.
+
+| Design | Expected loss | Capital | Cash, worst year | Plant per \$1 capital | Value, no backing | Value, host backs |
+|:------------------------------|---------:|--------:|--------:|---------:|---------:|--------:|
+| World Bank, 3 years | 0.4 | 26 | 183 | 312 | 108 | 10 |
+| World Bank, 1 year | 0.1 | 9 | 122 | 866 | 102 | 4 |
+| Fund with future-flow account | 2.8 | 191 | 183 | 42 | 95 | −3 |
+| Fund, first loss under notes | 11.0 | 236 | 113 | 34 | 91 | −7 |
+| Fund with pledged accounts | 6.9 | 302 | 365 | 26 | 86 | −12 |
+| Fund, ordinary creditor | 11.4 | 442 | 365 | 18 | 75 | −23 |
+| Fund, no host indemnity | 74.7 | 1,826 | 409 | 4 | −38 | −136 |
+
+: Seven designs for the same 10 gigawatts (simulated). Amounts are in \$ million; expected loss and value are per year. The last two columns give net value where nothing backs the utility and where the host already guarantees it. Capital has a simulation error of about \$5 million for the funds. {#tbl-results}
+
+![Net value a year, \$ million, by starting point (simulated).](2.Source/figures/fig3-value.png){#fig-value width=95%}
+
+**The host's guarantee does most of the work.** Without any backing, solar power costs 6.0 US cents a unit. The host's promise brings it to 5.1 cents, and a World Bank guarantee on top brings it to 5.0. The host's guarantee alone is worth \$98 million a year net. A mechanism that claims the full saving where a sovereign guarantee already exists is counting someone else's work.
+
+**Three features move a fund toward a development bank.** In order of value here they are a future-flow account that captures receipts before the government controls them, a first-loss position in place of full cover, and balances that the host pledges. None alone covers its cost against a host guarantee in the central case. The model does not charge the host for receipts or balances it ties up, so the results for the first and third are upper bounds.
+
+**The ranking is steadier than the numbers.** I varied the price of risk from 1.5 to 3 and the capital charge from 2 to 12 percent, nine combinations in all. Against a host guarantee, the World Bank guarantee adds value in all nine and the fund with no indemnity in none. The ordinary fund adds value only when capital costs 2 percent a year and the price of risk is 2 or more. Donors who count their capital as nearly free will therefore reach a different verdict, and should say so.
+
+**The capital rule matters as much as the risk.** On its loss record the World Bank guarantee needs \$26 million. Counting 20 percent of the full amount covered, close to the Bank's minimum ratio of equity to loans of 18 percent [@WorldBank2024Equity], it would need \$522 million, and its value against a host guarantee falls from +\$10 million to −\$30 million a year. Break-even is 5.8 percent of the amount covered. Economic capital is a lower bound, because it assumes that the record continues.
+
+**Country type changes the size and not the order.** I ran ten countries of each of three types against a host guarantee. The World Bank guarantee is worth \$3 million a year among sound countries, \$12 million where utilities are weak and \$21 million where debt crises are frequent. The ordinary fund loses \$15 to \$27 million in all three. The future-flow account becomes worthwhile in the crisis-prone group, at \$3 million.
+
+**A loan is not comparable on this scale.** If the World Bank lends the capital at a real 3.9 percent, power costs 3.6 cents. Most of that gain, \$243 million a year, comes from the lower interest rate and not from payment risk. The state then owns the plants, adds \$8 billion to public debt and bears construction and operating risk. Whether the lower rate is a real saving or an unpriced risk is a separate question that the model leaves open.
+
+**Currency risk needs its own pool and far more capital.** If contracts are in local currency, a pool that bears the crashes expects to lose \$49 million a year and needs about \$710 million beyond that, or \$870 million if shocks cluster. Under dollar contracts the utilities carry this same loss. The gain from moving it is the \$12 million a year that hosts save because utilities pay more reliably, plus whatever the pool can diversify.
+
+# What a global fund needs {#sec-fund}
+
+## Pooling has a floor {#sec-pooling}
+
+**Proposition 3 (limit of pooling).** *Let $N$ like countries share a fixed total exposure. As $N$ grows, the share of countries in double failure tends to a function of the global factor alone,*
+
+$$\pi(G) = \int \Phi\!\left(\frac{\Phi^{-1}(p_U)-a_UG-b_Ux}{\sqrt{1-a_U^2-b_U^2}}\right)\Phi\!\left(\frac{\Phi^{-1}(p_S)-a_SG-b_Sx}{\sqrt{1-a_S^2-b_S^2}}\right)\phi(x)\,dx$$ {#eq-pool}
+
+*so capital tends to a positive limit unless $a_U=a_S=0$.* Expected loss does not change with $N$. Only the surprise does, and only the part that belongs to single countries.
+
+@fig-capital shows the limit at work for the ordinary fund. Capital falls from about \$1,030 million with one country to \$440 million with ten and \$350 million with forty. With clustered shocks the last two are about \$540 million and \$470 million. A fund gains more from members whose crises have different causes than from more members.
+
+![Capital of an ordinary fund for the same 10 gigawatts, by number of countries (simulated).](2.Source/figures/fig2-capital.png){#fig-capital width=78%}
+
+**The assumed correlations more than double the fund's capital.** With all correlations set to zero the fund needs \$197 million; at the assumed values, \$442 million; at 1.4 times those values, \$559 million.
+
+## Fees stretch capital {#sec-fees}
+
+A fee equal to expected loss cuts the fund's capital by a third, from \$442 million to \$301 million, because it builds a reserve in the years before losses arrive. At one and a half times expected loss, capital is \$240 million. Seen the other way, a fund that opens with \$200 million runs out in 28 percent of cases without a fee, and in 4 percent with a fee equal to expected loss.
+
+## Sharing the cost so that members stay {#sec-sharing}
+
+A global fund pools unlike countries, and the safe ones can leave. Measure the fund's risk by expected shortfall: the average loss $L$ in the worst 1 percent of cases. Charge each country its own expected loss plus the capital charge on its average loss *in those same cases*,
+
+$$\text{fee}_i = \text{EL}_i + \kappa\,\mathrm{E}\!\left[L_i \text{ given } L \ge \text{VaR}_{99\%}(L)\right]$$ {#eq-fee}
+
+**Proposition 4 (stable fees).** *Fees set by @eq-fee add up to the fund's full cost, and no group of countries can cover itself more cheaply alone, if it faces the same risks and the same capital charge.* This is the known result that allocation by the gradient of a coherent risk measure is fair in the sense of cooperative games [@Denault2001; @Artzner1999].
+
+The test is a fund of ten countries whose chance of a debt crisis runs from 1 to 5 percent a year, with arrears of 6 or 13 percent. Risk-based fees run from \$1.9 million to \$6.5 million a year per gigawatt. The flat fee that raises the same total is \$4.3 million. I checked all 1,022 possible groups. Under the flat fee, 54 would pay less alone. The four safest countries pay \$17.0 million together, against \$16.0 million on their own; under risk-based fees they pay \$11.1 million. When they leave, the average risk of those who remain goes up, and so must the flat fee.
+
+**A donor who wants to help riskier countries should pay for it openly.** A subsidy to high-risk members on top of risk-based fees keeps the fund whole. The same subsidy hidden in a flat fee is paid by other developing countries until they leave. With World Bank standing the problem nearly disappears: the fees are small and pooling gains are large relative to differences between members.
+
+# The link to political feasibility {#sec-feas}
+
+Paper 6.5 screens carbon prices against three political limits, and this model adds a fourth. The screen asks for the largest cut in power sector emissions that keeps each measure below its limit [@StrettonWP65]:
+
+- **F1**, the yearly rise in the household tariff (limit 10 percent);
+- **F2**, the loss to the poorest 40 percent (0.5 percent of their spending);
+- **F3**, the net loss to coal and oil generators (15 percent of revenue);
+- **F4**, new here, the host's worst-year payment under its guarantee (0.25 percent of GDP).
+
+The limits are placeholders. They show how the system behaves and do not say where the limits lie in any country.
+
+## From feasibility to risk: tariffs below cost cause arrears {#sec-arrears}
+
+A utility that cannot charge its costs cannot pay its bills. In 39 Sub-Saharan African countries, only two had financially viable electricity sectors, and even with efficient operation the median country needed tariffs 24 percent higher [@Trimble2016]. Let $g$ be the share of cost not recovered, which depends on the tariff that politics allows. I set
+
+$$p_U(g) = \Phi\!\left(\Phi^{-1}(p_U^0) + \beta\,(g-g_0)\right)$$ {#eq-arrears}
+
+with $g_0 = 19$ percent, from that median, and $\beta = 2.7$, chosen so that full cost recovery would cut arrears from 13 to 5 percent of years. The value of $\beta$ is an assumption and the most useful thing to estimate.
+
+## From risk to feasibility: tariff relief and host payments {#sec-relief}
+
+A mechanism returns two things to the screen. It lowers the cost of power, which relaxes F1 and F2. It sets the host's worst-year payment, which enters F4. In a power system of 10 terawatt-hours, moving from no backing to a World Bank guarantee lowers the average cost by \$1.9 a megawatt-hour, enough to offset a carbon tax of about \$5 a tonne. On F4, a host with GDP of \$50 billion reaches its limit at about 2 gigawatts of guaranteed contracts.
+
+## The two together {#sec-joint}
+
+**Proposition 5 (joint solution).** *Arrears raise the tariff through @eq-tariff, the tariff widens the gap, and the gap raises arrears through @eq-arrears. This loop always has a solution. The solution is unique if the loop's slope is below one everywhere.* At the central values the slope is 0.04. It reaches 0.24 if solar supplies 90 percent of power. Starting from arrears of 3 or 35 percent, the loop settles at the same point. So the two models can be run in turn, and three or four rounds are enough.
+
+**Proposition 6 (shared room).** *Let new plants take a share $\delta$ of sales from existing coal and oil generators. If F3 binds, the highest feasible carbon tax falls by*
+
+$$\frac{d\tau}{d\delta} = -\frac{p_w-c_f}{e_{hi}\,(1-\varphi)}$$ {#eq-room}
+
+*where $p_w$ is the wholesale price, $c_f$ the running cost of the plants displaced, $e_{hi}$ their emissions per unit and $\varphi$ the share of a carbon cost they can pass on.* Cheap finance for clean power and a carbon price both take money from the same people. @tbl-joint shows the size of the effect.
+
+| What the new plants do | F3 used, of 15 points | Best carbon tax, \$ per tonne | Emissions cut by the tax |
+|:-------------------------|-------------:|-------------:|-------------:|
+| Meet growing demand | 0 | 35 | 25% |
+| Half displace coal and oil | 3.9 | 26 | 20% |
+| All displace coal and oil | 7.8 | 17 | 15% |
+
+: The feasible carbon tax depends on whom the new plants displace (simulated, with a World Bank guarantee). F3 used is the share taken by the plants alone. The emissions cut is in existing power plants. {#tbl-joint}
+
+**Cheaper finance buys room for a carbon price only where households are the constraint.** In the central case generators are, so tariff relief does nothing for the tax. If the public will accept only a 2 percent rise a year, relief lifts the feasible tax from \$25 to \$30. The order of policy follows from which limit binds. Where F1 binds, derisk first. Where F3 binds, add clean plants to meet growth, or compensate the generators.
+
+**A tariff rise does more for the climate as a carbon price than as protection for the guarantor.** Suppose politics allows one 10 percent rise. Spent on cost recovery, it lowers arrears from 13 to 9 percent and saves the ten hosts \$16 million a year. Spent on a carbon tax of \$27 a tonne, it cuts existing power emissions by 21 percent, about 1.3 million tonnes a year in each country, and barely changes arrears. Cost recovery has other benefits that the model does not count, such as money for maintenance.
+
+# Using the model to compare policies {#sec-use}
+
+The comparison takes six steps.
+
+1. **Set the countries.** Arrears, chance of a debt crisis, chance of a currency crash and correlations.
+2. **Name the starting point.** Does the host already guarantee its utility? The answer changes the sign of several results.
+3. **Write each mechanism as a row** of @tbl-encode.
+4. **Run all mechanisms on the same draws,** and record expected loss, capital, cash, tariff and net value.
+5. **Pass tariff and host payments to the feasibility screen,** update arrears, and repeat until nothing changes.
+6. **Reject what breaks a limit, then rank** the rest by net value, and by net value per dollar of capital if capital is scarce.
+
+Within the Global Incentives Model the risk model supplies three things. The haircut $h$ gives the payment-risk premium in its cost-of-capital equation. Expected loss plus $\kappa K$ gives the donor cost of each finance instrument. Crisis and turnover rates give the discount that a government applies to future rewards, which decides when it acts.
+
+**Four rules for design follow from the results.** Attach a fund to an institution that governments want to keep borrowing from, or check that it can earn a $v$ of about 0.4. Require the host's indemnity. Charge risk-based fees, and pay any subsidy separately. State the starting point and the capital rule next to every claim of value.
+
+# Limits {#sec-limits}
+
+**The correlations, crisis rate and crash process are assumptions.** They come from note 3.5 and are not estimates. The ranking of designs survives the tests in @sec-results, and the dollar amounts would change with better data. The numbers most worth estimating are the standing of each guarantor, the correlations, $\beta$, and the political limits.
+
+**The model leaves out some risks.** Construction delay, output risk and the chance that the plants would have been built anyway are treated in note 3.5. Here I assume that the guarantee does not make utilities or governments less careful. If it does, arrears rise, and so do the host's payments and the guarantor's loss. The model also assumes that the fund itself always pays. A fund whose capital is set at the 99.5th percentile fails once in 200 contracts, and investors would charge something for that.
+
+**The feasibility screen is narrow.** It covers the power sector, in one period, with fixed limits. Elections, trust and the quality of institutions enter only through the turnover rate $\chi$.
+
+**The next step is one real country pair.** Two countries with different causes of crisis, actual arrears data and a proposed fund would test the pooling, fee and standing results at once.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Appendix A. Proofs {.unnumbered}
+
+**Proposition 1.** The joint chance follows from the definition of the two thresholds. The bivariate normal distribution function has $\partial\Phi_2/\partial\rho = \phi_2 > 0$, where $\phi_2$ is the joint density, and equals $p_Up_S$ at $\rho=0$.
+
+**Proposition 2.** The host loses $s$ a year while the relationship lasts. Discounting at $r$ with turnover at rate $\chi$ gives $V = s/(r+\chi)$ in continuous time. Substituting in @eq-standing gives @eq-own. As the next-best option approaches the fund's offer, $s \to 0$ and $v \to 0$. For a fund with $n$ years left, replace $1/(r+\chi)$ with the $n$-year annuity factor.
+
+**Proposition 3.** Given $G$, countries are independent and alike, so the share of them in double failure tends to its conditional mean $\pi(G)$ by the law of large numbers. Given $G$ and the country factor $x$, the two events are independent, which gives the product in @eq-pool. If $a_U$ or $a_S$ is not zero, $\pi(G)$ varies with $G$ and its upper percentiles exceed its mean. Over several years the same argument applies given the whole path of $G$.
+
+**Proposition 4.** The fees add up because $\sum_i \mathrm{E}[L_i \text{ given } \text{tail}] = \mathrm{E}[L \text{ given } \text{tail}]$. For any group $M$ with loss $L_M$, expected shortfall is the largest average of $L_M$ over all sets of cases with probability 1 percent. The fund's own worst 1 percent is one such set, so $\text{ES}(L_M) \ge \sum_{i\in M}\mathrm{E}[L_i \text{ given } \text{tail}]$. Adding expected losses, which are the same alone or together, gives the result.
+
+**Proposition 5.** Let $T(p)$ be the arrears rate that results when investors price for arrears $p$. $T$ is continuous and maps the interval from 0 to 1 into itself, so $T(p)=p$ has a solution by the intermediate value theorem. If its slope is below one everywhere, $T(p)-p$ is strictly decreasing and has one zero.
+
+**Proposition 6.** F3 is $[\tau e_{hi}(1-\varphi) + \delta(p_w-c_f)]/p_w$ with no feebate. Hold it at its limit and differentiate.
+
+# Appendix B. Parameters {.unnumbered}
+
+| Parameter | Value | Source |
+|:---------------------------------|:---------------------------|:------------------------------|
+| Plant: capital cost, output, life | \$800/kW, 20%, 25 years | Papers 3.1, 3.2; stylized |
+| Cost of capital without payment risk, $r_0$ | 8% real | Paper 3.1 |
+| Chance of arrears, $p_U$ | 13% of years | Paper 3.1; stylized |
+| Chance a debt crisis starts, $p_S$; length | 3% a year; 3 years | Note 3.5; assumption |
+| Chance of a currency crash, $p_X$ | 6% a year | Note 3.5; assumption |
+| Dollar value lost in a crash | 32%; three-quarters remains a year later | @Na2018 for the first; assumption |
+| Recovery from the utility: normal, crisis | 60%, 30% | Paper 3.1; assumption |
+| Loadings $(a,b)$: utility, government, currency | (0.25, 0.60), (0.45, 0.65), (0.55, 0.55) | Note 3.5; assumption |
+| Development bank default rate and loss | 0.77% a year; 4.9% | @GEMs2025 |
+| Loss of an ordinary creditor | 37% | @CrucesTrebesch2013 |
+| Price of risk, $\mu$; capital charge, $\kappa$ | 2; 8% a year | Paper 3.1; note 3.5 |
+| Discount rate: losses; host | 4%; 10% real | Note 3.5; assumption |
+| Degrees of freedom of the *t* copula | 4 | Assumption |
+| Power system: sales, average cost, GDP | 10 TWh, \$120/MWh, \$50 billion | Assumption |
+| Running cost of displaced plants, $c_f$ | \$50/MWh | Assumption |
+| Carbon price response, pass-through, wholesale price | As in paper 6.5, Table 4 | Paper 6.5; stylized |
+
+: Parameters and where they come from. {#tbl-params}
+
+# Appendix C. Code and checks {.unnumbered}
+
+The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. A new mechanism is one line.
+
+Eight automated checks pass. The model reproduces three sets of published results in this series: the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, and that standing of 0 and 1 returns the two creditor records.

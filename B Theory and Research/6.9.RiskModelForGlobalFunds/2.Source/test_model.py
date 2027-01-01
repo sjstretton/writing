@@ -2,6 +2,7 @@
 import unittest
 from risk_engine import *
 import feasibility as F
+import float_fund as FF
 W = World(sims=20_000); D = scenarios(W)
 
 
@@ -28,6 +29,16 @@ class Checks(unittest.TestCase):
         es, al = shortfall_allocation(settle(D, Mechanism("f", cover=3, v=0))["by_country"]); self.assertAlmostEqual(al.sum()/es, 1, places=5)
     def test_standing_limits(self):
         self.assertAlmostEqual(standing(1)[0]*P_CRISIS*standing(1)[1], PD_MDB*L_MDB, places=8); self.assertEqual(standing(0), (1.0, L_ORD))
+
+    def test_invested_buffer_reproduces_paper_42(self):  # one year, half in an asset that falls 40% in the bad cases: 1.25 times
+        loss = np.zeros((100_000, 1)); loss[:1000] = 1.0; R = np.ones_like(loss); R[:1000] = 1-.5*.4
+        self.assertAlmostEqual(FF.capital_needed(loss, R)/FF.capital_needed(loss, np.ones_like(loss)), 1.25, places=6)
+    def test_capital_needed_is_exact(self):            # roll the fund forward from that capital: it fails in 0.5% of cases
+        lo = settle(D, Mechanism("f", cover=3, v=0))["loss_y"]; R = FF.returns(D, "clean power, insured countries"); self.assertAlmostEqual(R.mean(), 1.10, places=6)
+        self.assertAlmostEqual(FF.roll(FF.capital_needed(lo, R, 20.), lo, R, 20.)[1].mean(), .005, delta=.0001)
+    def test_cash_and_shares_agree_with_bonds(self):   # shares that behave like bonds replace cash one for one
+        lo = settle(D, Mechanism("f", cover=3, v=0))["loss_y"]; B = FF.returns(D, "bonds"); K = FF.capital_needed(lo, B)
+        self.assertAlmostEqual((~FF.survives(lo, K/2, K/2*1.0001, np.cumprod(B, 1), FF.BOND)).mean(), .005, delta=.0002)
 
 
 if __name__ == "__main__": unittest.main()

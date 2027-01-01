@@ -1,18 +1,18 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 6.9, new research awaiting review in B Theory and Research. Joins 6.ModularUpgrades once reviewed.
-# Every model number: 2.Source/run.py -> 2.Source/results.csv. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Price the Promise"
 subtitle: "A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries"
 short-title: "Price the Promise"
 series: "Theory and Research Note No. 6.9"
-version: "0.1"
+version: "0.2"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
 date: "January 2027"
 abstract: |
-  Development banks and climate funds increasingly promise to pay if someone else does not. Comparing those promises needs one model that treats a World Bank guarantee, a stand-alone fund, a payment intermediary and a securitized pool as versions of the same contract. This note sets out such a model. Utility arrears, government debt crises and currency crashes are drawn together from linked distributions; each mechanism is a short list of numbers saying who pays, in what order and with what claim on the host government; and the output is expected loss, capital, cash, tariff and net value. In a stylized program of 10 gigawatts of solar in ten countries, a World Bank guarantee needs about \$26 million of capital on its loss record, and a fund treated as an ordinary creditor needs about \$440 million for the same promise. Where the host government already stands behind its utility, a new fund adds value only if governments treat it at least 37 percent as well as they treat a development bank. A flat fee drives safe countries out of a global fund; a fee based on each country's share of the tail does not. The model passes tariffs and host payments to a political feasibility screen, and takes back arrears and political turnover. The two compete: if the new plants displace existing coal and oil generators, the politically feasible carbon tax falls from \$35 to \$17 a tonne.
+  Development banks and climate funds increasingly promise to pay if someone else does not. Comparing those promises needs one model that treats a World Bank guarantee, a stand-alone fund, a payment intermediary and a securitized pool as versions of the same contract. This note sets out such a model. Utility arrears, government debt crises and currency crashes are drawn together from linked distributions; each mechanism is a short list of numbers saying who pays, in what order and with what claim on the host government; and the output is expected loss, capital, cash, tariff and net value. In a stylized program of 10 gigawatts of solar in ten countries, a World Bank guarantee needs about \$26 million of capital on its loss record, and a fund treated as an ordinary creditor needs about \$440 million for the same promise. Where the host government already stands behind its utility, a new fund adds value only if governments treat it at least 37 percent as well as they treat a development bank. A flat fee drives safe countries out of a global fund; a fee based on each country's share of the tail does not. A fund that invests like an insurer gains little from float, because a guarantor pays claims at once and recovers later; equity stakes pledged as a buffer replace about 64 cents of cash per dollar if their returns stay in the fund. The model passes tariffs and host payments to a political feasibility screen, and takes back arrears and political turnover. The two compete: if the new plants displace existing coal and oil generators, the politically feasible carbon tax falls from \$35 to \$17 a tonne.
 keywords: [guarantees, global funds, credit risk, preferred creditor status, risk allocation, political feasibility]
 jel: [C63, F34, G22, G32, H63, Q48]
 bibliography: RiskModelForGlobalFunds.bib
@@ -43,11 +43,15 @@ format:
 
 **Flat fees break a global fund and risk-based fees hold it together.** With one fee for all, 54 possible groups of countries would do better on their own. With each country charged its share of the fund's worst losses, none would.
 
+**An insurance float does not finance a climate fund, and a strong balance sheet might.** A guarantor pays claims at once and recovers years later, so with yearly fees its float is negative. Fees paid up front give a float worth 1 percent of the plants. Such a fund can still grow, by 7 percent a year in bonds and 10 percent in clean power, from fees and returns on its own capital.
+
+**Equity can serve twice, but not at full value.** A dollar of clean power equity pledged behind guarantees replaces about 64 cents of cash if its returns stay in the fund and 22 cents if they are paid out. Callable pledges help only above a layer of cash, which must be larger the less certain the callers are to pay.
+
 **Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
 
 # What exists and what this note adds {#sec-adds}
 
-Seven earlier pieces in this series contain parts of a risk model, and @tbl-existing lists them. Each was built for one mechanism. They share parameters, such as the development banks' loss record, but not a structure, so their results cannot be set side by side.
+Eight earlier pieces in this series contain parts of a risk model, and @tbl-existing lists them. Each was built for one mechanism. They share parameters, such as the development banks' loss record, but not a structure, so their results cannot be set side by side.
 
 | Piece | What it models | What this note takes from it |
 |:------------------------------|:-----------------------------------------|:------------------------------------|
@@ -55,13 +59,16 @@ Seven earlier pieces in this series contain parts of a risk model, and @tbl-exis
 | 3.2 Asset classes [@StrettonWP32] | Losses on pooled plants, tranches | Tranche rule |
 | 4.1 Guarantee capacity [@StrettonWP41] | Value and cost of guarantees as a reward | Loss cases, value of a spread |
 | 4.2 Climate Investment Trust [@StrettonWP42] | Buffer of a fund, one global factor | Buffer definition; used as a check |
+| *Time and Chance* and an early draft [@StrettonTC; @StrettonSFG] | Insurance float and virtual capital, in words only | The two ideas modeled in @sec-invest |
 | 3.5 Derisking framework [@StrettonN35] | Three linked risks; value of the lending relationship | The risk process and the standing formula |
 | 6.5 Macro-fiscal tool [@StrettonWP65] | Carbon pricing under three political limits | The feasibility screen |
 | 6.6 Global Incentives Model [@StrettonWP66] | Plan for policies, finance and government choice | The place this model plugs in |
 
 : Existing models in the series and what is reused. {#tbl-existing}
 
-**This note adds four things.** It makes the mechanism an input. It adds the mathematics a *global* fund needs: how far pooling works, what happens when shocks cluster, and how to share the cost among unlike countries. It derives the standing a new fund can earn for itself. And it connects the risk model to the political feasibility screen in both directions.
+**This note adds five things.** It makes the mechanism an input. It adds the mathematics a *global* fund needs: how far pooling works, what happens when shocks cluster, and how to share the cost among unlike countries. It derives the standing a new fund can earn for itself. It models a fund that invests its capital and its float. And it connects the risk model to the political feasibility screen in both directions.
+
+This is the mathematical half of a pair. Note 3.5 is the applied half: it uses these results for World Bank operations and for Egypt. @sec-where says where each policy is modeled.
 
 # The model in outline {#sec-outline}
 
@@ -221,6 +228,73 @@ The test is a fund of ten countries whose chance of a debt crisis runs from 1 to
 
 **A donor who wants to help riskier countries should pay for it openly.** A subsidy to high-risk members on top of risk-based fees keeps the fund whole. The same subsidy hidden in a flat fee is paid by other developing countries until they leave. With World Bank standing the problem nearly disappears: the fees are small and pooling gains are large relative to differences between members.
 
+# Funds that invest: insurance float and virtual capital {#sec-invest}
+
+*Time and Chance* asks how to earn high returns on money that also absorbs risk, and points to Berkshire Hathaway, which combines insurance and investment [@StrettonTC, ch. 20]. An early draft in this series proposed *virtual capital*: a trust fund outside the World Bank's balance sheet, built like an insurer, whose equity stakes and callable pledges stand behind guarantees [@StrettonSFG]. Neither idea had been modeled. This section puts both through the same risks. The ten-country program and three years of cover are as before.
+
+**The fund earns the following on its assets, in real terms.** Safe bonds return 2 percent. World equity returns 5 percent with a standard deviation of 18 percent. Clean power equity returns 10 percent after losses, the figure in paper 4.2, and falls 40 percent in any country where a debt crisis starts or the currency crashes. With other risks added, a stake spread over ten countries has a standard deviation of 24 percent. These are assumptions. The fund charges a yearly fee of twice its expected loss, the price of risk in @sec-value. For an ordinary fund that is \$22.8 million a year, just under the \$23.5 million that users would save.
+
+## What float is worth {#sec-float}
+
+**Float is other people's money that an insurer holds between fee and claim.** Berkshire's stood at \$176 billion at the end of 2025, twice its level ten years earlier [@Berkshire2025]. Over the decades it cost less than Treasury bills, supplied about a third of the company's liabilities and helped it to hold about \$1.60 of assets for each dollar of its own [@Frazzini2018]. The authors trace the returns to that leverage and to buying safe, cheap, high-quality shares.
+
+**A payment guarantee with a yearly fee has negative float.** Insurers of cars or buildings collect first and pay later. A guarantor pays at once and waits for the host to repay. Count float as fees not yet earned, less claims paid and still to be recovered, and let recovery take five years. The ordinary fund then has an average float of −\$77 million, or −3.4 times its yearly fee. With World Bank standing it is −\$34 million, because the Bank recovers nearly everything but waits for it. The guarantor is lending to hosts, not borrowing from customers.
+
+**Fees paid up front make float positive but small.** One payment of \$310 million at the start, in place of 20 yearly fees, gives the ordinary fund an average float of \$87 million. That is 1 percent of the plants it supports. The accounts of a real insurer point the same way. The African Trade and Investment Development Insurance group covered \$9.2 billion in 2025 and had total liabilities of \$174 million [@ATIDI2025]. Even if all of that were float, it would be 2 percent of the amount covered.
+
+**Proposition 7 (value of float).** *Let float $F$ earn $r_A$ and let those who pay fees early discount at $r_p$. The joint gain to the fund and its customers is*
+
+$$\text{gain} = (r_A - r_p)\,F$$ {#eq-float}
+
+*so float creates value only if the fund earns more than its customers' cost of capital.* Generators pay 8 percent. World equity at 5 percent loses \$2.6 million a year on \$87 million of float. Clean power at 10 percent gains \$1.7 million, before counting its risk. Berkshire's customers do not ask for interest on a premium paid a few months early. Builders of solar plants, who borrow the fee for 20 years, do.
+
+## How much capital an investing fund needs {#sec-investing}
+
+**Proposition 8 (capital of an investing fund).** *Let a fund open with $A$, earn gross return $R_t$, take fees $\pi$ and pay final losses $\Lambda_t$. It never runs out if and only if*
+
+$$A \ge \max_{t}\;\sum_{s\le t}\frac{\Lambda_s-\pi}{R_1R_2\cdots R_s}$$ {#eq-invest}
+
+*so required capital is a percentile of this sum.* Losses are discounted at what the fund itself earned on the way. A high average return lowers the sum, and a fall in value just before a large claim raises it. With one period and a share $k$ of value lost in the bad cases, the capital is $1/(1-k)$ times the capital held in cash, which is the rule in paper 4.2.
+
+@tbl-invest shows the result. A fund that holds only bonds needs \$216 million once it charges fees. Holding clean power in the countries it insures takes that to \$405 million. Over the three worst years for claims, such a stake loses 8 percent on average, when it would normally gain 33 percent. Spreading the stakes over other countries helps, but not much, because the global shock reaches them too.
+
+| What the fund holds | Capital needed, \$ million | From assets | From fees less losses | Growth, median | Halves at some point |
+|:--------------------------------|---------:|---------:|---------:|---------:|---------:|
+| Safe bonds | 216 | 2.0 | 5.3 | 7.2 | 3% |
+| World equity | 375 | 5.0 | 3.0 | 6.4 | 8% |
+| Clean power, insured countries | 405 | 10.0 | 2.8 | 10.1 | 7% |
+| Clean power, other countries | 370 | 10.0 | 3.1 | 10.4 | 7% |
+
+: An ordinary fund that grows its guarantees in step with its capital (simulated). Capital is for 10 gigawatts of contracts. The three growth columns are percent a year, real, over 25 years. {#tbl-invest}
+
+**Growth depends more on the book than on the portfolio.** Owners earn the asset return plus the underwriting margin per dollar of capital. Riskier assets raise the first and thin the second. World equity gives *slower* growth than bonds, because the fund needs 73 percent more capital for the same guarantees. Clean power does better, and doubles the fund in about seven years instead of ten, but only if a 10 percent return after losses is real and can be had at any size.
+
+**Standing is what made Berkshire's model work, and it does so here.** A guarantor with World Bank standing could charge users up to \$12.5 million a year, a price at which they are no better off than with the host's guarantee alone, and lose \$0.4 million. On its loss record it needs \$20 million of capital after fees, so its margin is 60 percent a year. If it must hold 20 percent of the amount covered, its growth is 4.3 percent. Both are upper bounds. They assume that users pay the full value of the cover and that standing survives a growing stock of claims, which note 3.5 doubts.
+
+**The fund needs a credit line before it needs an investment policy.** In a 1-in-200 case its worst year of payments is \$365 million, more than its whole \$216 million. Berkshire meets large claims from cash; its group holds over \$370 billion in cash and Treasury securities [@Berkshire2025]. A fund this size cannot, whatever it holds. Stakes in plants, which take months to sell, make the gap worse.
+
+**A safer rule is to invest only the surplus.** Keep the opening capital in bonds and put only what the fund gains beyond it into clean power. With a constant book, the median ordinary fund is then 5.8 times its opening size after 25 years, against 3.4 times in bonds only, and its chance of running out barely moves, from 0.5 to 0.6 percent. Putting everything in clean power gives 9.7 times and a 2.2 percent chance. This supports the rule in paper 4.2: hold the buffer and invest the surplus.
+
+**A second line of insurance would help more than float does.** Suppose the fund also insures plants against storms, with the same expected loss and claims unrelated to debt crises. That line needs 62 percent of the capital it would need alone. Berkshire's claims are of this kind: a hurricane does not cause a recession, and a debt crisis does cause arrears.
+
+## What virtual capital absorbs {#sec-virtual}
+
+**Virtual capital has three layers, and a dollar of each absorbs a different amount.** They are cash paid in, equity stakes that are pledged while they go on earning, and callable pledges by governments. I measure each by the cash it replaces at the same 99.5 percent standard. @fig-virtual gives the results when a layer replaces up to half of the cash.
+
+![Cash replaced by one dollar of each layer, ordinary fund (simulated).](2.Source/figures/fig4-virtual.png){#fig-virtual width=92%}
+
+**A pledged stake in clean power counts for about 64 cents if its returns stay in the fund, and 22 cents if they are paid out.** The difference is large because the pledge must last 20 years. A stake that pays its owner the average return every year shrinks in a typical run, since good years are paid away and bad years are not made up. This is the strongest design lesson of the section: to count as capital, the fund must keep the returns. The credit falls to about 42 cents if the stake earns 6 percent, and to 44 if plants lose 70 percent in a crisis.
+
+**A callable pledge has a cash floor beneath it.** Suppose that all callers refuse together with chance $p$.
+
+**Proposition 9 (callable capital).** *With cash $S$ and callable $Y$ behind losses $L$, the chance of failure is $(1-p)\,\mathrm{P}(L>S+Y)+p\,\mathrm{P}(L>S)$. If $p$ exceeds the target $\alpha$, no amount of callable capital meets it unless $S$ is at least the $1-\alpha/p$ percentile of losses.*
+
+At a 5 percent chance of refusal the fund needs cash for nine cases in ten: \$405 million of the \$631 million it would need with no callable capital. (These sums are larger than in @tbl-results because the layers' returns are paid out, so losses are not discounted.) At 2 percent it needs \$315 million. Callable capital suits layers that are seldom reached. IBRD's \$296 billion of callable capital works because a call is, in the Bank's words, "extremely remote" [@WorldBank2024Callable]. No major development bank has ever made one, procedures for a call are uncertain, and S&P counts only the callable capital of the highest-rated members [@Humphrey2024]. A climate fund whose losses pass a quarter of its cash requirement in 65 percent of 20-year runs is not in that position. With World Bank standing the figure is 27 percent.
+
+**Pledging costs an investor little, if the investor is large.** To back the whole program with pledged clean power and no cash, with returns paid out, takes \$3.6 billion of stakes, 45 percent of the cost of the plants it protects. Expected losses are then 0.3 percent of the stake a year. A fee of 1.1 times expected loss keeps the investor's reward for risk unchanged, and the price of risk of two would lift the return from 10.0 to 10.3 percent. With returns kept in, \$1.0 billion is enough, which is less than the \$1.6 billion of equity in the program itself if equity is a fifth of cost.
+
+**So the answer to the question "can one dollar do two jobs?" is: about three-fifths of a second job.** The equity absorbs risk in its own project and some of the risk of the guarantees. It is not free, because its market return is already the price of the first job. Virtual capital adds value in three cases: when the two risks are not the same, when the fund can buy stakes that private investors undervalue, or when capital rules charge the World Bank more than its losses justify. In the last case the gain depends on the Bank and its rating agencies accepting the fund as cover.
+
 # The link to political feasibility {#sec-feas}
 
 Paper 6.5 screens carbon prices against three political limits, and this model adds a fourth. The screen asks for the largest cut in power sector emissions that keeps each measure below its limit [@StrettonWP65]:
@@ -281,6 +355,32 @@ Within the Global Incentives Model the risk model supplies three things. The hai
 
 **Four rules for design follow from the results.** Attach a fund to an institution that governments want to keep borrowing from, or check that it can earn a $v$ of about 0.4. Require the host's indemnity. Charge risk-based fees, and pay any subsidy separately. State the starting point and the capital rule next to every claim of value.
 
+# Where each policy belongs {#sec-where}
+
+Three documents divide the work. This note holds the mathematics of risk. Note 3.5 applies it to World Bank operations [@StrettonN35]. A third model asks whether a government acts, and belongs to the work on sovereign incentives and policy crediting; paper 6.6 sets out the plan for a global version [@StrettonWP66]. @tbl-where assigns each mechanism by the question that decides its value.
+
+| Mechanism | Deciding question | Home | What this model supplies |
+|:------------------------------|:------------------------|:---------------|:-------------------------------|
+| World Bank guarantee, intermediary, cover | Who pays, and is the guarantor repaid? | 6.9 and 3.5 | Everything |
+| Two-stage finance, securitized pools, future flows | Who holds the first loss? | 6.9 and 3.5 | Losses by layer |
+| Currency pools and swaps | Who holds the currency? | 6.9 and 3.5 | Crash losses, pool capital |
+| Float fund, virtual capital, Trust buffer | How much does a dollar absorb? | 6.9 and 3.5 | Everything |
+| Trust accounts, feebate between countries | Does the reward change policy? | Incentives | Value of an account as collateral |
+| Guarantee capacity on notional capitalized value | Does the reward change policy? | Incentives | Cost per dollar guaranteed |
+| Sustainability-linked lending | Does the reward change policy? | Incentives | Lender's expected loss |
+| Policy, program and project crediting | Would it have happened anyway? | Incentives | Turnover and crisis discount |
+| Use-it-or-lose-it funds | Does waiting pay? | Incentives | Cost when paid as guarantees |
+
+: Where each mechanism is modeled. Instruments that absorb risk belong here; instruments that reward a decision belong in the incentives model. {#tbl-where}
+
+**The guarantee appears in both, so its cost must match.** An incentives model that treats it as free will overrate it. Per gigawatt and year, three years of World Bank cover costs \$0.04 million in expected loss. Capital adds \$0.2 million on the loss record, or \$4.2 million at 20 percent of the amount covered. Host governments pay about \$7.6 million for their utilities' arrears. The saving depends on the starting point. It is 2.8 points on the cost of capital where nothing backs the utility and 0.4 points where the host already does, so the 1.4 points of paper 3.1 sit between the two.
+
+**Three settings need care when results move between the models.**
+
+- *Discount rates.* Governments discount at 10 percent here and at 6 percent in the current incentives model. Without turnover the choice does not change $v$ for a fund with no closing date, because it cancels in @eq-own. Losses are discounted at 4 percent, which is a rate for money and not for politics; at 6 percent the ordinary fund's capital falls from \$442 million to \$379 million.
+- *Turnover.* The incentives model counts every change of leader, about 16 percent a year in the median country, from public data on leaders. Here $\chi$ counts only changes that end the relationship with the lender, for which I use 5 percent: about one change in three. If every change ended it, the chance that a development bank goes unpaid in a crisis would be 59 percent and not 40. The Bank's long record of repayment through many elections speaks against that.
+- *Limits.* F1 to F3 have the same names in both models but not the same definitions. Here they are fixed limits on the power sector. There they are measured economy-wide, and only the price rise carries weight, estimated from which countries already price carbon.
+
 # Limits {#sec-limits}
 
 **The correlations, crisis rate and crash process are assumptions.** They come from note 3.5 and are not estimates. The ranking of designs survives the tests in @sec-results, and the dollar amounts would change with better data. The numbers most worth estimating are the standing of each guarantor, the correlations, $\beta$, and the political limits.
@@ -288,6 +388,8 @@ Within the Global Incentives Model the risk model supplies three things. The hai
 **The model leaves out some risks.** Construction delay, output risk and the chance that the plants would have been built anyway are treated in note 3.5. Here I assume that the guarantee does not make utilities or governments less careful. If it does, arrears rise, and so do the host's payments and the guarantor's loss. The model also assumes that the fund itself always pays. A fund whose capital is set at the 99.5th percentile fails once in 200 contracts, and investors would charge something for that.
 
 **The feasibility screen is narrow.** It covers the power sector, in one period, with fixed limits. Elections, trust and the quality of institutions enter only through the turnover rate $\chi$.
+
+**The investing fund rests on assumed returns.** The 10 percent return on clean power, its 40 percent fall in a crisis and the five-year wait for recovery decide the results in @sec-invest. The model lets the fund sell stakes at the year's value with no discount for haste, which favors pledged equity.
 
 **The next step is one real country pair.** Two countries with different causes of crisis, actual arrears data and a proposed fund would test the pooling, fee and standing results at once.
 
@@ -310,6 +412,12 @@ Within the Global Incentives Model the risk model supplies three things. The hai
 
 **Proposition 6.** F3 is $[\tau e_{hi}(1-\varphi) + \delta(p_w-c_f)]/p_w$ with no feebate. Hold it at its limit and differentiate.
 
+**Proposition 7.** Paying a fee early moves $F$ from customers to the fund. The fund earns $r_AF$ a year on it and customers give up $r_pF$. Any payment between them for the use of the money cancels in the sum.
+
+**Proposition 8.** The balance after year $t$ is $A_t = R_tA_{t-1}+\pi-\Lambda_t$. Divide by $R_1\cdots R_t$ and add up: $A_t/(R_1\cdots R_t) = A-\sum_{s\le t}(\Lambda_s-\pi)/(R_1\cdots R_s)$. All $R$ are positive, so $A_t\ge0$ for every $t$ if and only if $A$ is at least the largest of the sums. In each simulated case the sum is exact, so the percentile needs no search.
+
+**Proposition 9.** Losses above $S$ are met only if callers pay, and then only up to $S+Y$, which gives the formula. As $Y$ grows the first term vanishes and $p\,\mathrm{P}(L>S)\le\alpha$ remains.
+
 # Appendix B. Parameters {.unnumbered}
 
 | Parameter | Value | Source |
@@ -327,6 +435,10 @@ Within the Global Incentives Model the risk model supplies three things. The hai
 | Price of risk, $\mu$; capital charge, $\kappa$ | 2; 8% a year | Paper 3.1; note 3.5 |
 | Discount rate: losses; host | 4%; 10% real | Note 3.5; assumption |
 | Degrees of freedom of the *t* copula | 4 | Assumption |
+| Real returns: bonds, world equity, clean power | 2%, 5%, 10% | Assumption; paper 4.2 for the last |
+| Yearly s.d.: world equity, clean power | 18%, 24% | Assumption |
+| Fall in clean power equity in a crisis or crash | 40% | Paper 4.2; stylized |
+| Years from a claim to recovery | 5 | Assumption |
 | Power system: sales, average cost, GDP | 10 TWh, \$120/MWh, \$50 billion | Assumption |
 | Running cost of displaced plants, $c_f$ | \$50/MWh | Assumption |
 | Carbon price response, pass-through, wholesale price | As in paper 6.5, Table 4 | Paper 6.5; stylized |
@@ -335,6 +447,6 @@ Within the Global Incentives Model the risk model supplies three things. The hai
 
 # Appendix C. Code and checks {.unnumbered}
 
-The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. A new mechanism is one line.
+The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where. A new mechanism is one line.
 
-Eight automated checks pass. The model reproduces three sets of published results in this series: the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, and that standing of 0 and 1 returns the two creditor records.
+Eleven automated checks pass. The model reproduces four sets of published results in this series: the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, and that shares which behave like bonds replace cash one for one.

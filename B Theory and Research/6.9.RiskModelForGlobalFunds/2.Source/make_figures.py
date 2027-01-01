@@ -40,3 +40,14 @@ for ax, ref, t in zip(axs, ("no backing", "host guarantee"), ("Where nothing bac
     ax.set_title(t, fontsize=8.8, loc="left", color=INK); ax.set_xlim((-75, 140) if ref == "no backing" else (-175, 45)); ax.set_xticks([]); ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
 axs[0].set_yticks(range(7), [l for _, l in names]); axs[0].invert_yaxis(); f.tight_layout(w_pad=1); save(f, "fig3-value.png")
+
+# 4. what a dollar of each layer of virtual capital replaces
+V = {r[0]: float(r[1]) for r in list(csv.reader(open(H/"float_results.csv")))[1:]}
+rows = [("Cash paid in", 1.0), ("Callable, 2% chance of refusal", V["v=0, callable, chance of refusal 2%: cash replaced per $ pledged, first half"]), ("Callable, 10% chance of refusal", V["v=0, callable, chance of refusal 10%: cash replaced per $ pledged, first half"])]
+for n, l in (("clean power, other countries", "Clean power, other countries"), ("clean power, insured countries", "Clean power, insured countries"), ("world equity", "World equity")):
+    rows += [(l+", returns kept", V[f"v=0, {n}: cash replaced per $, returns kept, first half"]), (l+", returns paid out", V[f"v=0, {n}: cash replaced per $ pledged, first half"])]
+f, ax = plt.subplots(figsize=(7.2, 3.1)); ax.barh(range(len(rows)), [v for _, v in rows], height=.58, color=[ORANGE if "paid out" in l else BLUE for l, _ in rows])
+for i, (_, v) in enumerate(rows): ax.text(v+.012, i, f"{100*v:.0f} cents", va="center", fontsize=8)
+ax.set_yticks(range(len(rows)), [l for l, _ in rows]); ax.invert_yaxis(); ax.set_xticks([]); ax.set_xlim(0, 1.12); ax.tick_params(length=0)
+for s in ax.spines.values(): s.set_visible(False)
+save(f, "fig4-virtual.png")
