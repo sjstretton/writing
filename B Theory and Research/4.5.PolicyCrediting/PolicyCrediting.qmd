@@ -1,0 +1,651 @@
+---
+# MASTER - edit this file; the .docx and .pdf are made from it with render.sh.
+# Note 4.5, new research awaiting review in B Theory and Research. Joins C Finance and Policy/4.SovereignIncentives once reviewed.
+title: "Why Act if You Might Be Paid to Act?"
+subtitle: "Sovereign Incentives, Policy Crediting and the Climate Policies Governments Can Accept"
+short-title: "Why Act if You Might Be Paid to Act?"
+series: "Theory and Research Note No. 4.5"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Climate funders increasingly want to pay governments for policies instead of projects. A government that expects to be paid for a reform later may put it off now. This note asks whether that makes crediting counterproductive, and which mix of climate policies governments could accept. It models a leader who weighs national gain against visible price rises and the risk of losing office, and estimates the political weights from which of 186 countries have a carbon price. Crediting a \$50 carbon tax at \$15 a tonne wins over more countries than it holds back, but the effect is small. Crediting does harm when credits that were not extra are used as offsets, when hopes of payment outrun delivery, when little time is left, and when baselines can be inflated. A fund whose rewards shrink with time gives about 30 percent more cuts for the same money, if governments believe the deadline. At home, a carbon tax paired with a renewable target does best. Where prices can hardly rise, a charge on producers that is returned in proportion to output, with the same target, is expected to cut as much as the full tax.
+keywords: [policy crediting, carbon pricing, political economy, additionality, climate finance, output-based rebates]
+jel: [D72, F35, H23, Q54, Q58]
+number-sections: true
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 4.5, version 0.1, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. This is new research that has not been peer-reviewed. The model numbers come from CPAT's full data set and have not been reproduced on its public edition.*
+
+# Executive summary {.unnumbered}
+
+**Crediting is not counterproductive by nature, but it is easy to design so that it is.** If governments hope to be paid for a reform later, some will put it off. In the central model run that loss is smaller than the gain from countries that reform because of the payment. Both effects are small at \$15 a tonne.
+
+**Crediting does harm in four cases:**
+
+- credits for cuts that would have happened anyway let the buyer emit more;
+- governments expect payments that never come, or come much later than hoped;
+- there are too few years left for late reforms to catch up;
+- baselines are inflated, which at \$50 a tonne turns a small gain into a loss if early movers are also paid.
+
+**The best feasible policy depends mostly on how far prices can visibly rise.** Run as real combinations, a carbon tax with a renewable target does best, because the target offsets part of the price rise. Where that still raises prices by more than 10 percent, give the tax revenue back in proportion to output. Where even that is too much, charge only power and industry, pay the money back by output, and keep the target. That last pair leaves visible prices about 2 percent lower in the median country, yet is expected to cut as much as the full \$50 tax. This rule gets almost all the cuts available under the 10 percent limit, if each package is passed as one deal.
+
+**If donors do pay, the best design tested is a fund that shrinks with time.** For the same \$20 billion it gives about 30 percent more than ordinary policy crediting, but only if governments believe the deadline. Funders usually extend deadlines, so the shrinking should be fixed in law or contract. Cheaper finance and a carbon charge inside import VAT help, and neither is strong enough alone.
+
+**These results show direction more than size.** They rest on 50 countries that have priced carbon, and on several assumed settings. Measuring the cut is also hard: the best baseline method tested typically misses by about 9 percent of emissions, close to the size of the cut itself. Cuts are judged by total emissions to 2050 against a world without crediting. The references show how far each source was checked.
+
+# Introduction
+
+**Climate funders increasingly want to pay governments for policies, and the offer itself can change what governments do.** Older crediting schemes paid for single projects, such as a wind farm. Policy crediting pays a treasury for the tonnes cut by a national reform, such as a carbon tax or the end of a fuel subsidy. The World Bank has already paid Uzbekistan \$20 million on this basis. A finance minister who expects such a payment may ask why the country should act now, for nothing, if it might be paid to act later.
+
+**This note asks whether that temptation makes crediting counterproductive, and which policies governments could accept in its place.** The answer is that crediting helps a little when it is well designed and does harm in four identifiable cases. The policies that do best combine a carbon price with a renewable target and keep visible price rises small.
+
+**The note adds a model that joins three strands of work.** One strand explains why reforms are delayed at home (Alesina and Drazen 1991). One explains why countries hold back before a deal (Beccherle and Tirole 2011; Harstad 2010). One warns that credits can discourage national policy (Strand 2010). I found no earlier model that puts them together and estimates the political weights from what countries have done. Here they come from which of 186 countries have a carbon price.
+
+**The strongest objection is that no government has yet faced a large, lasting offer of this kind.** The estimates therefore rest on how governments respond to domestic gains and price rises, and assume that a dollar of credit money works like a dollar of budget revenue. The evidence on aid, reviewed below, suggests that money from outside moves governments less than that. If so, both the gains and the harm from crediting are smaller than shown.
+
+# What moves a state
+
+**A state is best modeled as a leader who weighs national gain against the risk of losing office.** Four motives recur in the literature: wealth, popularity, security and private gain. Each has a clear counterpart in a model.
+
+## Wealth
+
+**Rulers who expect to stay have a reason to make the country richer.** Olson (1993) contrasts “roving bandits”, who plunder, with a “stationary bandit”, who taxes steadily having a stake in the territory’s prosperity. The same ruler turns predatory when expecting to go soon. McGuire and Olson (1996) make the point formal: the wider a ruler’s interest in national output, the less it taxes and the more public goods it supplies. Two things follow for climate policy. National gain belongs in the objective, and its weight depends on how long the leader expects to last.
+
+**The gains that count are mostly domestic.** Health, road safety, lower fuel imports and budget revenue arrive inside the country. The climate benefit mostly goes to others, which is why countries free-ride. Nordhaus (2015) finds that without penalties on outsiders, only coalitions making minimal cuts are stable. I therefore leave the climate benefit out of the country’s own gain.
+
+## Popularity
+
+**Voters punish losses they can see, and often misjudge them.** After the Yellow Vests protests, most French respondents rejected a carbon tax with equal rebates. They overestimated their losses and wrongly thought it regressive (Douenne and Fabre 2022). Across 20 countries, support depends on whether people think a policy works, whether it hurts the poor and whether it hurts them (Dechezleprêtre et al. 2025). Fuel riots broke out in 41 countries between 2005 and 2018, and large price jumps after long freezes were a main cause (McCulloch et al. 2021). Visible price rises therefore need their own term, apart from the true welfare effect.
+
+**Good design can lower the cost.** Furceri, Ganslmeier and Ostry (2021) find that climate policies are not always politically costly, and that design matters. Fernández and Rodrik (1991) explain why this is hard to use in advance. When people do not know who will gain, a reform that would be popular afterwards can still fail beforehand.
+
+## Security
+
+**The relation between security and reform is not a straight line.** Acemoglu and Robinson (2006) argue that elites block change when competition is limited and their power is threatened. Entrenched elites, and those in strong competition, block it less. Resource wealth adds to the stakes: Robinson, Torvik and Verdier (2006) show that booms raise the value of holding power and worsen misallocation where institutions are weak. The practical measure is leader turnover, which is observable. In the data used here, the median country has a 16 percent chance each year of a change of leader.
+
+## Private gain and organized losers
+
+**Small groups with much at stake outweigh large groups with little.** Grossman and Helpman (1994) model a government that trades campaign contributions against voters’ welfare. For carbon prices, Dolphin, Pollitt and Newbery (2020) find that carbon-intensive incumbents shape both adoption and stringency. Corruption weakens environmental rules, though less so where governments are unstable (Fredriksson and Svensson 2003). Large transfers can themselves raise corruption, as Brollo et al. (2013) show for Brazilian municipalities. That matters for crediting, because a credit payment is a transfer.
+
+## Capacity and habit
+
+**Some states would act but cannot.** Besley and Persson (2009) treat the ability to tax and enforce as the result of past investment, helped by stability and inclusive politics. Levi, Flachsland and Jakob (2020) find that governance, capacity and public attitudes matter most for carbon pricing across 262 jurisdictions.
+
+**Leaders are also prone to ordinary errors.** In experiments with serving politicians in Belgium, Canada and Israel, they were at least as likely as other people to favor the status quo and to chase sunk costs (Sheffer et al. 2018). Mercer (2005) notes that prospect theory, in which losses weigh more than gains, has been used widely for security policy and little for economic policy. I treat behavior of this kind in two places: an extra weight on visible losses, and a fixed hurdle before any change.
+
+| Motive | Main source | Term in the model | Data |
+| --- | --- | --- | --- |
+| Wealth | Olson 1993; McGuire and Olson 1996 | W, national gain | CPAT, the World Bank–IMF climate policy model |
+| Popularity | Douenne and Fabre 2022 | F₁, visible price rise | CPAT prices |
+| Security | Acemoglu and Robinson 2006 | q₀, yearly chance of losing office | REIGN leader data |
+| Private gain | Grossman and Helpman 1994 | Industry and rent terms | GTAP, World Bank |
+| Capacity and habit | Besley and Persson 2009 | c, fixed hurdle; capacity term | World Bank governance |
+
+# Earlier models of state behavior over time
+
+**Existing work covers three pieces of the problem, but I found no model that joins them.** One strand studies politics inside the state, one studies bargaining between states, and one studies payment for policy. Each says something about delay.
+
+## Inside the state
+
+**Delay can be rational for each group and bad for all.** In Alesina and Drazen (1991), groups postpone a reform everyone needs, each hoping another will bear the cost. No foreign payment is involved. This matters for attribution: a country that waits while a crediting scheme is discussed may be waiting for domestic reasons.
+
+**Leaders who may lose office act strategically toward their successors.** Alesina and Tabellini (1990) show that governments likely to be replaced borrow more, to bind the next one. Harstad (2020a) finds a helpful version: a government that fears losing power invests in green technology, because that commits its successor. The “conservation multiplier” is less kind. Even a small chance that a successor will exploit a forest is a reason to exploit it now (Harstad 2020b).
+
+**Promises about future policy are weak.** Kydland and Prescott (1977) showed that the best plan today may not be the best choice tomorrow, and that people expect this. Kalkuhl, Steckel and Edenhofer (2020) apply the idea to carbon taxes. If investors expect lobbying to undo a tax, only two outcomes last: no tax, or one high enough to stop new fossil investment.
+
+**Order matters.** Meckling, Sterner and Wagner (2017) and Pahle et al. (2018) find that leaders such as California and the European Union began with support for clean industry and priced carbon later. The early policies built allies and lowered costs.
+
+## Between states
+
+**Negotiations are played at home and abroad at once.** Putnam (1988) describes leaders who need an agreement their own side will ratify. Battaglini and Harstad (2020) add re-election, and find a taste for treaties that are ambitious but weak. Diffusion is strong too. A country is more likely to pass climate laws when others have done so (Fankhauser, Gennaioli and Collins 2016).
+
+**Expecting a deal can reduce effort before it.** In Beccherle and Tirole (2011), countries pollute more while a binding deal is delayed, to improve their bargaining position. Harstad (2010) shows that short agreements can be worse than none, because countries hold back investment before each renegotiation. If countries choose their own targets, trading permits between them need not cut emissions (Helm 2003, as reported by Godal and Holtsmark 2010).
+
+**Transfers could support much more, at a scale far beyond today’s.** Bourlès, Laurent-Lucchetti and Rochet (2025), calibrated to 69 countries, find that a \$250 carbon price could be acceptable to all. It would need transfers of up to 3 percent of world GDP. Martimort and Sand-Zantman (2016) show that even the best agreement must trade effort against participation.
+
+## Payment for policy
+
+**Donor money rarely buys reform that the government does not want.** Dollar and Svensson (2000) studied 220 reform programs and found that domestic politics decided success, while donor effort showed no effect. Svensson (1997) explains one reason. Donors give more where need is greater, so recipients reform less. Clist (2016) finds little evidence that payment by results beats ordinary aid, except in narrow conditions.
+
+**The best test of anticipation points the other way from the usual fear.** The Millennium Challenge Corporation, a US aid agency, announced in 2002 that only countries passing published tests would qualify. Öhler, Nunnenkamp and Dreher (2012) compare countries just below the bar with other candidates. Their corruption scores improved by about 0.27 points straight after the announcement, before any money arrived. The effect faded as the timing and size of aid became uncertain.
+
+**The difference is what the scheme rewards.** The Corporation rewarded being good, so early reform counted. Crediting usually rewards getting better than a baseline, so early reform can count against the country. Section 5 turns that difference into one parameter.
+
+**Large sums have moved governments only part of the way.** Norway pledged \$1 billion to Indonesia, where palm oil exports were worth over \$16 billion in 2010. The pledge helped bring a narrow and late moratorium on forest clearing, and progress stayed fragile (Seymour, Birdsall and Savedoff 2015). The Just Energy Transition Partnerships promised \$8.5 billion to South Africa, \$20 billion to Indonesia and \$15.5 billion to Vietnam. Grants were only 3 to 4 percent of the packages, and payment has been slow (Csanadi and Helmeci 2025).
+
+# Dynamic incentives: real options and the alternatives
+
+**The question is always whether acting today beats keeping the choice open.** Real options theory gives the classic answer, but it needs data that do not exist for national policies. A simpler hurdle rule keeps the main lesson and can be estimated.
+
+## Real options
+
+**An irreversible choice under uncertainty is worth delaying.** Dixit and Pindyck (1994) show that the right to wait has a value, so an investment must do better than break even. Pindyck (2002) applies this to environmental policy, where both the policy cost and the damage can be irreversible, so the two effects pull in opposite directions.
+
+**Three results change the sign or size of the effect for governments.**
+
+- Hassett and Metcalf (1999) find that when a tax credit may come or go in random jumps, uncertainty can speed investment up. A scheme that may close is a reason to hurry. A scheme that may open is a reason to wait.
+- Grenadier (2002) shows that competition erodes the value of waiting. If later joiners get less, countries are in a race.
+- Grenadier and Wang (2007) show that a decision-maker biased toward the present may act sooner. A short-lived leader resembles this case.
+
+**I do not recommend a full real options model of governments.** It would need the volatility of each country’s reform value, which nobody observes. National reforms can also be reversed, which weakens the core assumption.
+
+## Alternatives
+
+| Approach | What drives timing | Strength | Weakness |
+| --- | --- | --- | --- |
+| Hurdle rule (recommended) | Yearly chance that a payment arrives, against impatience | Few parameters; fits every scheme | Baselines taken as given |
+| War of attrition (Alesina and Drazen 1991) | Each group hopes another will pay | Explains delay with no scheme | Group stakes are hard to measure |
+| Ratchet effect (Freixas, Guesnerie and Tirole 1985) | Good performance tightens future targets | Captures baseline gaming | Needs the cost of gaming |
+| Hold-out for a better price (Harstad 2011) | Seller waits for the buyer to raise the offer | Closest theory of waiting to be paid | Buyer’s motives needed |
+| Coordination game (Heijmans 2022) | Each country acts if others will | Explains clusters of adoption | Several possible outcomes |
+| Estimated stopping model (Rust 1987) | Observed choices reveal the hurdle | Uses data directly | Too few policy crediting cases |
+
+## The hurdle rule
+
+**A government acts before a scheme opens only if the reform is worth more than the payment it would give up.** Let D be the yearly value of the reform to the leader, and y the yearly value of the payment. Let h be the chance each year that a scheme opens, and a the share of the payment that early movers still receive. Impatience is ρ = r + q₀: the discount rate plus the chance of losing office.
+
+$$
+D \;\geq\; \frac{h}{\rho}\,(1-a)\,y
+$$
+
+Once the scheme is open, the government acts if D + y is at least zero. So a scheme does two things. It holds back countries with D just above zero, and it wins over countries with D just below zero.
+
+**Political insecurity weakens the temptation to wait.** A leader who may be gone next year gains little from a payment five years away. With a 10 percent discount rate and 16 percent turnover, ρ is about 0.26, so a certain payment five years away is worth under a third of its value today. The leaders most likely to wait are patient and secure.
+
+## How expectations form
+
+**There are three workable ways to model expectations, and the first is enough to start.**
+
+1. **Constant chance.** A scheme opens with probability h each year. This is the version run here.
+2. **Announced date.** A scheme opens in S years with probability π. The European Union’s plan to count [international credits from 2036](https://www.europarl.europa.eu/news/en/press-room/20260205IPR33620/eu-climate-law-a-2040-emissions-reduction-target-of-90-for-the-eu), for up to 5 points of its 2040 target, is a live case. The hurdle rises as the date approaches.
+3. **Learning.** Governments raise h when they see others paid. Crediting one country then changes what all the others expect.
+
+**Evidence on other markets says anticipation is real.** Lemoine (2017) finds that coal futures gained when the US Senate’s climate bill collapsed in 2010, and estimates that the bill’s progress may have raised emissions by over 12 million tonnes of CO₂ before it failed.
+
+# Functional forms: options
+
+**I recommend one objective for the leader and one timing rule, with two extensions when data allow.** The alternatives are set out so that each part can be replaced.
+
+## Options for the government’s objective
+
+**Option A: national gain within fixed limits.** The government maximizes W but may not exceed set limits on price rises, losses to the poor, losses to industry and debt. It is easy to explain. Its weakness is that each limit is a cliff edge, chosen by judgment.
+
+**Option B: a leader who may lose office (recommended).** The same costs become a loss the leader weighs:
+
+$$
+D = W - \phi\,\frac{F_1}{r+q_0} - c_g + \sum_k \beta_k Z_k
+$$
+
+W is the national gain in percent of GDP: health, road safety and the extra value of budget revenue, less the economic cost. F₁ is the visible price rise in percent. The hurdle c depends on income group. Each Z is an optional term: industry, winners, fossil rents, administrative capacity, border charges, lender conditions and fiscal stress.
+
+**Option C: a contest between losers and gainers.** Reform passes with a probability set by how well each side is organized, as in Olson. It explains delay well, and shows when credit money could compensate losers. It needs judgments about how organized each group is.
+
+**Not knowing D exactly becomes a probability of adopting:**
+
+$$
+P(\text{adopt}) = \frac{1}{1+e^{-D/\sigma}}
+$$
+
+**The political weights are estimated, not assumed.** They come from which of 186 countries have a carbon price; 50 do. National gain raises the odds and visible price rises lower them, both clearly. The model ranks a country with a carbon price above one without 90 percent of the time, or 83 percent outside the European Union. Of the optional terms, only administrative capacity helps predict adoption in the expected direction. Losses to the bottom 40 percent and to fossil generators add nothing detectable. These are associations, and do not show cause.
+
+Evidence from renewable frameworks and fuel subsidy reform points the same way and leaves the ranking of policies unchanged (appendix A).
+
+## Options for the payment
+
+**The three types of crediting differ in who is paid and for what share of the cut.** The yearly value of the payment to the leader is:
+
+$$
+y = \frac{\omega\,p\,c\,\Delta A}{\mathrm{GDP}}\left[1-(1+\rho)^{-N}\right]
+$$
+
+Here p is the price per tonne, c the share of the cut that is credited, ΔA the yearly cut, N the years credited and ω what a dollar is worth to the leader.
+
+| Type | Who is paid | Share credited, c | Weight, ω | Main distortion |
+| --- | --- | --- | --- | --- |
+| Project | Developers | 10% | 0.15 | National reform would end the project income |
+| Programmatic | Public program and participants | 50% | 1.2 | Delays the same program |
+| Policy | Treasury | 100% | 1.2 | Largest reason to wait |
+
+The project and program values are assumptions. The weight of 1.2 on treasury money is the estimated value of budget revenue from companion paper 6.3.
+
+Appendix B gives the separate rule for project crediting and two extensions: countries that inflate their baselines, and a funder that acts strategically.
+
+## Measuring additionality
+
+**A synthetic control can estimate what a country would have emitted, but crediting breaks two of its conditions.** The method builds a comparison from a weighted mix of countries without the policy. It has worked for Sweden’s carbon tax, where transport emissions fell almost 11 percent (Andersson 2019). A related method found that the EU Emissions Trading System cut about 1.2 billion tonnes between 2008 and 2016 (Bayer and Aklin 2020).
+
+Abadie (2021) lists the conditions. There must be no anticipation: the country must not change before the policy starts. There must be no interference: the comparison countries must not be affected. A country waiting to be paid fails the first. If comparison countries are also waiting, they fail the second, and their higher emissions inflate the credits.
+
+**No method I tested measures a typical cut reliably.** I compared six on 96 countries whose true path is known, with a cut of about 10 percent of emissions. The best misses by about 9 percent, and in four cases out of ten its error is larger than the cut. Crediting only the lower end of the estimate raises the share of real credits from 63 to 87 percent. Starting the comparison earlier, or leaving out waiting countries, does not clearly help (appendix C).
+
+**Synthetic controls are better used as a check than as the basis for payment.** A simple rule based on GDP does about as well in this test. Paying for the modeled effect of a verified policy would avoid most of this noise, though it relies on the model instead. I have not tested that option.
+
+# Is crediting counterproductive?
+
+**Not by itself, on the evidence here, but four conditions can make it so.** It backfires when credits that were not extra replace the buyer’s own cuts, when hopes of payment outrun delivery, when little time is left, and when baselines can be inflated.
+
+## What the evidence shows
+
+**At plant level, crediting has changed behavior for the worse.** Plants made far less HFC-23, a potent waste gas, when destroying it earned no credits (Schneider 2011). Russian projects were associated with more waste gas once credits were available (Schneider and Kollmuss 2015).
+
+**Most project credits have not been extra.** Under 16 percent of the credits studied by Probst et al. (2024) were real reductions. At least 52 percent of approved credits for Indian wind farms went to projects likely to have been built anyway (Calel et al. 2025). Most of 27 forest projects did not reduce deforestation (West et al. 2023).
+
+**At national level, the evidence is thin and does not show that crediting weakened policy.** Mehling (2018) concludes that the record of the Clean Development Mechanism, the UN’s earlier scheme, “seems to refute” that worry. It paid for projects, though, and not for national policy at a large price. National targets are a separate risk. Some countries’ targets lie above their likely emissions, and selling the gap would raise global emissions (La Hoz Theuer et al. 2019).
+
+**Theory disagrees on whether larger schemes help.** Van Benthem and Kerr (2013) find that crediting at a larger scale makes baselines more efficient and wastes less money. Millard-Ball (2013) is more skeptical of crediting whole sectors: a baseline generous enough to attract countries either harms the climate or needs very large transfers. The early-mover results below show the same bind.
+
+**The first real case shows small payments and large domestic motives.** Uzbekistan has received [\$20 million for reforms](https://www.worldbank.org/en/news/feature/2026/06/29/how-central-asia-is-pioneering-a-scalable-solution-for-energy-reform) estimated to have cut 23.7 million tonnes in 2022–24. Electricity prices rose 119 percent over those years. By IMF data, explicit fossil fuel subsidies were 11.5 percent of GDP in 2024. Payment of this size is unlikely to have been the main reason for reform. Reform also began before the program did.
+
+## What the model shows
+
+**In the central case, crediting wins over more countries than it holds back.** The test is a \$50 carbon tax in the 136 countries without a carbon price, with \$15 a tonne for five years and a 5 percent yearly chance that a scheme opens. Without crediting, the model expects about 18 of them to adopt the tax, cutting 13,200 Mt by 2050.
+
+| Design | Held back | Won over | Extra cuts to 2050, Mt | Credits issued, Mt | Net effect if credits are offsets, Mt |
+| --- | --- | --- | --- | --- | --- |
+| Project | 0.0 | 0.0 | +453 | 2,854 | −2,401 (−2,474 to −2,170) |
+| Programmatic | 0.1 | 0.5 | +157 | 44 | +113 (40 to 337) |
+| Policy, early movers excluded | 0.2 | 1.1 | +362 | 192 | +170 (56 to 521) |
+| Policy, early movers paid | 0.0 | 1.1 | +493 | 1,964 | −1,472 (−1,985 to −1,245) |
+
+Held back and won over are expected numbers of countries. The last column subtracts one tonne for every credit, because the buyer then cuts a tonne less. Ranges are 5th to 95th percentiles from the estimated weights alone.
+
+**The effect is small because the payment is small.** In the median country, \$15 a tonne is worth 0.03 percent of GDP a year. At \$50, policy crediting that excludes early movers adds about 2,500 Mt.
+
+## When it backfires
+
+**First, when non-additional credits are used as offsets.** Project crediting, and paying early movers at \$15, both raise global emissions in every draw of the model. The credits must be bought without weakening the buyer’s own target, or be limited to countries that would not have acted.
+
+**Second, when expectations run ahead of delivery.** If leaders expect a 5 percent yearly chance and no scheme ever opens, cuts fall by about 220 Mt (80 to 740). At an expected 20 percent they fall by about 800 Mt. If a scheme does come, belief still matters.
+
+@fig-belief shows how the result changes with what leaders believe.
+
+![Crediting backfires once leaders overrate the chance of payment about fourfold. Carbon tax of \$50, policy crediting at \$15 a tonne with early movers excluded, 136 countries without a carbon price; the true chance that a scheme opens is 5 percent a year. Source: author's model.](2.Source/figures/fig1-belief.png){#fig-belief width=5.6in}
+
+The break-even is a believed chance of about 21 percent where the truth is 5 percent. For leaders who never expect to lose office it is about 9 percent.
+
+**A firm date does better than a vague chance, but long notice is costly.** At \$15, a scheme certain to open in one year adds about 1,030 Mt by 2050, and one with nine years’ notice adds 670 (appendix L).
+
+**Third, when time is short.** For small payments and accurate beliefs, crediting raises emissions if the remaining years T are fewer than about 2(1 − a)/ρ. That is about 8 years at measured turnover. For patient leaders it is 16 to 20 years. This is my approximation, checked against the model at a 5 percent chance.
+
+**Fourth, when baselines are inflated.** Here governments that mean to reform for the payment first let emissions rise, because their own record sets the baseline. The figures are for the case in which that is cheap for them, with a scheme that may open with a 5 percent chance a year.
+
+Emissions are inflated by about 1 percent at \$15 a tonne and 5 percent at \$50. At \$50 this cuts the net effect of policy crediting from +1,443 to +622 Mt. It becomes a loss of 561 Mt if early movers are also paid (appendix D).
+
+**Copying between countries changes little.** It adds 2 percent to the extra cuts from policy crediting, and 5 to 6 percent to expected cuts from each policy (appendix E).
+
+## The early-mover dilemma
+
+**Excluding early movers creates the reason to wait, and paying them wastes money.** At a fixed donor cost of \$20 billion, excluding them gives about 1,500 Mt of extra cuts in the comprehensive model. Paying them gives about 480 Mt, since only 8 percent of credits are then extra.
+
+**Reward early action with something other than credits.** The Millennium Challenge case suggests eligibility works: publish a test, and let early reform count toward passing it. Access to guarantees or cheaper loans could play this role without issuing any offset. Article 6.4 rules already lean the other way. Policies in force during crediting go into the baseline unless they refer to the mechanism (baseline standard A6.4-STAN-METH-004, paragraphs 74 and 79). That rewards writing a law with crediting in mind.
+
+# Which policy mixes are best and feasible?
+
+**Pair a carbon tax with a renewable target, give the money back by output where prices would otherwise rise too far, and charge only producers where they can hardly rise at all.** That simple rule gets almost all the cuts available under a 10 percent limit on price rises.
+
+## Policies compared
+
+**A policy should be judged by its cut times its chance of being adopted.** A tax cuts most if everyone adopts it. Once adoption is counted, a tax rebated by output comes within 5 percent of it.
+
+| Policy | Cut if all adopt, Mt a year | Median price rise | Expected cut, Mt a year | Countries where prices rise 10% or less |
+| --- | --- | --- | --- | --- |
+| Carbon tax, \$50 | 6,131 | 12% | 1,557 | 73 |
+| Same tax, rebated by output | 3,959 | 5% | 1,474 | 157 |
+| Renewable target, +10 points by 2035 | 2,177 | −2% | 628 | 184 |
+| Production charge + target | 4,296 | −2% | 1,560 | 185 |
+| Rebated tax + target | 5,412 | 4% | 2,224 | 161 |
+| Tax + target | 8,405 | 9% | 2,888 | 111 |
+
+Values are yearly averages for 2027 to 2036 in 186 countries. Pairs are run as real combinations and count as one political decision. Chances of adopting a target are borrowed from the estimates for carbon prices, so those rows are weaker evidence. Appendices F to H give ranges, other packages and other limits.
+
+**A three-step rule gets almost all the cuts available if prices may rise by 10 percent at most.** Use tax plus target where it fits, in 111 countries. Use the rebated tax plus target in the next 50, and the production charge plus target in 24 more. That gives 2,439 of a possible 2,445 Mt a year. The best single policies give 1,299. The 10 percent limit is illustrative, since no data set says where the limit lies.
+
+**The production charge is the way in where prices can hardly rise.** It is half of the proposal in companion Paper 1.1: power and industry pay \$50 a tonne and get it back in proportion to output. If no visible price rise is allowed, adding it lifts expected cuts from 323 to 1,029 Mt a year. It raises almost no money. The other half, a charge on fuel for homes and vehicles, does, but raises prices by about 5 percent.
+
+**How the package is passed matters as much as what is in it.** About a third of the expected cut depends on voting the parts through together (appendix G). In middle-income countries the loss is two thirds.
+
+## Recommended packages by country type
+
+**The best first step differs by country type, but it always includes a target.** Figures are expected cuts a year for each group when the package is one deal.
+
+| Country type | First step | Then | Why |
+| --- | --- | --- | --- |
+| High income, strong capacity | Carbon tax and renewable target together | Raise it on a set path | 1,364 Mt expected, against 819 for a tax with equal rebates; rebates remain an option if they win votes |
+| Middle income, large industry | Target with a carbon tax, rebated by output where prices would rise over 10 percent | Reduce the rebate over time | 1,439 Mt with the full tax and 804 with the rebated one, against 483 for the rebated tax alone |
+| High fuel subsidies | Production charge and target together | Subsidy reform with cash support and automatic pricing, then a full carbon price | 269 Mt, with prices up 10 percent or less in 23 of 24 countries. The rebated tax and target give 240, but fit that limit in only 10. Subsidy reform then tax gives 76, and past subsidy reforms rarely lasted |
+| Low income, weak capacity | Target with a carbon tax, or a power-only price where capacity is weakest | Widen the tax; add guarantees where finance is the limit | 12 Mt with the full tax and 7 with the power price, against 3 for a target with guarantees |
+
+**Money is the main argument for the full tax.** Rebating by output gives up most of the revenue. The median national gain falls from 0.39 to 0.27 percent of GDP. Countries under fiscal stress may prefer the full tax with targeted cash support, which Inchauste and Victor (2017) find is often central to subsidy reform.
+
+**Money is the practical lever.** Fossil power producers would lose a median 0.26 percent of GDP a year from a renewable target, which raises no revenue to compensate them. With a carbon tax added, revenue covers their loss in 73 percent of the countries where they lose. That is another reason to pair the two. I found no data on how much say ministries, regions or lobbies have, so the model leaves them out (appendix I).
+
+**The evidence on mixes supports combining policies.** Stechemesser et al. (2024) studied 1,500 climate policies in 41 countries and found 63 cases of large cuts. They stress the part played by price-based measures within well-designed mixes. Di Benedetto et al. (2025) also find that a mild tax combined with regulation and subsidy survives voters better than a high tax alone.
+
+## Will the policy last?
+
+**Carbon prices usually survive a change of leader, but fuel price reforms rarely do.** In the records used here, only Australia and Canada ended a national carbon charge. In countries that kept subsidizing fuel, 87 percent of price reforms were undone within five years (Martinez-Alvarez et al. 2022). At that rate the expected cut from subsidy reform falls from 166 to about 30 Mt a year, so automatic pricing matters more than the first price rise (appendix K).
+
+# Alternatives to ordinary crediting
+
+**Three ideas from companion papers change the reason to wait, and one removes it.** They are use-it-or-lose-it funds, rewards tied to keeping a policy, wider guarantees, and a carbon component of VAT on imports.
+
+## Reward schemes at equal cost
+
+**A reward that shrinks with time beats ordinary policy crediting by about 30 percent.** All schemes below have an expected donor cost of up to \$20 billion and a 5 percent yearly chance of opening. Results use the comprehensive model, which includes the risk of repeal.
+
+| Scheme | Extra cuts to 2050, Mt | Donor cost per extra tonne |
+| --- | --- | --- |
+| Use it or lose it, clock starts at launch | 1,993 (1,011 to 2,762) | \$10 |
+| Policy crediting, early movers excluded | 1,530 (790 to 2,104) | \$13 |
+| Sustainability-linked lending | 652 (435 to 925) | \$31 |
+| Smaller rewards for late joiners | 513 (158 to 894) | \$39 |
+| Policy crediting, early movers paid | 478 (164 to 792) | \$42 |
+| Climate Investment Trust accounts | 422 (317 to 541) | \$47 |
+| Guarantee capacity per tonne cut | 406 (305 to 544) | \$1, but only \$0.5 billion can be used |
+
+**The advantage depends on belief.** If governments expect the deadline to slip, the use-it-or-lose-it fund does no better than policy crediting. The US wind tax credit and the Clean Technology Fund both kept moving theirs, so the schedule should be fixed in law or contract. Trust accounts and linked loans work mainly by making repeal costly, and that effect is assumed (appendix K). The risk of a debt crisis lowers the gain from most schemes by 1 to 4 percent and leaves the order as it is (appendix N).
+
+## Derisking
+
+**Cheaper finance removes a real barrier, but rarely starts a policy.** In the Nigerian example, guarantees cut the price of solar power from \$72 to \$56 per megawatt-hour and double the affordable pace of building. Yet expected cuts from guarantees alone stay near 10 Mt a year across developing countries, and adding them to a target and tax brings no more. They look more useful as a reward for early action (appendix M). Counting what the host government pays when its utility falls behind makes them slightly less attractive, and changes no ranking (appendix N).
+
+## Rainforest rewards
+
+**A payment per hectare rewards forest that stands, but gives little reason to cut less of it.** The Tropical Forest Forever Facility plans to pay up to \$4 a hectare a year, less \$400 for each hectare lost, and nothing where more than 0.5 percent is lost a year. I tested it on 52 tropical countries with forest cost estimates from Kindermann et al. (2008).
+
+In a rough test the payment adds 14 Mt of cuts a year for \$2.8 billion, against 183 Mt for \$5.3 billion with credits at \$15 a tonne. Halving deforestation would earn a country about \$2 a tonne under the facility, against costs of \$7 to \$18 (appendix J).
+
+## A carbon component of VAT
+
+**This is the one incentive here with no reason to wait.** If the EU and European Economic Area charged embodied carbon inside VAT, exporters would pay less as their national grids got cleaner, or if they already priced carbon at home. There is no baseline to protect. National averages are used, because plant-level data would only move clean power on paper.
+
+**The push is broad but weak.** Even with factory emissions included, \$100 a tonne reaches only 1.6 percent of exporters’ emissions. Expected cuts from a \$50 carbon tax rise from 1,391 to 1,436 Mt a year across 47 exporters. These are upper bounds (appendix M).
+
+# Limits and next steps
+
+**The direction of the results is firmer than their size.** Five limits matter most.
+
+1. **Few adopters.** Fifty countries have a carbon price, and 29 of those are in the European Union or EEA. The political weights are associations, and the income group does much of the work.
+2. **Too many predicted adopters.** The model treats countries without a carbon price as likely to adopt as similar countries are. They have not done so yet, so the 18 expected adopters is probably too high.
+3. **Key settings are assumed.** These include the 10 percent discount rate, five credited years, the chance of a scheme opening, and the values for project and program credits. So far schemes have opened at about 0.4 percent a year per country.
+4. **Some channels are missing.** Padded national forecasts, weaker national targets, bargaining between ministries and the funder’s own behavior are described but not run. Baseline inflation is run only where it means emitting more. The cost of rushing construction (30 percent per doubling of pace) has no source that I could find, so it is tested from 15 to 100 percent.
+5. **Licensed data.** The runs use CPAT’s full data set, part of which is licensed. Only totals for groups of countries are reported, and they have not been reproduced on the public edition.
+
+## What to do next
+
+- **Add the rest of the consumption track,** meaning carbon in goods and imports, charged through VAT.
+- **Find data on veto players and lobby strength,** starting with the Database of Political Institutions, which could not be downloaded for this version.
+- **Collect dates.** When did each government first hear of policy crediting, and what did it do next? Uzbekistan and the Kyrgyz Republic are the first two cases.
+- **Rerun on the public edition of CPAT,** so that others can reproduce the results.
+
+## Advice for a crediting scheme today
+
+- Pay for results without letting the buyer relax its own target, or exclude countries that would have acted anyway.
+- Do not announce a scheme before the money is committed.
+- Credit only the lower end of the estimated cut, and do not let a country’s own recent emissions set the baseline.
+- Give early movers something of value that is not a credit, such as access to guarantees.
+- Set a deadline, and bind yourself to it in law or contract. Goodwill has not been enough.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Appendix: test details {.unnumbered}
+
+## A. Political weights from three reforms {.unnumbered}
+
+**Two other reforms point the same way, but not with the same strength.** I repeated the estimate for strong renewable frameworks (a World Bank RISE score of 50 or more; 42 of 136 countries) and for fuel subsidy reform (7 of 42 large subsidizers).
+
+| Reform | Weight on national gain | Weight on price rises |
+| --- | --- | --- |
+| Carbon price | +1.71 (0.61) | −0.014 (0.004) |
+| Renewable framework | +0.62 (1.18) | −0.161 (0.051) |
+| Fuel subsidy reform | +3.39 (1.90) | −0.018 (0.012) |
+| All three together | +1.68 (0.51) | −0.015 (0.004) |
+
+Standard errors are in brackets. Gains help and price rises hurt in all three. A test rejects identical weights (p = 0.02), mostly because renewable policy reacts more to prices. Using the pooled weights leaves the ranking of policies unchanged. The expected cut from a renewable target moves from 628 Mt to between 423 and 830, depending on how strong a framework must be to count.
+
+## B. Extensions to the model {.unnumbered}
+
+**Project crediting needs its own rule, because reform destroys the income it brings.** If a national policy makes projects non-additional, the country loses project income f. It reforms before a scheme opens only if:
+
+$$
+D \;\geq\; \frac{h\,f}{\rho+h}
+$$
+
+This is Strand’s (2010) point in simple form: offsets can discourage stricter policy, because high emissions leave room for future projects.
+
+**Bending the baseline.** If a country’s own emissions set the baseline, it gains by letting them run higher first. Rosendahl and Strand (2009) show that baselines can inflate several times over in a numerical example. The extra emissions z trade extra credits against their cost at home:
+
+$$
+z^{*} = \frac{\pi\,\omega\,p\,\lambda}{\varphi}\sum_{n=0}^{N-1}\frac{1}{(1+\rho)^{n}}
+$$
+
+λ is the weight of the country’s own record in the baseline, and φ is how costly the extra emissions are at home. CPAT supplies φ: if a \$50 price moves emissions by ΔA, raising them by z takes a subsidy of about 50z/ΔA a tonne. Section 6 reports the runs.
+
+**The funder as a player.** A funder chooses a scheme knowing how governments will respond, and they judge whether its promises will hold. This is the right way to study deadlines and eligibility rules, but it is the heaviest to solve.
+
+## C. Baseline methods compared {.unnumbered}
+
+**Three rules are often suggested, and I tested them.** Start the comparison before the scheme was first discussed. Leave out comparison countries that could themselves be credited. Credit only the lower end of the estimated range. The test treats each of 96 countries without a carbon price in turn, at five launch dates from 2012 to 2020. Its real emissions are the true path without a policy. I then subtract a known cut, about 10 percent of emissions over five years.
+
+**No method measures a cut of this size reliably.** Even the best one misses by about 9 percent of emissions in the typical case. In four cases out of ten its error is larger than the cut it is meant to measure.
+
+| Baseline method | Typical error, % of emissions | Cases where the error exceeds the cut | Credits that are real | Credits that are real if the country first inflates emissions by 10% |
+| --- | --- | --- | --- | --- |
+| Own average, last five years | 14 | 56% | 79% | 60% |
+| Own emissions per unit of GDP, trend, with actual GDP | 11 | 48% | 80% | 44% |
+| Average growth of countries at the same income level | 11 | 48% | 63% | 46% |
+| Synthetic control on emissions | 10 | 48% | 60% | 39% |
+| Synthetic control on emissions per unit of GDP | 9 | 41% | 63% | 43% |
+| The same, lower end of the range | 11 | 50% | 87% | 59% |
+
+Real credits are counted over all countries together, so large emitters dominate. The lower end cuts each baseline by the 80th percentile of the method’s past errors in other countries. In its last column, a quarter of the comparison countries are also holding back a reform.
+
+**Only one of the three rules clearly helps.**
+
+- **Crediting the lower end works best.** It raises the share of real credits from 63 to 87 percent. The price is that the typical country is paid for only a quarter of its true cut.
+- **An earlier comparison trades one error for another.** Stopping it five years before launch takes the bias from a 10 percent inflation down from 11 to 3 percent of emissions. It also doubles the typical error, from 9 to 17 percent.
+- **Leaving out waiting countries changes little.** Even if a quarter of comparison countries wait, the synthetic control barely moves.
+
+## D. Inflated baselines {.unnumbered}
+
+| Design and price | Emissions inflated by | Credits issued, Mt | Net effect if credits are offsets, Mt: no gaming | With gaming |
+| --- | --- | --- | --- | --- |
+| Policy, early movers excluded, \$15 | 1% | 208 | +170 | +122 (40 to 355) |
+| Policy, early movers excluded, \$50 | 5% | 1,399 | +1,443 | +622 (75 to 1,362) |
+| Policy, early movers paid, \$50 | 5% | 3,089 | +128 | −561 (−1,380 to 524) |
+
+**Gaming weakens crediting but does not reverse it, unless early movers are also paid.** The higher the price, the more it matters: at \$50 it removes more than half of the net gain. It does worse among leaders who never expect to lose office, where the net effect at \$15 falls from −19 to −67 Mt. With a date announced five or nine years ahead, countries inflate about twice as much. If inflating also costs a government the revenue and health gains of a carbon tax, almost none of this happens. These runs cover real emissions only. Inflating a forecast on paper is cheaper and is not modeled.
+
+## E. Countries that copy each other {.unnumbered}
+
+**Copying helps crediting slightly and changes no conclusion.** Linsenmeier, Mohommad and Schwerhoff (2022) estimate that a country is more likely to price carbon after large or nearby economies do. I fitted the model to five pairs they report, such as Canada raising the yearly chance in the United States by 16 percent. Extra cuts from policy crediting at \$15 rise from 362 to 368 Mt. Expected cuts from each policy rise by 5 to 6 percent. Waiting spreads too, but less than adoption does.
+
+**Cheaper technology and a limited fund also matter little.** If countries adopt targets as expected, solar and wind would cost about 6 percent less by 2036. A \$20 billion fund at \$15 a tonne would not run out, since the average claim is under \$2 billion.
+
+## F. Single policies and price limits {.unnumbered}
+
+| Policy | Cut if all adopt, Mt a year | Median price rise | Expected cut, Mt a year |
+| --- | --- | --- | --- |
+| Carbon tax, \$50 | 6,131 | 12% | 1,557 |
+| Same tax, rebated by output | 3,959 | 5% | 1,474 |
+| Renewable target, +10 points by 2035 | 2,176 | −2% | 628 |
+| Target with a payment guarantee | 2,049 | −2% | 611 |
+| Guarantee alone | 33 | 0% | 2 |
+
+Values are yearly averages for 2027 to 2036 in 186 countries. Chances of adopting a target or guarantee are borrowed from the estimates for carbon prices, so those rows are weaker evidence. If CPAT’s baseline is limited to solar that is affordable, the target’s expected cut falls to 474 Mt.
+
+**Outside high-income countries, the rebated tax slightly beats the full tax:** 702 Mt against 693. It is a little more likely to be adopted.
+
+**As the limit on price rises tightens, the best choice moves from taxes to targets.** For each country I picked the policy with the highest expected cut among those within the limit.
+
+| Limit on the price rise | Full tax | Rebated tax | Target, alone or with guarantee | Guarantee alone or nothing | Expected cut, Mt a year |
+| --- | --- | --- | --- | --- | --- |
+| None | 105 | 46 | 35 | 0 | 1,816 |
+| 15% | 80 | 60 | 45 | 1 | 1,564 |
+| 10% | 57 | 63 | 63 | 3 | 1,299 |
+| 5% | 13 | 41 | 116 | 16 | 714 |
+| No rise | 0 | 1 | 132 | 53 | 278 |
+
+The middle columns count countries. Rows with a limit also keep the host’s worst-year guarantee payment under 0.25 percent of GDP, and the last two keep losses to the bottom 40 percent under 1 percent of their spending. The limits are illustrative, since no data set says where they lie.
+
+**Among single policies, one rule does nearly as well as choosing country by country.** Use the rebated tax wherever it raises prices by 10 percent or less, which covers 157 countries, and a target elsewhere. That gives 1,254 Mt, or 97 percent of the best possible under that limit. A target everywhere gives about half as much.
+
+## G. Packages run as real combinations {.unnumbered}
+
+**A carbon tax and a renewable target add up almost fully, and the pair beats every single policy.** Together they cut 101 percent of the sum of their separate cuts, against 88 percent for the rebated tax and a target. Prices rise by 9 percent instead of 12. The last two columns are upper and lower cases. In the first, the whole package is one decision with one political cost. In the second, each part must be won separately.
+
+| Package | Cut if all adopt, Mt a year | Median price rise | Expected cut, one deal | Expected cut, in steps |
+| --- | --- | --- | --- | --- |
+| Tax + target | 8,405 | 9% | 2,888 (2,191 to 3,878) | 1,806 |
+| Rebated tax + target | 5,412 | 4% | 2,224 (1,862 to 2,743) | 1,441 |
+| Subsidy reform + rebated tax + target | 5,930 | 4% | 2,280 (1,896 to 2,829) | 1,418 |
+| Subsidy reform + tax | 6,564 | 12% | 1,623 (1,239 to 2,372) | 1,199 |
+| Tax rising to \$100, equal dividend | 8,071 | 18% | 1,678 (1,331 to 2,494) | 1,710 |
+| Target + guarantee, power price from 2032 | 3,135 | 0% | 840 (666 to 1,123) | 717 |
+
+**Packages raise what is possible under the 10 percent limit from 1,299 to 2,252 Mt a year.** A simple rule again comes close. Use tax plus target where it fits the limit (111 countries), the rebated tax plus target where only that fits (50), and a target alone in the other 25. It gives 2,160 Mt if each package is one deal, and 1,416 Mt if each part must be won separately. Replacing the target alone with the production charge and target (appendix H) lifts the first figure to 2,439 Mt.
+
+## H. Production and consumption prices {.unnumbered}
+
+**Splitting the carbon price solves the visible price problem.** Companion Paper 1.1 proposes two tracks. Producers pay a charge that is returned by output, so average prices hardly move. Consumers pay a separate charge. I ran both at \$50 in CPAT.
+
+| Policy | Cut if all adopt, Mt a year | Median price rise | Expected cut, Mt a year |
+| --- | --- | --- | --- |
+| Production track | 2,828 | 0% | 927 (758 to 1,188) |
+| Consumption track | 1,131 | 5% | 322 (260 to 418) |
+| Production track + target | 4,296 | −2% | 1,560 (1,290 to 1,943) |
+
+The tighter the limit on price rises, the more this helps. Expected cuts from the best choice in each country are:
+
+| Limit on the price rise | Policies and pairs on all fuels, Mt | With the production track added, Mt |
+| --- | --- | --- |
+| 10% | 2,157 | 2,445 |
+| 5% | 953 | 1,751 |
+| No rise | 323 | 1,029 |
+
+**The production track raises almost no money, and the consumption track does.** Revenue from the first covers the loss of fossil power producers in only 15 percent of countries. The second raises the median country’s gain by 0.20 percent of GDP. CPAT covers the fuel part of the consumption track. Carbon in goods and imports is not in these runs. OECD data suggest that a full consumption charge would have a base about 19 percent larger than production in the median high-income country, and 3 percent larger elsewhere.
+
+## I. Bargaining inside the state {.unnumbered}
+
+**The data show who would lose, but not how much say each has.** I tested whether federal countries, democracies or state power monopolies differ in adopting carbon prices or renewable policies. None of the effects is clear. I found no data across countries on the power of ministries, regions or lobbies, so I added no such term.
+
+## J. Rainforest rewards {.unnumbered}
+
+| Scheme | Extra cut, Mt a year | Paid, \$ billion a year |
+| --- | --- | --- |
+| \$4 a hectare | 14 | 2.8 |
+| Credits at \$5 a tonne | 64 | 1.2 |
+| Credits at \$15 a tonne | 183 | 5.3 |
+
+Halving deforestation would earn a country about \$2 a tonne under the facility, against costs of \$7 to \$18. About \$2.5 billion a year would go to countries that change nothing. It has one advantage: it leaves no reason to wait. The test is rough. It borrows the response to money from carbon pricing, leaves out the local benefits of forest and the farm lobby, and overstates the area covered in dry countries. Keeping intact forest standing is a goal in itself that it does not value.
+
+## K. How long policies last, and who keeps deadlines {.unnumbered}
+
+**Carbon prices have mostly lasted, and fuel subsidy reforms mostly have not.** In 887 country-years, Australia ended its carbon price, and Canada ended its charge on consumer fuel. That is 0.2 percent a year overall and about 1 percent outside the EU, or 1 to 4 percent at each change of leader. I had assumed 10 percent. By contrast, Martinez-Alvarez et al. (2022) follow 118 price reforms in 19 countries that kept subsidizing fuel. Within one year 62 percent had been undone, and within five years 87 percent. At that rate a subsidy reform is in force for only about 18 percent of its first ten years. Its expected cut falls from 166 to about 30 Mt a year. Automatic price adjustment matters more than the first price rise. Other counts find far fewer reversals. Gasim et al. (2024) call 12 percent of 400 reform episodes in 43 countries reversed, and the IMF’s 2025 Fiscal Monitor about 17 percent of measures. They do not follow the same countries or define reversal in the same way, so this advice rests on a contested number.
+
+- **The deadline must be believed.** With no belief the use-it-or-lose-it fund cuts 1,530 Mt, the same as policy crediting. With half belief it cuts 1,768, and with full belief 1,993. Past funders give little reason for belief. The US wind tax credit was extended after every expiry from 1999 to 2019. The Clean Technology Fund postponed its closing clause indefinitely in 2019. The Millennium Challenge Corporation’s five-year limit has held better, because it is set by law. Five of its programs got up to a year more in the pandemic, and that took an act of Congress.
+- **Trust accounts and linked loans mainly protect policy.** Most of their gain rests on an assumption that losing the reward halves the chance of repeal. Without it, the Trust’s gain falls from 422 to 63 Mt. If repeal is as rare as the record of carbon prices suggests, the gain is 196 Mt, and 438 instead of 652 for linked loans. The nearest evidence for the halving is that projects with a development bank have about half the odds of failing (Jandhyala 2016).
+- **Money a leader cannot touch is worth little to them.** A dollar locked in a Trust account is worth about 15 cents to the median leader, against \$1.20 for budget cash.
+
+## L. Timing of a scheme {.unnumbered}
+
+**A firm date does better than a vague chance, but long notice is costly.** At \$15, a scheme certain to open in one year adds about 1,030 Mt by 2050. With five years’ notice it adds 830, and with nine years’ notice, as for the European Union’s 2036 start, 670. Five years’ notice doubles the number of countries that wait, from 0.2 to 0.4. The certainty of payment more than makes up for it.
+
+## M. Derisking and the carbon component of VAT {.unnumbered}
+
+**Cheaper finance removes a real barrier, but rarely starts a policy.** In the Nigerian example, guarantees as the Multilateral Investment Guarantee Agency (MIGA) sells them cut the cost of capital from 12.0 to 8.2 percent. The price of solar power falls from \$72 to \$56 per megawatt-hour, and the fastest affordable pace doubles from 0.7 to 1.4 gigawatts a year.
+
+Across 137 developing countries, solar passes the price test in 85 today and 108 with this cover. Expected cuts from guarantees alone still stay near 10 Mt a year, because adoption is unlikely where they would help most. Currency depreciation and construction risk are not covered. In the package runs, adding a guarantee to a target and a rebated tax does not raise expected cuts (2,179 against 2,224 Mt a year). Guarantees look more useful as a reward for early action, and for lowering the cost of a target.
+
+**The push is broad but weak.** At \$100 a tonne, the charge on electricity use would raise about \$30 billion a year, and \$62 billion with factory emissions included. It reaches only 1.6 percent of exporters’ emissions even then. Expected cuts from a \$50 carbon tax rise from 1,391 to 1,436 Mt a year across 47 exporters. Most of that comes from deducting carbon prices already paid. These are upper bounds, because they assume exporters keep the whole saving. Charging by national averages also gives up the single default for all origins in companion Paper 1.3, which is the main legal risk.
+
+## N. Link to the risk model of guarantees and funds {.unnumbered}
+
+**Guarantees and late rewards both look slightly worse once their risks are counted, and no ranking changes.** The costs come from companion note 6.9, which models utility arrears, debt crises and currency crashes together.
+
+**Host governments pay nearly as much as the cover costs.** When a utility falls behind, its government ends up paying. At the 1.4-point saving used here, that is about \$3.9 million a year per gigawatt, next to \$4.2 million for the cover itself and a saving of \$9.3 million. In the median country the host’s part is 0.01 percent of GDP. Charging it lowers the expected cut from a target with a guarantee from 637 to 635 Mt a year in the comprehensive model. A target without cover gives 659. If the Bank holds capital for its own loss record instead of 20 percent, cover costs \$0.4 million and the figure is back to 637.
+
+**As a reward, guarantee capacity loses about 6 percent.** Its gain falls from 406 to 383 Mt, because hosts hand back about 42 percent of the saving.
+
+**Debt crises lower the value of waiting money a little.** In any year 1.9 percent of countries enter one, and I assume that this ends the reward. High-income countries are left out.
+
+| Scheme, \$20 billion | Before, Mt | With debt crises, Mt |
+| --- | --- | --- |
+| Use it or lose it, clock starts at launch | 1,993 | 1,962 |
+| Policy crediting, early movers excluded | 1,530 | 1,513 |
+| Sustainability-linked lending | 652 | 652 |
+| Smaller rewards for late joiners | 513 | 491 |
+| Policy crediting, early movers paid | 478 | 461 |
+| Climate Investment Trust accounts | 422 | 413 |
+
+The effect could go the other way. If leaders rush to claim a reward before a crisis can take it away, policy crediting gives 1,630 Mt and the use-it-or-lose-it fund 2,066.
+
+**I found no good evidence that a policy loan or a retired coal plant leads to reform that lasts, so neither is in the model.** World Bank policy loans go with better policy scores while a country is engaged, but the study does not test what happens after the loans end ([Moll and Smets 2018](https://documents1.worldbank.org/curated/en/616021542116899115/pdf/WPS8645.pdf)). The coal record is discouraging. Indonesia [dropped the early closure of Cirebon-1](https://news.mongabay.com/2026/01/indonesia-backs-away-from-coal-exit-test-case-amid-financial-and-political-pushback/), its test case, in December 2025, and its carbon tax has been postponed repeatedly. South Africa [kept three old coal stations running until at least 2030](https://www.power-technology.com/news/eskom-extends-coal-plant-operations-2030). Until better evidence exists, a retired plant should count only for its own tonnes.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# References and how far each was checked {.unnumbered}
+
+**No source was read from end to end, so check wording and numbers at source before quoting.** The entries are grouped by what was read. Volume and page details should be confirmed before submission.
+
+## Part of the text read {.unnumbered}
+
+- Abadie, Alberto. 2021. “Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects.” *Journal of Economic Literature* 59 (2).
+- Bayer, Patrick, and Michaël Aklin. 2020. “The European Union Emissions Trading System Reduced CO₂ Emissions Despite Low Prices.” *PNAS* 117.
+- Csanadi and Helmeci. 2025. “[The Just Energy Transition Partnership Crossroads](https://carnegieendowment.org/research/2025/10/the-just-energy-transition-partnership-crossroads?lang=en).” Carnegie Endowment for International Peace.
+- Godal, Odd, and Bjart Holtsmark. 2010. Discussion Paper 626, Statistics Norway. Source for Helm (2003), *Journal of Public Economics* 87 (12), which was not read.
+- Harstad, Bård. 2010. “The Dynamics of Climate Agreements.” CESifo Working Paper 2962.
+- Harstad, Bård. 2020b. “The Conservation Multiplier.” Working paper.
+- Heijmans, Roweno. 2022. “The Global Climate Game.” Work in progress.
+- Mehling, Michael. 2018. MIT CEEPR Working Paper 2018-017.
+- Öhler, Hannes, Peter Nunnenkamp, and Axel Dreher. 2012. “Does Conditionality Work? A Test for an Innovative US Aid Scheme.” *European Economic Review* 56 (1): 138–153. Figures are from the [working paper](https://www.ifo.de/DocDL/cesifo1_wp3454.pdf).
+- Probst, Benedict, et al. 2024. *Nature Communications* 15: 9562.
+- Rosendahl, Knut Einar, and Jon Strand. 2009. World Bank Policy Research Working Paper 4931.
+- Seymour, Frances, Nancy Birdsall, and William Savedoff. 2015. “The Indonesia–Norway REDD+ Agreement: A Glass Half-Full.” CGD Policy Paper 56.
+- UNFCCC. Baseline standard for the Article 6.4 mechanism, A6.4-STAN-METH-004, version 2.0.
+- World Bank. 2026. “[How Central Asia Is Pioneering a Scalable Solution for Energy Reform](https://www.worldbank.org/en/news/feature/2026/06/29/how-central-asia-is-pioneering-a-scalable-solution-for-energy-reform).” June 29.
+
+## Abstract or summary page read only {.unnumbered}
+
+- **Motives of leaders and voters:** Acemoglu and Robinson 2006 (*APSR* 100); Besley and Persson 2009 (*AER* 99 (4)); Brollo et al. 2013 (*AER* 103 (5)); Dechezleprêtre et al. 2025 (*AER* 115 (4)); Dolphin, Pollitt, and Newbery 2020 (*Oxford Economic Papers*); Douenne and Fabre 2022 (*AEJ: Economic Policy* 14 (1)); Fernández and Rodrik 1991 (*AER* 81 (5)); Fredriksson and Svensson 2003; Furceri, Ganslmeier, and Ostry 2021 (IMF Working Paper 21/156); Grossman and Helpman 1994 (*AER* 84 (4)); Levi, Flachsland, and Jakob 2020 (*Global Environmental Politics* 20 (2)); McCulloch et al. 2021 (IDS Working Paper 556); McGuire and Olson 1996 (*JEL* 34 (1)); Mercer 2005 (*Annual Review of Political Science* 8); Olson 1993 (*APSR* 87 (3)); Robinson, Torvik, and Verdier 2006 (*Journal of Development Economics* 79 (2)); Sheffer et al. 2018 (*APSR* 112 (2)).
+- **States over time and between states:** Alesina and Drazen 1991 (*AER* 81 (5)); Alesina and Tabellini 1990 (*Review of Economic Studies* 57 (3)); Battaglini and Harstad 2020 (*JPE* 128 (2)); Beccherle and Tirole 2011 (*Journal of Public Economics* 95 (11)); Bourlès, Laurent-Lucchetti, and Rochet 2025 (CEPR Discussion Paper 20863); Clist 2016 (*World Bank Research Observer* 31 (2)); Dollar and Svensson 2000 (*Economic Journal* 110 (466)); Fankhauser, Gennaioli, and Collins 2016 (*Climate Policy* 16 (3)); Harstad 2020a (*JPE* 128 (7)); Kalkuhl, Steckel, and Edenhofer 2020 (*JEEM* 100); Kydland and Prescott 1977 (*JPE*); Martimort and Sand-Zantman 2016 (*JEEA* 14 (3)); Meckling, Sterner, and Wagner 2017 (*Nature Energy* 2); Nordhaus 2015 (*AER* 105 (4)); Pahle et al. 2018 (*Nature Climate Change*); Putnam 1988 (*International Organization* 42 (3)); Svensson 1997 (World Bank Policy Research Working Paper 1740).
+- **Timing and options:** Dixit and Pindyck 1994 (*Investment under Uncertainty*, Princeton University Press; publisher’s description only); Freixas, Guesnerie, and Tirole 1985 (*Review of Economic Studies* 52 (2)); Grenadier 2002 (*Review of Financial Studies* 15 (3)); Grenadier and Wang 2007 (*Journal of Financial Economics* 84 (1)); Harstad 2011 (NBER Working Paper 17409); Hassett and Metcalf 1999 (*Economic Journal* 109 (457)); Lemoine 2017 (*Review of Economics and Statistics* 99 (3)); Rust 1987 (*Econometrica* 55 (5)).
+- **Crediting and policy effects:** Andersson 2019 (*AEJ: Economic Policy* 11 (4)); Calel et al. 2025 (*AEJ: Applied Economics* 17 (1)); Di Benedetto et al. 2025 (*npj Climate Action* 4: 88); Inchauste and Victor 2017 (World Bank); La Hoz Theuer, Schneider, and Broekhoff 2019 (*Climate Policy* 19 (4): 401–413); Millard-Ball 2013 (*JEEM* 65 (1): 40–55); Schneider 2011 (*Climate Policy* 11 (2)); Schneider and Kollmuss 2015 (*Nature Climate Change* 5 (12)); Stechemesser et al. 2024 (*Science* 385); Strand 2010 (World Bank Policy Research Working Paper 5296); van Benthem and Kerr 2013 (*Journal of Public Economics* 107: 31–46); West et al. 2023 (*Science*; preprint arXiv 2301.03354).
+
+## Read in part, by extract or as a news page {.unnumbered}
+
+- Linsenmeier, Mohommad, and Schwerhoff. 2022. “[The International Diffusion of Policies for Climate Change Mitigation](https://www.imf.org/en/Publications/WP/Issues/2022/06/03/The-International-Diffusion-of-Policies-for-Climate-Change-Mitigation-518899).” IMF Working Paper 22/115.
+- Martinez-Alvarez, Hazlett, Mahdavi, and Ross. 2022. “[Political Leadership Has Limited Impact on Fossil Fuel Taxes and Subsidies](https://pmc.ncbi.nlm.nih.gov/articles/PMC9704748).” *PNAS* 119 (47).
+- Jandhyala. 2016. [The case of multilateral development banks](https://ppi.worldbank.org/content/dam/PPI/resources/ppi_publication/theme/The-case-of-multilateral-development-banks-by-Jandhyala2016.pdf). 2,117 projects in 45 countries.
+- Kindermann et al. 2008. [Forest costs](https://pmc.ncbi.nlm.nih.gov/articles/PMC2483236), taken from the author’s fiscal dashboard, not read for this note.
+- Congressional Research Service. [The Renewable Electricity Production Tax Credit: In Brief](https://www.everycrsreport.com/reports/R43453.html), R43453.
+- Bretton Woods Project. 2019. [Climate Investment Funds quietly postpone decision on sunset clause](https://www.brettonwoodsproject.org/2019/07/climate-investment-funds-quietly-postpone-decision-on-how-to-implement-sunset-clause/).
+- Millennium Challenge Corporation. [Annual Report 2021](https://www.mcc.gov/resources/story/section-ar-2021-driving-progress/).
+- World Carbon Pricing Database (Dolphin and Xiahou), start years as listed on [DataHub](https://datahub.io/core/carbon-pricing).
+- Our World in Data. [Learning curves](https://ourworldindata.org/learning-curve): solar modules cost 20 percent less for each doubling.
+- Tropical Forest Forever Facility terms: [World Resources Institute](https://www.wri.org/insights/financing-nature-conservation-tropical-forest-forever-facility) and [Dialogue Earth](https://dialogue.earth/en/forests/the-tropical-forest-forever-facility-turns-one/). Forest areas: Worldometer, from FAO data.
+
+- Gasim, Agnolucci, Ekins, and Yaseen. 2024. “[The Determinants of Successful Energy Subsidy Reforms](https://www.kapsarc.org/wp-content/uploads/2024/12/KS-2024-DP74-The-Determinants-of-Successful-Energy-Subsidy-Reforms-A-Logistic-Regression-Analysis.pdf).” KAPSARC Discussion Paper KS-2024-DP74.
+- International Monetary Fund. 2025. [Fiscal Monitor, chapter 2](https://meetings.imf.org/-/media/Files/Publications/fiscal-monitor/2025/English/ch2.ashx).
+- Moll, Peter, and Lodewijk Smets. 2018. “[Is It the Journey That Matters? A Fresh Look at the Impact of World Bank Policy Lending](https://documents1.worldbank.org/curated/en/616021542116899115/pdf/WPS8645.pdf).” World Bank Policy Research Working Paper 8645.
+- Mongabay, January 2026, and Power Technology, May 2024: news reports on coal plants in Indonesia and South Africa, linked in appendix N.
+
+## Not verified {.unnumbered}
+
+- [VERIFY: Pindyck 2002, *Journal of Economic Dynamics and Control* 26. Only the catalog record was found. The description in section 4 rests on the abstract of an earlier 2001 version.]
+- [VERIFY: fuel subsidies of 11.5 percent of GDP in Uzbekistan. Taken from IMF data in the author’s fiscal dashboard, not from the IMF’s own release.]
+- [VERIFY: the European Union’s 2040 rules on credits. The page read is Parliament’s vote, before the Council’s final approval.]
+- [VERIFY: the 1.2 value for budget revenue (working paper 6.3) and the VAT design (Paper 1.3). Both are unpublished drafts.]
+
+## Model and data {.unnumbered}
+
+The model numbers come from the author's Sovereign Incentives Model, run on January 1, 2027 on results from CPAT, the World Bank and International Monetary Fund's Climate Policy Assessment Tool, for 186 countries. CPAT was run with its full data set, part of which is licensed. The results have not been reproduced on CPAT's public edition, and could change there. Only totals and averages for groups of countries are reported, and the country inputs and outputs are not published. The Nigerian example uses public data only. Leader turnover is from the REIGN data set, which ends in 2021. Costs of guarantees are from companion note 6.9. Figure 1 is made by `2.Source/make_figure.py`.

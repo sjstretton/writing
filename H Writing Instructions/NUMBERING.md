@@ -30,6 +30,7 @@ On 31 Oct 2026 (later the same day) papers 1.3 and 1.4 swapped places so that th
 | | 4.1 | Reward the Stock as Well as the Flow (notional capitalized value) | 3.1 |
 | | 4.2 | The Climate Investment Trust | 3.2 |
 | | 4.3 | Codify Sustainability-Linked Sovereign Lending | 3.3 |
+| | 4.5 | Why Act if You Might Be Paid to Act? Sovereign incentives and policy crediting (new, 1 Jan 2027; awaiting review in `B Theory and Research/`) | – |
 | `5.Modelling` | 5.0 | Overview: Models a Finance Ministry Can Audit | 4.0 |
 | | 5.1 | The CPAT Mitigation Module: Methods in Brief | 4.1 |
 | | 5.2 | CPAT-AI: Rebuilding a Policy Model | 4.2 |
