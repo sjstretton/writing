@@ -2,9 +2,10 @@
 
 Starts from the PriceFeasibility screen of paper 6.5 (2.Source/pricing_screen.py: limits F1 to F3
 on a carbon tax and a feebate), and adds what a financial mechanism changes: the tariff, incumbents'
-output and the host's guarantee payments. Limits are placeholders.
+output and the host's guarantee payments. Limits are illustrative: no data set gives them.
 """
-import math
+import csv, math
+from pathlib import Path
 import numpy as np
 from scipy.stats import norm
 
@@ -14,11 +15,17 @@ S_MAX, TAU_SW, E_AVG, E_HI, PHI, P_RES, P_W, ELAST, B40, PHASE = .40, 40., .60, 
 SALES = 10.0                 # TWh a year sold in each country
 GDP = 50_000.0               # $m
 U0 = 120.0                   # average cost of supply, $/MWh
-GAP0 = 0.24/1.24             # share of cost not recovered: tariffs 24% too low (Trimble et al. 2016, median)
+GAP0 = 0.24/1.24             # share of cost not recovered where no country figure exists: tariffs 24% too low (Trimble et al. 2016, median)
 AVOID = 50.0                 # running cost of the fossil power displaced, $/MWh
 PU0 = 0.15/1.15              # arrears at that gap (paper 3.1)
 BETA = (norm.ppf(PU0)-norm.ppf(.05))/GAP0   # full cost recovery would cut arrears to 5% of years
 LIMITS = dict(F1=10., F2=.5, F3=15., F4=.25)
+
+
+GAPS = {r["iso"]: float(r["own_gap"]) for r in csv.DictReader(open(Path(__file__).resolve().parent/"country_gaps.csv"))}   # note 6.10: gap on the utility's own costs, 15 countries
+
+
+def gap0(iso, other=GAP0): return GAPS.get(iso, other)
 
 
 def arrears(gap): return float(norm.cdf(norm.ppf(PU0)+BETA*(gap-GAP0)))

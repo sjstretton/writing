@@ -1,12 +1,12 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 6.9, new research awaiting review in B Theory and Research. Joins 6.ModularUpgrades once reviewed.
-# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv; Section 10: 2.Source/scale.py -> scale_results.csv; Section 11: extensions.py -> extensions_results.csv; Section 13: incentives_link.py -> to_incentives.csv; Section 16: parameters.py -> parameter_results.csv. Estimates: 5.Notes/ParameterEstimates. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv; Section 10: 2.Source/scale.py -> scale_results.csv; Section 11: extensions.py -> extensions_results.csv; Section 12.1: country_gaps.py -> country_results.csv; Section 13: incentives_link.py -> to_incentives.csv, link_results.csv (the latter needs a private country file); Section 16: parameters.py -> parameter_results.csv. Estimates: 5.Notes/ParameterEstimates. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Price the Promise"
 subtitle: "A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries"
 short-title: "Price the Promise"
 series: "Theory and Research Note No. 6.9"
-version: "0.6"
+version: "0.7"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
@@ -63,7 +63,7 @@ format:
 
 **Cover makes coal retirement cheaper but does not pay for it.** Solar with half its output stored costs \$84 a megawatt-hour with cover, against \$50 to run an old coal plant. It would need a carbon price of about \$36 a tonne, or \$51 without cover.
 
-**Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
+**Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. With each country's own cost gap the fund's capital hardly changes, because the host pays for arrears. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
 
 # What exists and what this note adds {#sec-adds}
 
@@ -569,7 +569,7 @@ Paper 6.5 screens carbon prices against three political limits, and this model a
 - **F3**, the net loss to coal and oil generators (15 percent of revenue);
 - **F4**, new here, the host's worst-year payment under its guarantee (0.25 percent of GDP).
 
-The limits are placeholders. They show how the system behaves and do not say where the limits lie in any country.
+No data set says where these limits lie in any country [@StrettonN45], so the values are illustrative. They show how the system behaves.
 
 ## From feasibility to risk: tariffs below cost cause arrears {#sec-arrears}
 
@@ -577,7 +577,28 @@ A utility that cannot charge its costs cannot pay its bills. In 39 Sub-Saharan A
 
 $$p_U(g) = \Phi\!\left(\Phi^{-1}(p_U^0) + \beta\,(g-g_0)\right)$$ {#eq-arrears}
 
-with $g_0 = 19$ percent, from that median, and $\beta = 2.7$, chosen so that full cost recovery would cut arrears from 13 to 5 percent of years. The value of $\beta$ is an assumption and the most useful thing to estimate.
+where $g_0 = 19$ percent is that median, at which arrears take their central value of 13 percent of years, and $\beta = 2.7$, chosen so that full cost recovery would cut them to 5 percent.
+
+**Each country can now have its own gap.** Note 6.10 gives the share of its own costs that the electricity sector fails to recover in 15 countries, from budgets, regulators and accounts [@StrettonN610]. Their median is 24 percent, and 19.5 percent in the ten countries of note 3.5, close to the 19 percent used until now. That figure is kept for countries without one of their own. @tbl-gaps compares the arrears that @eq-arrears predicts with those that note 3.5 judged from payment records.
+
+| Country | Gap on own costs | Arrears predicted from the gap | Arrears judged from payments |
+|:---------------|-----------:|-----------:|-----------:|
+| Nigeria | 39% | 28% | 90% |
+| Indonesia | 38% | 27% | 5% |
+| Ghana | 38% | 27% | 50% |
+| Bangladesh | 27% | 18% | 50% |
+| Egypt | 22% | 15% | 20% |
+| South Africa | 17% | 12% | 5% |
+| India | 1% | 5% | 20% |
+| Kenya | 0% | 5% | 20% |
+| Pakistan | 0% | 5% | 50% |
+| Brazil | 0% | 5% | 5% |
+
+: Cost gaps and arrears in ten countries, share of years. Gaps are from note 6.10. The last column is the judgment of note 3.5, guided by reported arrears, and not a measurement. {#tbl-gaps}
+
+**The gap explains part of who pays late, and not the rest.** Indonesia has a large gap, but its budget pays it, so what matters is the gap left after public money arrives. Pakistan's tariff covers its cost on paper, yet unpaid bills and old debts leave producers unpaid. A line fitted to the ten judgments has a slope of 2.0, with a standard error of 1.8. Counting Indonesia's gap as paid raises the slope to 3.8, with a standard error of 1.5. The assumed 2.7 lies between the two, and the data cannot say more. For a country with a record of arrears, use the record.
+
+**Country gaps change what the host pays and barely change what the fund needs.** With each country's own gap, the program of 10 gigawatts needs \$45 million of capital, against \$46 million with one gap for all. It is worth \$96 million a year where nothing backs the utility, against \$88 million, and still \$4 million where the host guarantees. With the arrears judged in note 3.5, hosts pay \$127 million a year in place of \$66 million. The fund still needs \$44 million, because it pays only when a government fails too.
 
 ## From risk to feasibility: tariff relief and host payments {#sec-relief}
 
@@ -607,14 +628,14 @@ $$\frac{d\tau}{d\delta} = -\frac{p_w-c_f}{e_{hi}\,(1-\varphi)}$$ {#eq-room}
 
 # The link to the incentives model {#sec-link}
 
-**This half of the link runs; the other half is specified.** The code writes what the incentives model needs and reads a file in the form that model would supply. So far the file it reads is an invented example. This model answers what a promise costs. The sovereign incentives model answers whether a government acts. The link sends three things and takes back three.
+**Both halves of the link now run.** The code writes what the incentives model needs and reads a file which that model writes, with one row for each of 75 developing countries [@StrettonN45]. The file draws on country results from the Climate Policy Assessment Tool (CPAT), which are licensed, so this note reports totals only. This model answers what a promise costs. The sovereign incentives model answers whether a government acts. The link sends three things and takes back three.
 
 - *Out:* what cover saves per gigawatt, what it costs under each way of holding capital, and the host's yearly and worst-year payments; the loss rate on guarantee capacity and loans, by standing; and the chance of a debt crisis.
 - *Back:* for each country, the gigawatts it would cover, the chance that it acts without cover, and its net gain. Cost recovery and turnover come with them.
 
-The code then prices cover for the countries that are likely to act, adds it to each government's gain, and repeats until the fee settles. It takes two to four rounds.
+The code then prices cover for the countries that are likely to act, adds it to each government's gain, and repeats until the fee settles. It takes three to six rounds, after which any change is negligible.
 
-**The cost of cover in the incentives model should fall if a fund holds the capital.** It now uses \$4.2 million a year per gigawatt, which is this note's figure for idle capital at 20 percent. @tbl-link gives the alternatives.
+**The cost of cover in the incentives model should fall if a fund holds the capital.** Its main runs use \$4.2 million a year per gigawatt, which is this note's figure for idle capital at 20 percent. @tbl-link gives the alternatives.
 
 | Who holds the capital | Nothing backs the buyer | Host guarantees already |
 |:---------------------------------------------|---------:|---------:|
@@ -626,7 +647,22 @@ The code then prices cover for the countries that are likely to act, adds it to 
 
 : Cost of three years of cover, \$ million a year per gigawatt. The credit line is charged at 0.5 percent a year, an assumption. Where the host guarantees already, the saving left after the host's payments is \$0.83 million, less than a fund with strain costs. {#tbl-link}
 
-**Cover alone moves few governments.** In an example of ten invented countries that would each build 0.5 to 2 gigawatts, cheap cover raises the average chance of acting from 20.8 to 21.5 percent where nothing backs the utility, and not at all where the host does. At most \$9 million a year per gigawatt is small beside a national economy. The example uses a placeholder for how strongly governments respond, which the incentives model estimates.
+**Cover alone moves few governments.** Without cover, the 75 countries have an average chance of 7.2 percent of adopting the renewable target that cover would support, and 88 gigawatts can be expected. @tbl-link75 shows what cover adds. Where nothing backs the utility, cover from a fund of solar stakes raises the expected capacity to 97 gigawatts, and the average chance to 7.7 percent. Where the host already guarantees, its own payments for arrears cancel the gain. At most \$9 million a year per gigawatt is small beside a national economy.
+
+| Who holds the capital | Nothing backs the buyer | Host guarantees already |
+|:---------------------------------------------|---------:|---------:|
+| *No cover* | 88 | 88 |
+| Bank, 20 percent of the amount covered | 93 | 85 |
+| Bank, on its loss record | 94 | 86 |
+| Fund of solar stakes, 20 percent, with strain and credit line | 97 | 87 |
+| *Same, if governments respond more strongly (0.35)* | 101 | 87 |
+| *Same, if they respond less strongly (1.29)* | 91 | 88 |
+
+: Gigawatts expected in 75 developing countries once cover is offered at cost (simulated). The last two rows give the range of the weight on net gain. A few large countries hold most of the total. {#tbl-link75}
+
+**How strongly governments respond is now an estimate.** The incentives model finds that a gain of 0.52 percent of GDP a year moves the log-odds of acting by one. That is its comprehensive version, which also supplies each country's chance of acting, so the two agree. Its simple version gives 0.56 percent, with a 90 percent range of 0.35 to 1.29. The whole range leaves the conclusion unchanged.
+
+**Two inputs are weaker than they look.** Eight of the 75 countries have their own cost gap from note 6.10. The rest use International Monetary Fund (IMF) prices against the full cost of supply, which overstates the gap where fuel is sold cheaply at home. Setting them all to 19 percent leaves the fund's totals in @tbl-link75 the same after rounding. And the cost of cover is taken from the program of 10 gigawatts, although far more would be covered here. The Bank's own capital shows what that hides. On its loss record, the fee that the loop settles on is \$2.9 million a year per gigawatt, against \$0.43 million in @tbl-link, because a few large countries dominate the risk.
 
 **A promised reward should be discounted for crises as well as elections.** A reward of \$1 a year for ten years is worth \$6.3 today to a government that discounts at 10 percent, \$3.6 if it may lose office at 16 percent a year, and \$3.4 if a debt crisis may also end it.
 
@@ -719,7 +755,7 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 
 # Limits {#sec-limits}
 
-**The evidence behind the numbers is uneven.** @sec-params shows which are estimated and which are judgments. No public source records utility arrears by country and year, so the link between arrears and debt crises is not estimated. The estimates treat all countries as alike, and the links between countries rest on a few waves of crises, above all 1982 and 1983. The numbers most worth estimating next are that link, $\beta$, the standing of each guarantor by country, and the political limits.
+**The evidence behind the numbers is uneven.** @sec-params shows which are estimated and which are judgments. No public source records utility arrears by country and year, so the link between arrears and debt crises is not estimated. The estimates treat all countries as alike, and the links between countries rest on a few waves of crises, above all 1982 and 1983. The numbers most worth estimating next are that link, $\beta$ (@sec-arrears shows how little ten countries can say about it), the standing of each guarantor by country, and the political limits.
 
 **The model leaves out some risks.** Construction delay, output risk and the chance that the plants would have been built anyway are treated in note 3.5. @sec-care shows how much carelessness the results can bear, and not how much there is. Prices of reinsurance, the market price under a contract for difference, and the costs of wind, lines and batteries are stylized or taken from other markets. The model also assumes that the fund itself always pays. A fund whose capital is set at the 99.5th percentile fails once in 200 contracts, and investors would charge something for that.
 
@@ -793,7 +829,9 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 | Wind; line; battery: cost, running cost per kW a year, life | \$1,300, \$35, 25; \$300, \$6, 40; \$500, \$10, 20 | Assumption; @Ember2025Storage for the battery |
 | Market price under a contract for difference | 80% of the contract price; s.d. 25 points | Assumption |
 | Emissions of an old coal plant; its running cost | 0.95 t/MWh; \$50/MWh | Paper 6.5; assumption |
-| Gain that moves the log-odds of acting by one | 0.5% of GDP | Placeholder |
+| Gain that moves the log-odds of acting by one | 0.52% of GDP; tested from 0.35% to 1.29% | Estimate, @StrettonN45 |
+| Share of cost not recovered: by country; elsewhere, $g_0$ | @tbl-gaps and five others; 19% | @StrettonN610; @Trimble2016 |
+| Response of arrears to that gap, $\beta$ | 2.7 | Assumption, compared with ten countries in @sec-arrears |
 | Power system: sales, average cost, GDP | 10 TWh, \$120/MWh, \$50 billion | Assumption |
 | Running cost of displaced plants, $c_f$ | \$50/MWh | Assumption |
 | Carbon price response, pass-through, wholesale price | As in paper 6.5, Table 4 | Paper 6.5; stylized |
@@ -802,6 +840,6 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 
 # Appendix C. Code and checks {.unnumbered}
 
-The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where, `scale.py` those in @sec-scale, `extensions.py` those in @sec-ext, `parameters.py` those in @sec-params and `incentives_link.py` those in @sec-link. A new mechanism is one line.
+The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where, `scale.py` those in @sec-scale, `extensions.py` those in @sec-ext, `parameters.py` those in @sec-params, `country_gaps.py` those on countries in @sec-arrears and `incentives_link.py` those in @sec-link. A new mechanism is one line.
 
-Twenty automated checks pass. The model reproduces four sets of published results in this series: with the old assumptions, the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, that shares which behave like bonds replace cash one for one, that plant-specific risk falls with the square root of the number of plants, that losses on the Bank's own loans match its record when standing is full and do not change when the cover is worth as much as a loan, that the credit line counts calls until they are repaid, that the limit in Proposition 11 matches a run with more arrears, that late payments which are repaid add calls and no loss, that spells of arrears last as long as they are set to, that changing the parameters for a test leaves the main case as it was, that storage costs match their source, and that the incentives link settles and leaves a government with no gain unmoved.
+Twenty-one automated checks pass. The model reproduces four sets of published results in this series: with the old assumptions, the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, that shares which behave like bonds replace cash one for one, that plant-specific risk falls with the square root of the number of plants, that losses on the Bank's own loans match its record when standing is full and do not change when the cover is worth as much as a loan, that the credit line counts calls until they are repaid, that the limit in Proposition 11 matches a run with more arrears, that late payments which are repaid add calls and no loss, that spells of arrears last as long as they are set to, that changing the parameters for a test leaves the main case as it was, that storage costs match their source, that a country's own cost gap is used where there is one, and that the incentives link settles and leaves a government with no gain unmoved.

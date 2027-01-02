@@ -70,8 +70,13 @@ class Checks(unittest.TestCase):
         self.assertEqual(q, (E.Q0, FF.WAIT, dict(E.LOAD)))
     def test_storage_cost(self): self.assertAlmostEqual(X.storage(.07), 65, places=6)   # Ember 2025
     def test_link(self):                               # a gain of zero changes nothing; more gain, more action; the loop settles
-        self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4
+        self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(iso="S", gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4
         a, b = (L.loop(C, .4, s, sims=4000) for s in (2., 18.)); self.assertGreater(b["gw"], a["gw"]); self.assertLess(len(b["path"]), 12)
+
+    def test_country_gaps(self):                       # a country's own gap is used where there is one; the median country sits at 13%
+        self.assertEqual(F.gap0("IND"), .01); self.assertEqual(F.gap0("S", .3), .3); self.assertAlmostEqual(F.arrears(F.GAP0), F.PU0)
+        C = [dict(iso=i, gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.6, turnover=.16) for i in ("BRA", "S")]
+        p = L.loop(C, .4, 2., sims=500)["pU"]; self.assertAlmostEqual(p[0], F.arrears(0)); self.assertAlmostEqual(p[1], F.arrears(.6))
 
 
 if __name__ == "__main__": unittest.main()
