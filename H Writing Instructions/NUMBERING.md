@@ -26,6 +26,7 @@ On 31 Oct 2026 (later the same day) papers 1.3 and 1.4 swapped places so that th
 | | 3.2 | From Projects to Asset Classes | 2.2 |
 | | 3.4 | The Energy Transition Swaps a Fuel Bill for a Capital Bill (a review of the literature on 32 stylized facts and what they mean for macroeconomic policy, carbon pricing and development finance; Egypt estimates in an appendix; new, 20 Nov 2026; awaiting review in `B Theory and Research/`; 3.3 is *Time and Chance*) | – |
 | | 3.5 | Lend the Standing, Not the Money: A Risk Framework for World Bank Derisking of Clean Power (new, 1 Jan 2027; awaiting review in `B Theory and Research/`) | – |
+| | 3.6 | Make the Account Pay the Loss: What Cheap World Bank Credit Buys (new, 2 Jan 2027; awaiting review in `B Theory and Research/`) | – |
 | `4.SovereignIncentives` | 4.0 | Overview: Reward Governments, Not Projects | 3.0 |
 | | 4.1 | Reward the Stock as Well as the Flow (notional capitalized value) | 3.1 |
 | | 4.2 | The Climate Investment Trust | 3.2 |
