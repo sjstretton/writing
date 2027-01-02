@@ -1,12 +1,12 @@
 ---
 # MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
 # Note 6.9, new research awaiting review in B Theory and Research. Joins 6.ModularUpgrades once reviewed.
-# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv; Section 10: 2.Source/scale.py -> scale_results.csv; Section 11: extensions.py -> extensions_results.csv; Section 12.1: country_gaps.py -> country_results.csv; Section 13: incentives_link.py -> to_incentives.csv, link_results.csv (the latter needs a private country file); Section 16: parameters.py -> parameter_results.csv. Estimates: 5.Notes/ParameterEstimates. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv; Section 10: 2.Source/scale.py -> scale_results.csv; Section 11: extensions.py -> extensions_results.csv; Section 11.6: accounts.py -> accounts_results.csv; Section 12.1: country_gaps.py -> country_results.csv; Section 13: incentives_link.py -> to_incentives.csv, link_results.csv (the latter needs a private country file); Section 16: parameters.py -> parameter_results.csv. Estimates: 5.Notes/ParameterEstimates. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
 title: "Price the Promise"
 subtitle: "A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries"
 short-title: "Price the Promise"
 series: "Theory and Research Note No. 6.9"
-version: "0.7"
+version: "0.8"
 author:
   - name: "Stephen J. Stretton"
     note: "Writing in a personal capacity."
@@ -47,7 +47,7 @@ format:
 
 **The solar fund still works at a lower return.** Evidence on the cost of capital supports a real return of about 8 percent, not the 10 percent assumed in earlier versions. Refinancing markets also shut more often, in about 15 percent of years. At those values the fund needs \$32 million in solar and \$37 million in bonds. Solar needs less capital than bonds as long as it earns about 6 percent.
 
-**Three things cannot come from the fund.** Claims are paid years before they are recovered, so a credit line of about \$50 million a gigawatt must come from someone other than the Bank. The Bank saves capital only to the extent that its rating agencies recognize the fund: each 10 points of a 20 percent rule not recognized ties up half the capital. And the indemnity must hold. A 1 percent chance that it carries no standing nearly doubles the fund's capital.
+**Three things cannot come from the fund.** Claims are paid years before they are recovered, so a credit line of about \$50 million a gigawatt must come from someone other than the Bank's own balance sheet. Credit parked as collateral is one source. The Bank saves capital only to the extent that its rating agencies recognize the fund: each 10 points of a 20 percent rule not recognized ties up half the capital. And the indemnity must hold. A 1 percent chance that it carries no standing nearly doubles the fund's capital.
 
 **Guarantees can be called before a debt crisis, and that costs cash more than capital.** Ghana's World Bank guarantee was first drawn in 2020, more than two years before the country stopped paying its external creditors, and has since been repaid with interest. If hosts pay late in a quarter of ordinary years with arrears, calls nearly triple. The fund's losses do not change if it is repaid in full.
 
@@ -62,6 +62,8 @@ format:
 **The same fund can stand behind policy loans, and behind more than solar.** Extra policy loans of \$10 billion need a fund of 2.3 percent of their value if they save the borrower 3 points, and 8 to 11 percent if they save little or nothing. Reinsurance does the same job with no assets to manage, at about 1.4 to 2.7 times the cost where there is strain to absorb, and more where there is none. Per dollar of yearly payment, a grid line, a wind farm, a battery and a solar park carry the same payment risk. What differs is the cost of building them and what happens if the line arrives late.
 
 **Cover makes coal retirement cheaper but does not pay for it.** Solar with half its output stored costs \$84 a megawatt-hour with cover, against \$50 to run an old coal plant. It would need a carbon price of about \$36 a tonne, or \$51 without cover.
+
+**Cheap World Bank credit can be parked as collateral, and it works best in front of a guarantee.** One account shared by ten countries protects investors of 10 gigawatts as well as three years of guarantee, with \$228 million. Separate accounts need \$1.5 billion. Placed in front of a guarantee, each dollar replaces a dollar of the credit line that the fund needs. For a loan to a government, parking a credit saves no more than spending it unless the account pays what lenders lose.
 
 **Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. With each country's own cost gap the fund's capital hardly changes, because the host pays for arrears. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
 
@@ -112,7 +114,7 @@ $$\pi = \Phi_2\!\left(\Phi^{-1}(p_U),\,\Phi^{-1}(p_S);\,\rho_{US}\right)$$ {#eq-
 
 # Who pays {#sec-pays}
 
-A mechanism is a list of settings. They are: whether the host government backs its utility; the years of arrears covered, $c$; the standing of the guarantor, $v$; the share of pool losses a fund takes first, $f$; the share of claims met from receipts held abroad, $\lambda$; any balance the host has pledged, $B$; the currency of the contract; and the cost of capital before payment risk, $r_0$. Losses then run down a fixed order.
+A mechanism is a list of settings. They are: whether the host government backs its utility; the years of arrears covered, $c$; the standing of the guarantor, $v$; the share of pool losses a fund takes first, $f$; the share of claims met from receipts held abroad, $\lambda$; any balance the host has pledged, $B$; any account that pays first (@sec-collateral); the currency of the contract; and the cost of capital before payment risk, $r_0$. Losses then run down a fixed order.
 
 1. The utility repays what it can. The shortfall $D$ remains.
 2. In the first $c$ years of an episode, the guarantor pays investors. Outside a debt crisis, the host repays the guarantor.
@@ -143,6 +145,7 @@ and if a fund takes the first loss on a pool of contract value $W$, its cumulati
 | Added policy loans | – | – | 1, less strain | Fund absorbs losses on the loans (@sec-policy) |
 | Reinsured guarantee | Yes, or no | 3 | 1, or unknown | Reinsurers take a share of each loss (@sec-reinsurance) |
 | Contract for difference | Yes | 3 | 1 | Only the top-up over the market price is at risk (@sec-cfd) |
+| Credit parked as collateral | Yes | 0, or 3 behind the account | 1 | Account of 0.26 years of payments if shared, 1.73 if separate (@sec-collateral) |
 
 : Mechanisms as settings of one model. Values in the last column are those used in @sec-results where the mechanism is run. {#tbl-encode}
 
@@ -560,6 +563,51 @@ The third row uses the price of catastrophe bonds, which paid 3.7 times expected
 
 **If nobody pays the difference, it comes back as arrears.** Moving 20 percent of a utility's sales from such coal to solar with storage would raise arrears from 13 to 16 percent of years. The coal owner must also be released from its contract. Indonesia dropped the early closure of its Cirebon-1 plant in December 2025; officials put the penalties at up to \$3.8 billion and the cost of replacement at up to \$1.3 billion [@Mongabay2026]. And closure can be undone. If each year brings a 5 percent chance of reversal, 60 percent of closures still hold after ten years; at 16 percent, 17 percent do. Payment should follow each year the plant stays shut.
 
+## Cheap credit parked as collateral {#sec-collateral}
+
+**Some governments borrow cheaply from the World Bank and pledge the money instead of spending it.** The International Development Association (IDA), the Bank's fund for poorer countries, lends some money at no interest. The borrower invests it in an account and pledges the account to private lenders, who then charge less on something larger. Rwanda's development bank has issued bonds this way since 2023, and Kenya plans a larger loan [@WBRwandaSLB; @WBKenya2026]. Note 3.6 reviews the deals [@StrettonN36]. Here the account becomes a setting of the model.
+
+**Proposition 13 (parking and spending).** *Let a government owe market lenders the rate $r_m$, and let the account earn the safe rate. If in default the account only pays down what lenders are owed, parking a credit saves the same as using it to replace market debt.*
+
+**Proposition 14 (what the account pays).** *Let lenders lose a share $L$ in default. If the account pays what they lose, each dollar makes $1/L$ dollars of the loan safe, until the account reaches a share $L$ of it. More collateral adds nothing.*
+
+With $L$ at 37 percent, a dollar that pays losses does the work of \$2.70. For \$200 million of credit, priced one point above Treasuries, behind a loan of \$500 million, the saving is \$40 million in present value on the first contract and \$115 million on the second. Spending the credit saves \$39 million. So the first thing to ask of such a deal is what the account pays.
+
+**An account can also pay generators when a utility does not.** It sits first in line. The host owes the refill to the World Bank, as it does under a guarantee, so it repays at once unless it is in a debt crisis and stops. I size each account so that investors face the same risk as under three years of guarantee.
+
+| For 10 gigawatts | Three-year guarantee | Separate accounts | One shared account |
+|:-----------------------------------------------|---------:|---------:|---------:|
+| Money in the accounts | 0 | 1,508 | 228 |
+| Fund's capital | 46 | 0 | 0 |
+| Credit line needed | 487 | 0 | 0 |
+| Value a year, nothing backs the utility | 88 | −29 | 73 |
+| Value a year, host guarantees | 4 | −113 | −11 |
+| *Same, parked money costs nothing: nothing backs* | 88 | 92 | 92 |
+| *Same, parked money costs nothing: host guarantees* | 4 | 8 | 8 |
+
+: Three ways to give investors the same protection (simulated), \$ million. The first two rows of values charge 8 percent a year on all public capital, including the accounts, and leave out the cost of the credit line. {#tbl-accounts}
+
+**Accounts should be shared, and whether one beats a guarantee depends on what parked money costs.** One account shared by ten countries needs less than a sixth of the money in ten separate ones, because they seldom run dry together. It equals the guarantee if parking a dollar costs 1.6 cents a year, after the interest it earns. An IDA credit at no interest costs the budget less than nothing by that measure. Credit from the Bank's main lending arm, at about one point above Treasuries, just passes. Public money charged at 8 percent does not. But IDA credit is rationed, and the real cost is what else the allocation could have bought.
+
+**The best place for an account is in front of a guarantee.** @sec-scale leaves one need unmet: a credit line of about \$50 million a gigawatt from someone other than the fund. A shared account can supply it. If both are repaid after five years, each dollar in the account replaces a dollar of credit line, and about 15 cents of the fund's capital as well.
+
+| Shared account in front | Credit line still needed | Fund's capital | Risk charge removed |
+|---------:|---------:|---------:|---------:|
+| 0 | 487 | 46 | 94.7% |
+| 50 | 437 | 37 | 96.4% |
+| 100 | 387 | 29 | 97.8% |
+| 200 | 289 | 16 | 99.2% |
+
+: A shared account in front of three years of guarantee, 10 gigawatts (simulated), \$ million. The credit line assumes that the account is refilled five years after a payment. The other two columns assume that it is refilled when the crisis ends. {#tbl-front}
+
+**What the account holds matters in three ways.**
+
+- *Solar stakes.* An account that is never empty in 199 cases of 200 needs \$344 million in bonds and \$323 million in solar stakes, if returns stay in it. So stakes need no more money, and on \$228 million they would earn \$18 million a year in place of \$5 million. But an account exists to pay at once, and a stake cannot be sold at once. It can hold stakes only as far as someone lends against them.
+- *The hosts' own bonds.* Rwanda's first account held Rwandan government bonds, so the government had the use of the money. If such bonds lose 37 percent in a crisis, separate accounts need 59 percent more money. A shared one needs only 8 percent more, because few hosts are in crisis at once.
+- *Slow refills.* If hosts take five years to refill, the shared account must grow from \$228 to \$267 million. If they pay late in a quarter of ordinary years, as in @sec-line, it removes 93.7 percent of the risk charge in place of 94.7.
+
+**IDA guarantees stretch an allocation further where a country can have one.** One policy note reports that only a quarter of a guarantee counts against the country's allocation, and that countries at high risk of debt distress do not qualify [@FDL37]. Kenya is one of them. For such countries collateral is the route left. I have not confirmed the rule in a World Bank document.
+
 # The link to political feasibility {#sec-feas}
 
 Paper 6.5 screens carbon prices against three political limits, and this model adds a fourth. The screen asks for the largest cut in power sector emissions that keeps each measure below its limit [@StrettonWP65]:
@@ -690,6 +738,7 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 | World Bank guarantee, intermediary, cover | Who pays, and is the guarantor repaid? | 6.9 and 3.5 | Everything |
 | Two-stage finance, securitized pools, future flows | Who holds the first loss? | 6.9 and 3.5 | Losses by layer |
 | Reinsurance, contracts for difference | Who bears the loss or the price? | 6.9 and 3.5 | Everything except the reinsurer's price |
+| Cheap credit parked as collateral | What does the account pay, and who shares it? | 6.9 and 3.6 | Account size, losses, credit line replaced |
 | Policy lending: risk and capital | What does the lender lose? | 6.9 and 3.5 | Loss, strain, fund size |
 | Policy lending: does reform follow? | Does the reward change policy? | Incentives | Loss rate by standing |
 | Coal retirement | Who pays, and will it last? | Both | Replacement cost, chance of reversal |
@@ -759,6 +808,8 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 
 **The model leaves out some risks.** Construction delay, output risk and the chance that the plants would have been built anyway are treated in note 3.5. @sec-care shows how much carelessness the results can bear, and not how much there is. Prices of reinsurance, the market price under a contract for difference, and the costs of wind, lines and batteries are stylized or taken from other markets. The model also assumes that the fund itself always pays. A fund whose capital is set at the 99.5th percentile fails once in 200 contracts, and investors would charge something for that.
 
+**The results on collateral leave out three effects.** A parked credit still counts as government debt. Pledging assets to some lenders leaves less for others, who may charge more. And what a host owes after an account pays adds to its debts to the Bank, so the strain in @sec-strain applies here too. The terms of Kenya's account are not public, so the \$40 and \$115 million are two readings of a deal of that shape and not a valuation of it.
+
 **The feasibility screen is narrow.** It covers the power sector, in one period, with fixed limits. Elections, trust and the quality of institutions enter only through the turnover rate $\chi$.
 
 **The investing fund rests on assumed returns.** The 8 percent return, the cost of a shut market, the shared shock to building costs and the five-year wait for recovery decide the results in @sec-invest. The overrun data come from 41 projects, and not all were in developing countries. Doubling plant-specific risk changes little. The model lets the fund draw on its stakes at the year's value, which assumes a lender who will wait while the market is shut.
@@ -798,6 +849,10 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 
 **Proposition 12.** In @eq-loss every term is the yearly payment $A_i$ times a factor that depends only on the buyer, the host, the cover and the standing. Dividing by $A_i$ removes the asset. Dividing by investment $I$ leaves $A_i/I$.
 
+**Proposition 13.** Let the loan be $M$, the credit $C$ at rate $i$, and the safe rate $y$. An account that pays down the claim leaves lenders exposed on $M-C$ only, so they ask $y$ on $C$ and $r_m$ on the rest. That saves $C(r_m-y)$ a year. The account earns $C(y-i)$ after the cost of the credit. The sum is $C(r_m-i)$, which is what replacing $C$ of market debt saves. In the simulation the two differ by about 3 percent, because default also stops interest.
+
+**Proposition 14.** In default lenders lose $LM$ less what the account pays, $C$. The spread is proportional to expected loss, so it falls by the share $C/(LM)$. That is the fall from making $C/L$ dollars of the loan safe. At $C=LM$ nothing is left to lose.
+
 # Appendix B. Parameters {.unnumbered}
 
 | Parameter | Value | Source |
@@ -832,6 +887,7 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 | Gain that moves the log-odds of acting by one | 0.52% of GDP; tested from 0.35% to 1.29% | Estimate, @StrettonN45 |
 | Share of cost not recovered: by country; elsewhere, $g_0$ | @tbl-gaps and five others; 19% | @StrettonN610; @Trimble2016 |
 | Response of arrears to that gap, $\beta$ | 2.7 | Assumption, compared with ten countries in @sec-arrears |
+| Market loan: length, grace; market and safe rates | 12 years, 6; 9.3% and 5.1% | Assumption; note 3.6, Kenya's dollar bonds and Treasuries, December 2026 |
 | Power system: sales, average cost, GDP | 10 TWh, \$120/MWh, \$50 billion | Assumption |
 | Running cost of displaced plants, $c_f$ | \$50/MWh | Assumption |
 | Carbon price response, pass-through, wholesale price | As in paper 6.5, Table 4 | Paper 6.5; stylized |
@@ -840,6 +896,6 @@ Three documents divide the work. This note holds the mathematics of risk. Note 3
 
 # Appendix C. Code and checks {.unnumbered}
 
-The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where, `scale.py` those in @sec-scale, `extensions.py` those in @sec-ext, `parameters.py` those in @sec-params, `country_gaps.py` those on countries in @sec-arrears and `incentives_link.py` those in @sec-link. A new mechanism is one line.
+The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where, `scale.py` those in @sec-scale, `extensions.py` those in @sec-ext except the last part, which `accounts.py` produces, `parameters.py` those in @sec-params, `country_gaps.py` those on countries in @sec-arrears and `incentives_link.py` those in @sec-link. A new mechanism is one line.
 
-Twenty-one automated checks pass. The model reproduces four sets of published results in this series: with the old assumptions, the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, that shares which behave like bonds replace cash one for one, that plant-specific risk falls with the square root of the number of plants, that losses on the Bank's own loans match its record when standing is full and do not change when the cover is worth as much as a loan, that the credit line counts calls until they are repaid, that the limit in Proposition 11 matches a run with more arrears, that late payments which are repaid add calls and no loss, that spells of arrears last as long as they are set to, that changing the parameters for a test leaves the main case as it was, that storage costs match their source, that a country's own cost gap is used where there is one, and that the incentives link settles and leaves a government with no gain unmoved.
+Twenty-four automated checks pass. The model reproduces four sets of published results in this series: with the old assumptions, the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, that shares which behave like bonds replace cash one for one, that plant-specific risk falls with the square root of the number of plants, that losses on the Bank's own loans match its record when standing is full and do not change when the cover is worth as much as a loan, that the credit line counts calls until they are repaid, that the limit in Proposition 11 matches a run with more arrears, that late payments which are repaid add calls and no loss, that spells of arrears last as long as they are set to, that changing the parameters for a test leaves the main case as it was, that storage costs match their source, that accounts reproduce note 3.6 and leave every dollar with one bearer, that parking and spending save the same, that a country's own cost gap is used where there is one, and that the incentives link settles and leaves a government with no gain unmoved.

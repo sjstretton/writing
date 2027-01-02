@@ -82,6 +82,10 @@ class Mechanism:
     pledge: float = 0.0          # host money pledged against losses, $m per country (trust accounts)
     late: float = 0.0            # chance, one number or one per country, that a host outside a debt crisis does not pay its utility's arrears in time
     late_loss: float = 0.0       # share of such late payments never recovered (Ghana 2020-25: none)
+    account: float = 0.0         # years of contract payments held in an account per country, which pays before the guarantor; the host owes the refill to the World Bank
+    pooled: bool = False         # the countries share one account
+    own_bonds: float = 0.0       # share of the account's value lost in a country while its host is in crisis, if it holds the hosts' bonds
+    refill: int = 0              # years before a host that stopped repaying refills the account; 0 = when its crisis ends
 
 
 def loads(w):
@@ -133,6 +137,19 @@ def contract_payment(mech=None):
     return ENERGY*lcoe(mech.r0 if mech else R0)*10
 
 
+def run_account(short, years_paid, stop, crisis, loss, pooled, own_bonds, refill=0):
+    """Account pays the shortfall until empty. The host refills it in the same year unless `stop`; then it owes the money until it no longer stops (or for `refill` years), and
+    a share `loss` of that is never paid. years_paid: $m in the account per country. Returns what the account pays, what it loses, money still out at each year's end, and balances."""
+    S, T, N = short.shape; bal = np.ones((S, N))*years_paid; owed = np.zeros((S, N)); loss = np.broadcast_to(loss, short.shape); paid, lost, out = (np.zeros(short.shape) for _ in range(3)); left = np.zeros((S, T, N)); new = np.zeros(short.shape)
+    for t in range(T):
+        s, st = short[:, t], stop[:, t]; back = (new[:, t-refill] if t >= refill else 0*owed) if refill else np.where(st, 0., owed); lost[:, t] = loss[:, t-(refill or 1)]*back if t else 0.; bal += back-lost[:, t]; owed = owed-back
+        f = 1-own_bonds*crisis[:, t]                   # what a dollar of the account's bonds fetches
+        if pooled: f = f.mean(1, keepdims=True); pay = s*np.minimum(1, bal.sum(1, keepdims=True)*f/np.maximum(s.sum(1, keepdims=True), 1e-9)); use = (pay/f).sum(1, keepdims=True); bal = np.repeat((bal.sum(1, keepdims=True)-use)/N, N, 1)
+        else: pay = np.minimum(s, bal*f); bal = bal-pay/f
+        now = np.where(st, 0., pay/f); bal = bal+now; new[:, t] = pay/f-now; owed = owed+new[:, t]; paid[:, t] = pay; out[:, t] = owed; left[:, t] = bal
+    return paid, lost, out, left
+
+
 def settle(d, m, gw=1.0):
     """Run the payment waterfall. Everything in $m; 'loss' is final, 'cash' is before recovery."""
     w, A = d["w"], contract_payment(m)*np.broadcast_to(gw, (d["w"].N,))
@@ -146,7 +163,10 @@ def settle(d, m, gw=1.0):
         g_loss, inv, host = L*call, unc, short-L*call
         cash = call
     else:
-        short = A*d["short"]; cov = d["run"] <= m.cover
+        whole = short = A*d["short"]; cov = d["run"] <= m.cover; acc = 0.0
+        if m.account:                                  # the account pays first; the guarantor and the investors meet what is left
+            assert m.host_backs, "the host must owe the refill"
+            paid, acc, out_, bal_ = run_account(whole, m.account*A, bad | late, d["inS"], np.where(d["inS"], L, m.late_loss), m.pooled, m.own_bonds, m.refill); short = whole-paid
         if m.host_backs:                               # crisis: the host pays the guarantor with chance 1-q
             call = short*cov*(bad | late); g_loss, cash = (L*bad+m.late_loss*late)*call, call
             inv = short*~cov*(d["inS"]*L_ORD+m.late_loss*late)
@@ -154,7 +174,7 @@ def settle(d, m, gw=1.0):
             call = short*cov; g_loss = cash = call; inv = short*~cov
         if m.pledge:                                   # pledged balances absorb the guarantor's losses first
             cum = np.cumsum(g_loss, 1); g_loss = np.diff(np.maximum(cum-m.pledge, 0), axis=1, prepend=0)
-        host = short-g_loss-inv
+        host = whole-g_loss-inv-acc; short = whole
     df = d["df"]; pvA = A.sum()*df.sum(); ann = df.sum()
     if m.first_loss:                                   # the fund takes the first slice of pool losses
         cum = np.cumsum(inv.sum(2)*df, 1); lay = np.minimum(cum, m.first_loss*pvA)
@@ -170,6 +190,7 @@ def settle(d, m, gw=1.0):
                by_country=(g_loss*df[None, :, None]).sum(1), path=path, loss_y=lg, cash_y=cash.sum(2), inv_y=inv.sum(2),
                anycall=(cash.sum((1, 2)) > 0).mean(), short=(short.sum(2)*df).sum(1).mean()/ann,
                claim=call[call > 0].mean() if (call > 0).any() else 0.0)
+    if m.account: out.update(acc_size=m.account*A.sum(), acc_el=(acc.sum(2)*df).sum(1).mean()/ann, acc_paid=paid.sum(2), acc_out=out_.sum(2), acc_left=bal_.sum(2))
     for x in (.995,): out["host_year"] = np.quantile(host.max(1), x)     # worst year, one country
     return out
 

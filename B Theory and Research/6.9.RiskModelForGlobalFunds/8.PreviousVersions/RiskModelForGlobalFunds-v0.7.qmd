@@ -1,0 +1,845 @@
+---
+# MASTER - this is the file to edit. The .docx and .pdf beside it are made from it (house working-paper format).
+# Note 6.9, new research awaiting review in B Theory and Research. Joins 6.ModularUpgrades once reviewed.
+# Every model number: 2.Source/run.py -> 2.Source/results.csv; Section 9: 2.Source/float_fund.py -> float_results.csv; Section 10: 2.Source/scale.py -> scale_results.csv; Section 11: extensions.py -> extensions_results.csv; Section 12.1: country_gaps.py -> country_results.csv; Section 13: incentives_link.py -> to_incentives.csv, link_results.csv (the latter needs a private country file); Section 16: parameters.py -> parameter_results.csv. Estimates: 5.Notes/ParameterEstimates. Checks: 2.Source/test_model.py. Sources: 5.Notes/EvidenceCheck-2027-01-01.md.
+title: "Price the Promise"
+subtitle: "A Mathematical Risk Model for Global Funds, Guarantees and Intermediaries"
+short-title: "Price the Promise"
+series: "Theory and Research Note No. 6.9"
+version: "0.7"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Development banks and climate funds increasingly promise to pay if someone else does not. This note puts those promises in one model, so that a World Bank guarantee, a global fund, a payment intermediary and a securitized pool can be compared on the same risks. Utility arrears, government debt crises and currency crashes are drawn together; each mechanism is a short list of numbers saying who pays, in what order and with what claim on the host government. The default fund is *counter-indemnified*: the World Bank issues the guarantee, the host government indemnifies the Bank, and the fund absorbs what is not recovered. The main parameters are estimated from public records: debt crises since 1976, and the World Bank's own losses. For 10 gigawatts of solar in ten countries the fund needs about \$46 million of capital. The same fund with a claim of its own, and no claim through the Bank, needs about \$310 million. The note then asks how far such a fund can grow without adding risk to the World Bank or using its capital. Its losses are easy to absorb: at 200 gigawatts they need \$650 million. What grows with size is strain on the Bank's own loans, because a government in crisis owes the Bank more. There is none if the cover saves builders about 2 points on their cost of capital. Otherwise the fund must absorb that too. A fund worth 20 percent of the amount covered, invested in solar plants under construction, can do so in large programs. Small ones, of up to about 10 to 35 gigawatts, need more unless the cover saves that much. Such a fund equals 6.5 percent of the cost of the plants. Three things must come from others: a credit line larger than the loss fund, recognition by the Bank's rating agencies, and a clear legal claim. The same model then covers policy lending, reinsurance, contracts for difference, grids, storage and coal retirement, and shows how much less careful a guarantee may make a utility before it stops being worth having. It passes tariffs, host payments and the cost of cover to a political feasibility screen and to a model of whether governments act.
+keywords: [guarantees, global funds, credit risk, preferred creditor status, risk allocation, political feasibility]
+jel: [C63, F34, G22, G32, H63, Q48]
+bibliography: RiskModelForGlobalFunds.bib
+csl: https://www.zotero.org/styles/chicago-author-date
+number-sections: true
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  sec-prefix: Section
+  eq-prefix: equation
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 6.9, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only. Its results are simulations of a stylized program, not forecasts or estimates for any country.*
+
+# Executive summary {.unnumbered}
+
+**A guarantee, a global fund and a payment intermediary are the same contract with different settings.** Each promises to pay when someone else does not. They differ in who pays first, for how long, and what the guarantor can claim afterward. This note puts them in one model, so that a finance ministry or development bank can compare them on the same risks and the same scale.
+
+**The fund is treated as the World Bank by default, and a contract makes that real.** The World Bank issues the guarantee. The host government signs an indemnity with the Bank, as it does for IBRD guarantees, so what it owes after a claim is owed to the Bank. The fund stands behind the Bank, absorbs what is not recovered, and receives what is. I call this the *counter-indemnified fund*. A fund whose indemnity is owed only to itself is the *ordinary fund*, and is kept as a test.
+
+**That claim is worth more than the money in the fund.** The test program is 10 gigawatts of solar in ten countries, with three years of payment cover. The counter-indemnified fund needs about \$46 million of capital. The ordinary fund needs about \$310 million for the same promise. A fund with no claim on the host at all needs \$1.5 billion and costs more than it saves.
+
+**Cover is worth having where nothing backs the utility, and barely elsewhere.** Where nothing stands behind the utility, the counter-indemnified fund is worth \$88 million a year net of public cost. Where the host government already guarantees its utility, it is worth \$4 million, and the ordinary fund loses \$17 million. A fund has to have at least 62 percent of the World Bank's standing to be worth creating there. The record of other government-owned lenders suggests about 20 percent.
+
+**The fund can grow without adding risk to the World Bank, if it absorbs two kinds of loss.** The first is the loss on the guarantees, which is small: \$32 million of solar stakes covers 10 gigawatts, and \$650 million covers 200. The second is strain. A government in crisis that owes the Bank for guarantees as well as loans is more likely to stop paying both. Strain disappears if the cover saves builders about 2.1 points on their cost of capital, because the host then has as much to lose as it owes. At 0.2 points, which is the saving where the host would guarantee anyway, 50 gigawatts would raise the Bank's expected loss on its loans to ten countries by two-thirds.
+
+**A fund worth 20 percent of the amount covered absorbs both in large programs, and not in small ones.** At 50 gigawatts that is \$2.6 billion, against a need of \$0.2 to \$1.2 billion if the Bank has lent the ten countries \$50 billion. Published lists show \$166 billion for nine large developing countries. With that much at stake the need rises to \$2.1 billion, still inside the rule. At 10 gigawatts it is \$1.3 billion, and the rule gives only \$0.5 billion. The rule is enough from about 35 gigawatts where the host would guarantee anyway, from about 25 where cover saves 1.4 points, and at every size where it saves 2.1 or more.
+
+**The fund would own about one plant in fifteen outright, with no debt under it.** Its stakes equal 6.5 percent of the cost of the plants. Invested in solar under construction, it would grow from 10 gigawatts of cover to about 22 in ten years with no new money.
+
+**The solar fund still works at a lower return.** Evidence on the cost of capital supports a real return of about 8 percent, not the 10 percent assumed in earlier versions. Refinancing markets also shut more often, in about 15 percent of years. At those values the fund needs \$32 million in solar and \$37 million in bonds. Solar needs less capital than bonds as long as it earns about 6 percent.
+
+**Three things cannot come from the fund.** Claims are paid years before they are recovered, so a credit line of about \$50 million a gigawatt must come from someone other than the Bank. The Bank saves capital only to the extent that its rating agencies recognize the fund: each 10 points of a 20 percent rule not recognized ties up half the capital. And the indemnity must hold. A 1 percent chance that it carries no standing nearly doubles the fund's capital.
+
+**Guarantees can be called before a debt crisis, and that costs cash more than capital.** Ghana's World Bank guarantee was first drawn in 2020, more than two years before the country stopped paying its external creditors, and has since been repaid with interest. If hosts pay late in a quarter of ordinary years with arrears, calls nearly triple. The fund's losses do not change if it is repaid in full.
+
+**A global fund has a minimum size of capital that more members cannot remove.** Going from one country to ten cuts capital by about 70 percent. Going from ten to forty cuts it by a further 40 percent. It cannot reach zero, because the countries share global shocks.
+
+**Risk-based fees hold a fund together.** In the ordinary fund a flat fee would lead 17 possible groups of countries to do better on their own. With World Bank standing only one group would, and it would gain almost nothing. With each country charged its share of the fund's worst losses, none would gain in either.
+
+**An insurance float does not finance a climate fund, and diversified solar stakes might.** A guarantor pays claims at once and recovers years later, so its float is negative. The gain comes from what the fund owns. If power contracts are guaranteed and currency risk is dealt with elsewhere, a stake in many plants under construction carries little shared risk. A dollar of such stakes replaces about \$1.36 of cash in bonds if its returns stay in the fund, and 73 cents if they are paid out. The main shared risk left is a refinancing market that shuts in the same crisis as the claims. If each year of waiting cost three times the central figure, the dollar would replace 77 cents.
+
+**Cover that weakens payment discipline soon stops paying where the host already guarantees.** If cover raises the host's bill for arrears by 6 percent, it is no longer worth having there. Where nothing backs the utility, the bill could more than double first. The fund itself hardly notices, because the host pays. So the fund's own losses are the wrong place to look for carelessness.
+
+**The same fund can stand behind policy loans, and behind more than solar.** Extra policy loans of \$10 billion need a fund of 2.3 percent of their value if they save the borrower 3 points, and 8 to 11 percent if they save little or nothing. Reinsurance does the same job with no assets to manage, at about 1.4 to 2.7 times the cost where there is strain to absorb, and more where there is none. Per dollar of yearly payment, a grid line, a wind farm, a battery and a solar park carry the same payment risk. What differs is the cost of building them and what happens if the line arrives late.
+
+**Cover makes coal retirement cheaper but does not pay for it.** Solar with half its output stored costs \$84 a megawatt-hour with cover, against \$50 to run an old coal plant. It would need a carbon price of about \$36 a tonne, or \$51 without cover.
+
+**Feasibility sets risk more than risk sets feasibility.** Tariffs held below cost cause arrears, and arrears cause guarantee claims. With each country's own cost gap the fund's capital hardly changes, because the host pays for arrears. The return effect, from cheaper finance to tariffs, is small at this scale. But the two policies draw on the same political limit. If the new plants displace coal and oil generators, they use up half of what those generators can be asked to lose, and the feasible carbon tax falls from \$35 to \$17 a tonne. If they meet growing demand, it does not fall.
+
+# What exists and what this note adds {#sec-adds}
+
+Eight earlier pieces in this series contain parts of a risk model, and @tbl-existing lists them. Each was built for one mechanism. They share parameters, such as the development banks' loss record, but not a structure, so their results cannot be set side by side.
+
+| Piece | What it models | What this note takes from it |
+|:------------------------------|:-----------------------------------------|:------------------------------------|
+| 3.1 Payment intermediary [@StrettonWP31] | Arrears, the premium investors charge, layers of backing | Arrears rate, recovery, price of risk |
+| 3.2 Asset classes [@StrettonWP32] | Losses on pooled plants, tranches | Tranche rule |
+| 4.1 Guarantee capacity [@StrettonWP41] | Value and cost of guarantees as a reward | Loss cases, value of a spread |
+| 4.2 Climate Investment Trust [@StrettonWP42] | Buffer of a fund, one global factor | Buffer definition; used as a check |
+| *Time and Chance* and an early draft [@StrettonTC; @StrettonSFG] | Insurance float and virtual capital, in words only | The two ideas modeled in @sec-invest |
+| 3.5 Derisking framework [@StrettonN35] | Three linked risks; value of the lending relationship | The risk process and the standing formula |
+| 6.5 Macro-fiscal tool [@StrettonWP65] | Carbon pricing under three political limits | The feasibility screen |
+| 6.6 Global Incentives Model [@StrettonWP66] | Plan for policies, finance and government choice | The place this model plugs in |
+
+: Existing models in the series and what is reused. {#tbl-existing}
+
+**This note adds seven things.** It makes the mechanism an input. It adds the mathematics a *global* fund needs: how far pooling works, what happens when shocks cluster, and how to share the cost among unlike countries. It derives the standing a new fund can earn for itself. It models a fund that invests its capital and its float, and works out how large that fund can grow before it adds risk to the World Bank. It extends the model to policy loans, reinsurance, contracts for difference, other technologies and careless behavior. And it connects the risk model to the political feasibility screen, and to a model of whether governments act, in both directions.
+
+This is the mathematical half of a pair. Note 3.5 is the applied half: it uses these results for World Bank operations and for Egypt. @sec-where says where each policy is modeled.
+
+# The model in outline {#sec-outline}
+
+The model separates what goes wrong from who pays for it. The first step draws arrears, debt crises and currency crashes for every country and year. The second runs each mechanism over the same draws. Differences between mechanisms are therefore differences in design and not in luck. @fig-link shows how the results pass to the feasibility model and back.
+
+![How the risk model and the feasibility model connect. F1 to F4 are the political limits in @sec-feas; v measures how well governments treat a creditor (@sec-standing).](2.Source/figures/fig1-link.png){#fig-link width=88%}
+
+# What goes wrong {#sec-risks}
+
+Three events can strike a country in a year: its utility stops paying (*U*), its government enters a debt crisis (*S*), and its currency crashes (*X*). Each happens when a hidden variable falls below a threshold. For event $k$ in country $i$ and year $t$,
+
+$$Z_{k,i,t} = a_k\,G_t + b_k\,C_{i,t} + \sqrt{1-a_k^2-b_k^2}\;\varepsilon_{k,i,t}, \quad \text{ with the event if } Z_{k,i,t} < \Phi^{-1}(p_{k,i})$$ {#eq-factor}
+
+where $G$ is a global factor such as world interest rates, $C$ a country factor, $\varepsilon$ noise, all standard normal, and $p$ the yearly chance of the event. Two events in one country have correlation $a_ja_k+b_jb_k$. The same event in two countries has correlation $a_k^2$. Estimates from the crises of 1976 to 2024 put $a_k$ at 0.31 for both debt crises and currency crashes, and their correlation within a country at 0.52 [@StrettonPar]. @sec-params gives the other numbers and how far to trust them. This is the structure of standard credit portfolio models [@Vasicek2002; @Gordy2003], with a second factor for the country.
+
+**Crises last, and crashes feed arrears.** A debt crisis lasts three years, and a utility in arrears when it starts stays in arrears. The utility later repays 60 percent of what it withholds, or 30 percent in a crisis. If the contract is in dollars, a crash raises the utility's distress by one standard deviation. With contract payments $A_i$, the shortfall left for others to cover is $D_{i,t} = A_i\,s_{i,t}$, where $s_{i,t}$ is the share of the year's payment that the utility never makes.
+
+**Shocks may cluster in the extremes.** In @eq-factor very bad years for all countries at once are rare by construction. To test this I multiply every $Z$ in a year by a common random scale, which gives a *t* copula. It keeps each event's own chance and makes joint extremes more likely [@DemartaMcNeil2005].
+
+**Proposition 1 (two failures).** *A guarantee backed by a host government is called only if the utility and the government fail together. The chance of that is*
+
+$$\pi = \Phi_2\!\left(\Phi^{-1}(p_U),\,\Phi^{-1}(p_S);\,\rho_{US}\right)$$ {#eq-double}
+
+*which exceeds $p_Up_S$ whenever $\rho_{US}>0$ and rises with $\rho_{US}$.* With the chances used here, 13 percent and 1.9 percent, and a correlation of 0.50, the chance that both strike in a given year is 1.0 percent. If they were independent it would be 0.25 percent. Ignoring the link underprices the guarantee about fourfold in the year a crisis begins.
+
+# Who pays {#sec-pays}
+
+A mechanism is a list of settings. They are: whether the host government backs its utility; the years of arrears covered, $c$; the standing of the guarantor, $v$; the share of pool losses a fund takes first, $f$; the share of claims met from receipts held abroad, $\lambda$; any balance the host has pledged, $B$; the currency of the contract; and the cost of capital before payment risk, $r_0$. Losses then run down a fixed order.
+
+1. The utility repays what it can. The shortfall $D$ remains.
+2. In the first $c$ years of an episode, the guarantor pays investors. Outside a debt crisis, the host repays the guarantor.
+3. In a crisis, the host fails to repay with chance $q(v)(1-\lambda)$, and the guarantor finally loses a share $\ell(v)$ of the claim, after any pledged balance. A host can also be set to pay late outside a crisis (@sec-line).
+4. Beyond the cover, investors claim on the host as ordinary creditors and lose 37 percent in a crisis, the average in past restructurings [@CrucesTrebesch2013].
+
+So the guarantor's final loss from country $i$ in year $t$ is
+
+$$\Lambda_{i,t} = \ell(v)\,D_{i,t}\,\mathbf{1}\{\text{covered}\}\,\mathbf{1}\{\text{crisis}\}\,\mathbf{1}\{\text{host does not repay}\}$$ {#eq-loss}
+
+and if a fund takes the first loss on a pool of contract value $W$, its cumulative loss is $\text{min}(\sum\Lambda^{inv},\, fW)$, where $\Lambda^{inv}$ is what investors would have lost. Every dollar of shortfall ends with the host, the guarantor or the investors, and the code checks that the three add up.
+
+@tbl-encode shows the settings for the main mechanisms. Anything that can be written as a row can be compared.
+
+| Mechanism | Host backs utility | Cover, years | Standing $v$ | Other settings |
+|:-------------------------------|:---------|:---------|:---------------|:-------------------------------|
+| World Bank (IBRD) guarantee | Yes | 1–3 | 1 | Indemnity from the host |
+| **Counter-indemnified fund (default)** | Yes | 1–3 | 1 | Bank issues; host indemnifies Bank; fund absorbs losses |
+| Ordinary fund (test) | Yes | 3 | 0 or earned | Indemnity owed to the fund alone |
+| Fund with no indemnity (test) | No | 3 | 0 | Claim on the utility only |
+| Payment intermediary | Yes | 1–3 | As guarantor | Pools all countries' contracts |
+| First loss under pooled notes, no indemnity | Yes | 0 | 0 | $f$ = 2 percent of contract value |
+| Two-stage finance | Yes | Any | Any | Lower $r_0$ after plants run |
+| Future-flow securitization | Yes | 3 | 1, or 0 in tests | $\lambda$ = 0.75 |
+| Trust with national accounts | Yes | 3 | 1, or 0 in tests | $B$ = \$25 million per country |
+| Currency pool or swap line | Yes | 1–3 | Any | Pool bears currency crashes |
+| Development bank loan | Yes | – | 1 | State owns plant and owes the bank |
+| Added policy loans | – | – | 1, less strain | Fund absorbs losses on the loans (@sec-policy) |
+| Reinsured guarantee | Yes, or no | 3 | 1, or unknown | Reinsurers take a share of each loss (@sec-reinsurance) |
+| Contract for difference | Yes | 3 | 1 | Only the top-up over the market price is at risk (@sec-cfd) |
+
+: Mechanisms as settings of one model. Values in the last column are those used in @sec-results where the mechanism is run. {#tbl-encode}
+
+# Standing: why some guarantors are repaid {#sec-standing}
+
+## What standing is {#sec-what}
+
+Note 3.5 derives the chance of repayment from what the host would lose. A government in crisis owes a claim $C$. Not paying is worth $mC$, where $m$ is how much it values cash today. Paying preserves a relationship worth $V$. It pays if $V \ge mC$. If $m$ varies across crises with an exponential distribution, the chance of non-payment is
+
+$$q(v) = q_0^{\,v}, \quad \text{ where } \quad v = \frac{V/C}{V_0/C_0}$$ {#eq-standing}
+
+where $q_0$ and $V_0/C_0$ belong to the development bank benchmark [@StrettonN35]. The loss on an unpaid claim runs from 37 percent at $v=0$ to 9.9 percent at $v=1$, on a log scale. The benchmark is the World Bank's own record. From fiscal 1981 to 2023 it counted 26 defaults on its market-rate loans, and lost about 10 percent on average, as interest it did not charge on late payments [@WorldBank2024Default]. The same countries started 76 debt crises, so $q_0 = 26/76 = 0.34$. Earlier versions used the pooled record of some 29 development banks, which I keep as a test. It shows more defaults per crisis and a smaller loss on each [@GEMs2025]. The two give almost the same expected loss (@sec-params).
+
+**A new fund can earn standing, but only from what it alone provides.** Suppose the fund saves the host $s$ a year compared with its next-best option. The host loses that if it defaults on the fund.
+
+**Proposition 2 (earned standing).** *Let the host discount at rate $r$, and let political turnover end the relationship at rate $\chi$ a year. A fund with no closing date earns*
+
+$$v = \frac{s\,/\,[(r+\chi)\,C]}{V_0/C_0}$$ {#eq-own}
+
+*so $v$ falls to zero as the host's next-best option approaches what the fund offers.* The benchmark is a 3-point interest saving kept for good, against one year's payment on a ten-year loan at 5 percent. At a 10 percent discount rate $V_0/C_0$ is 2.3.
+
+In the test program the result turns on the fallback. If the utility would otherwise have no backing, the fund saves each country \$16 million a year and earns $v=1.1$, more than the benchmark. If the host could instead use its own guarantee, the fund saves it \$1.5 million a year, $v$ is 0.11, and the host would fail to pay in 89 percent of crises. The one rough measurement is a little higher. Lenders owned by other governments are in arrears much more like banks than like the World Bank, which puts them at about 0.2 [@Schlegl2019; @StrettonPar]. Borrowed standing is then the only route, and it is the default in this note.
+
+**Political turnover weakens any guarantor.** If each year there is a 5 percent chance that a new government no longer values the relationship, the World Bank's own chance of non-payment in a crisis rises from 34 to 49 percent and its expected loss more than doubles, from \$0.7 million to \$1.5 million a year. This rate is an assumption. It is not the rate at which leaders change, which is about 16 percent a year in the median country, because most new leaders keep the relationship. If every change ended it, the chance would be 66 percent and the expected loss \$2.9 million.
+
+**The strongest objection is that reputation alone cannot support repayment.** @BulowRogoff1989 show that a country able to save abroad on fair terms would rather default and save, unless creditors have direct sanctions. The model does not escape that argument; it uses it. Standing here comes from a stream of benefits that stops, which is a sanction, and it vanishes when the country can get the same benefits elsewhere. What the model takes from data is only the level of the benchmark.
+
+## The default: an indemnity owed to the World Bank {#sec-default}
+
+**The fund has World Bank standing ($v=1$) by default.** Three promises create it.
+
+1. *The host indemnifies the Bank.* It signs a counter-guarantee and indemnity with the World Bank, as for every IBRD guarantee. What it owes after a claim is a debt to the Bank.
+2. *The Bank issues the guarantee* to the generators or their lenders, and collects from the host.
+3. *The fund stands behind the Bank.* It absorbs what the Bank does not recover, and the Bank passes recoveries on to it. A credit line supplies cash in the meantime.
+
+The point of the order is who is owed. A host that fails to repay is in arrears to the Bank and puts its other lending at risk. Angola's indemnity of 2021 says so: the country must reimburse the Bank on demand, and after 60 days' notice the Bank may suspend or cancel other loans [@WorldBank2021Angola]. An indemnity owed to the fund alone is a legal claim without that consequence. The parts exist already. In the Asian Development Bank's climate facility, donor governments guarantee part of its loans to governments, and the bank stays lender of record and passes on recoveries [@ADB2026IFCAP]. Shareholders have given the World Bank a first-loss guarantee on its own loans, worth \$1.1 billion in June 2025 [@SP2026IBRD]. Note 3.5 sets out the agreements.
+
+**Most of the benefit comes with part of the standing.** @tbl-standing shows the fund at five levels. Half of the Bank's standing removes three-fifths of the capital. Against a host guarantee the fund breaks even at $v=0.62$.
+
+| Standing $v$ | Not repaid in a crisis | Loss if not repaid | Expected loss a year | Capital | Value, host backs |
+|---------:|---------:|---------:|---------:|---------:|---------:|
+| 0 (ordinary fund) | 100% | 37% | 7.3 | 313 | −17 |
+| 0.25 | 76% | 27% | 4.0 | 193 | −8 |
+| 0.5 | 58% | 19% | 2.2 | 119 | −2 |
+| 0.75 | 45% | 14% | 1.2 | 73 | 2 |
+| 1 (default) | 34% | 10% | 0.7 | 46 | 4 |
+
+: What standing is worth to a fund covering 10 gigawatts (simulated). Amounts in \$ million; value is net of public cost, per year, where the host already guarantees its utility. {#tbl-standing}
+
+**A small doubt about the whole claim costs more than a modest loss of standing.** Suppose the indemnity might prove to carry no standing in any country, for instance because a court or a debt restructuring treats the claim as the fund's own. A 1 percent chance of that raises capital from \$46 million to \$92 million, and a 5 percent chance to \$188 million. Capital is set by the worst case in 200, and that is where the doubt sits. So the legal form deserves more care than the size of the fund.
+
+# Price, capital and value {#sec-value}
+
+Investors charge for the losses that reach them, and the public side pays for the rest. The tariff that lets a plant break even is
+
+$$P = \frac{P_0(r_0)}{1-h}, \quad \text{ with } \quad h = \mu\,\frac{\mathrm{E}[\text{present value of investors' losses}]}{\text{present value of contract payments}}$$ {#eq-tariff}
+
+where $P_0$ is the cost of power at cost of capital $r_0$ with no payment risk, and $\mu=2$ is the price of risk in paper 3.1: investors charge twice the expected loss.
+
+**Capital is the loss that is exceeded once in 200 contracts.** With $\Lambda$ summed over countries and discounted over 20 years, capital $K$ is its 99.5th percentile. Cash is counted separately, as the worst year of payments before recovery at the same confidence, because a credit line can supply it.
+
+**A mechanism is worth what it saves, less what it costs the public.** Against a reference case,
+
+$$\Delta = (P_{ref}-P)\,Q - \Delta H - \text{EL} - \kappa K$$ {#eq-value}
+
+where $Q$ is power sold, $\Delta H$ the change in what the host pays, $\text{EL}$ the guarantor's expected loss and $\kappa = 8$ percent a year the charge for tying up capital. The measure counts public money and power bills. It leaves out emissions, which are the same for every mechanism here because the plants are the same.
+
+# Results: the same program through nine designs {#sec-results}
+
+Every design except one is worth having where nothing backs the utility. Where the host already does, only designs with World Bank standing are. The program invests \$8 billion and pays generators \$869 million a year at the risk-free tariff. Utilities fall short by \$67 million a year. @tbl-results and @fig-value give the results. The counter-indemnified fund has the same losses as a World Bank guarantee; the difference is who bears them.
+
+| Design | Expected loss | Capital | Cash, worst year | Plant per \$1 capital | Value, no backing | Value, host backs |
+|:------------------------------------|----------:|---------:|-------:|---------:|----------:|-------:|
+| Counter-indemnified, pledged accounts | 0.0 | 6 | 122 | 1,269 | 91 | 7 |
+| Counter-indemnified, future flows | 0.2 | 26 | 122 | 307 | 90 | 6 |
+| **Counter-indemnified, 3 years** | 0.7 | 46 | 122 | 175 | 88 | 4 |
+| Counter-indemnified, 1 year | 0.2 | 17 | 122 | 482 | 86 | 1 |
+| Ordinary fund, future flows | 1.8 | 149 | 122 | 54 | 80 | −4 |
+| Ordinary fund, pledged accounts | 4.3 | 206 | 243 | 39 | 75 | −9 |
+| First loss under notes | 7.6 | 236 | 90 | 34 | 73 | −11 |
+| Ordinary fund | 7.3 | 313 | 243 | 26 | 67 | −17 |
+| Fund with no indemnity | 65.7 | 1,505 | 322 | 5 | −30 | −114 |
+
+: Nine designs for the same 10 gigawatts (simulated). Amounts are in \$ million; expected loss and value are per year. The last two columns give net value where nothing backs the utility and where the host already guarantees it. Capital has a simulation error of about \$4 million for the ordinary funds. {#tbl-results}
+
+![Net value a year, \$ million, by starting point (simulated). Blue: World Bank standing. Orange: no World Bank standing.](2.Source/figures/fig3-value.png){#fig-value width=95%}
+
+**The host's guarantee does most of the work.** Without any backing, solar power costs 5.9 US cents a unit. The host's promise brings it to 5.05 cents, and cover from the World Bank and the fund brings it to 4.97. The host's guarantee alone is worth \$84 million a year net. A mechanism that claims the full saving where a sovereign guarantee already exists is counting someone else's work.
+
+**Once the fund has World Bank standing, other protection adds little.** A future-flow account, which captures receipts before the government controls them, cuts an ordinary fund's capital by half and is worth \$13 million a year to it. To a counter-indemnified fund it is worth under \$2 million. Pledged national accounts of \$25 million a country would absorb nearly all of its losses in 199 cases of 200. The model does not charge the host for receipts or balances it ties up, so these are upper bounds.
+
+**The ranking is steadier than the numbers.** I varied the price of risk from 1.5 to 3 and the capital charge from 2 to 12 percent, nine combinations in all. Against a host guarantee, the counter-indemnified fund adds value in eight and the fund with no indemnity in none. The exception is the lowest price of risk with the highest capital charge. The ordinary fund adds value only when capital costs 2 percent a year and the price of risk is 2 or more. Donors who count their capital as nearly free will therefore reach a different verdict, and should say so.
+
+**The capital rule matters as much as the risk.** On the Bank's loss record the guarantee needs \$46 million. Counting 20 percent of the full amount covered, close to the Bank's minimum ratio of equity to loans of 18 percent [@WorldBank2024Equity], it would need \$522 million, and its value against a host guarantee falls from +\$4 million to −\$34 million a year. Break-even is 3.6 percent of the amount covered. Economic capital is a lower bound, because it assumes that the record continues. This is the case for virtual capital: if a fund holds the 20 percent and its assets go on earning, the charge for tying up money falls (@sec-scale).
+
+**Country type changes the size and not the order.** I ran ten countries of each of three types against a host guarantee. The counter-indemnified fund is worth \$1 million a year among sound countries, \$5 million where utilities are weak and \$12 million where debt crises are frequent (5 percent a year). The ordinary fund loses \$13 to \$22 million in all three. For an ordinary fund, the future-flow account breaks even in the crisis-prone group.
+
+**A loan is not comparable on this scale.** If the World Bank lends the capital at a real 3.9 percent, power costs 3.6 cents. Most of that gain, \$243 million a year, comes from the lower interest rate and not from payment risk. The state then owns the plants, adds \$8 billion to public debt and bears construction and operating risk. Whether the lower rate is a real saving or an unpriced risk is a separate question that the model leaves open.
+
+**Currency risk needs its own pool and far more capital.** If contracts are in local currency, a pool that bears the crashes expects to lose \$44 million a year and needs about \$540 million beyond that, or \$720 million if shocks cluster. Under dollar contracts the utilities carry this same loss. The gain from moving it is the \$9 million a year that hosts save because utilities pay more reliably, plus whatever the pool can diversify.
+
+# What a global fund needs {#sec-fund}
+
+## Pooling has a floor {#sec-pooling}
+
+**Proposition 3 (limit of pooling).** *Let $N$ like countries share a fixed total exposure. As $N$ grows, the share of countries in double failure tends to a function of the global factor alone,*
+
+$$\pi(G) = \int \Phi\!\left(\frac{\Phi^{-1}(p_U)-a_UG-b_Ux}{\sqrt{1-a_U^2-b_U^2}}\right)\Phi\!\left(\frac{\Phi^{-1}(p_S)-a_SG-b_Sx}{\sqrt{1-a_S^2-b_S^2}}\right)\phi(x)\,dx$$ {#eq-pool}
+
+*so capital tends to a positive limit unless $a_U=a_S=0$.* Expected loss does not change with $N$. Only the surprise does, and only the part that belongs to single countries.
+
+@fig-capital shows the limit at work. The counter-indemnified fund needs \$166 million for one country, \$46 million for ten and \$26 million for forty. With clustered shocks the last two are \$55 million and \$37 million. The ordinary fund follows a similar curve at about seven times the size. A fund gains more from members whose crises have different causes than from more members.
+
+![Capital for the same 10 gigawatts, by number of countries (simulated). Note the different scales.](2.Source/figures/fig2-capital.png){#fig-capital width=95%}
+
+**The links between events nearly double the fund's capital.** With all correlations set to zero the counter-indemnified fund needs \$26 million; at the values used, \$46 million; at 1.4 times those values, \$54 million. For the ordinary fund the figures are \$157 million, \$313 million and \$380 million.
+
+## Fees stretch capital {#sec-fees}
+
+A fee builds a reserve in the years before losses arrive. Once it charges its expected loss, the counter-indemnified fund needs \$39 million in place of \$46 million, and at twice expected loss \$32 million. The effect is larger for an ordinary fund, whose losses are more frequent: a fee equal to expected loss cuts its capital by more than a quarter, from \$313 million to \$224 million. If that fund opened with \$200 million, it would run out in 8 percent of cases without the fee and in 1 percent with it.
+
+## Sharing the cost so that members stay {#sec-sharing}
+
+A global fund pools unlike countries, and the safe ones can leave. Measure the fund's risk by expected shortfall: the average loss $L$ in the worst 1 percent of cases. Charge each country its own expected loss plus the capital charge on its average loss *in those same cases*,
+
+$$\text{fee}_i = \text{EL}_i + \kappa\,\mathrm{E}\!\left[L_i \text{ given } L \ge \text{VaR}_{99\%}(L)\right]$$ {#eq-fee}
+
+**Proposition 4 (stable fees).** *Fees set by @eq-fee add up to the fund's full cost, and no group of countries can cover itself more cheaply alone, if it faces the same risks and the same capital charge.* This is the known result that allocation by the gradient of a coherent risk measure is fair in the sense of cooperative games [@Denault2001; @Artzner1999].
+
+The test is a fund of ten countries whose chance of a debt crisis runs from 0.6 to 3.2 percent a year, with arrears of 6 or 13 percent. The problem is clearest in the ordinary fund. Risk-based fees run from \$1.2 million to \$5.0 million a year per gigawatt. The flat fee that raises the same total is \$3.0 million. I checked all 1,022 possible groups. Under the flat fee, 17 would pay less alone. The one that gains most is a group of eight, which would save \$0.9 million a year. The four safest countries pay \$11.9 million together, against \$7.1 million under risk-based fees. When safe countries leave, the average risk of those who remain goes up, and so must the flat fee.
+
+**A donor who wants to help riskier countries should pay for it openly.** A subsidy to high-risk members on top of risk-based fees keeps the fund whole. The same subsidy hidden in a flat fee is paid by other developing countries until they leave.
+
+**World Bank standing nearly removes the problem.** The flat fee falls to \$0.42 million a year per gigawatt. Only one of the 1,022 groups would pay less alone, by \$14,000 a year. The four safest countries would pay \$1.7 million together under the flat fee, \$2.0 million alone, and \$1.0 million under risk-based fees. A simple flat fee is then workable.
+
+# Funds that invest: insurance float and virtual capital {#sec-invest}
+
+*Time and Chance* asks how to earn high returns on money that also absorbs risk, and points to Berkshire Hathaway, which combines insurance and investment [@StrettonTC, ch. 20]. An early draft in this series proposed *virtual capital*: a trust fund outside the World Bank's balance sheet, built like an insurer, whose equity stakes and callable pledges stand behind guarantees [@StrettonSFG]. Neither idea had been modeled. This section puts both through the same risks. The ten-country program and three years of cover are as before, and the fund is counter-indemnified unless the text says otherwise.
+
+**The central case is a fund of many solar plants under construction, each with a guaranteed power contract.** The fund pays for plants while they are built and sells them when they run. An intermediary or guarantor stands behind the contract, and currency risk is carried elsewhere (@sec-results). The stake is then not exposed to unpaid power bills or to the exchange rate. What is left is the risk of building, which is mostly specific to each plant. @sec-solar sets out that risk.
+
+**The fund earns the following on its assets, in real terms.** Safe bonds return 2 percent. World equity returns 5 percent with a standard deviation of 18 percent. Solar under construction returns 8 percent after losses. That is a judgment: surveys put the real cost of capital for solar at 6.4 to 9.4 percent in five large developing countries [@IEA2024CoC]. As a test I also model plants *without* a guaranteed contract. They return 10 percent, the figure in paper 4.2, but fall 40 percent in any country where a debt crisis starts or the currency crashes. The fund charges a yearly fee of twice its expected loss, the price of risk in @sec-value. That is \$1.3 million a year. Where the host already guarantees its utility, users could pay up to \$8.3 million before the cover stopped being worth having. An ordinary fund would have to charge \$14.7 million, just under the \$14.9 million that users would save.
+
+## What float is worth {#sec-float}
+
+**Float is other people's money that an insurer holds between fee and claim.** Berkshire's stood at \$176 billion at the end of 2025, twice its level ten years earlier [@Berkshire2025]. Over the decades it cost less than Treasury bills, supplied about a third of the company's liabilities and helped it to hold about \$1.60 of assets for each dollar of its own [@Frazzini2018]. The authors trace the returns to that leverage and to buying safe, cheap, high-quality shares.
+
+**A payment guarantee with a yearly fee has negative float.** Insurers of cars or buildings collect first and pay later. A guarantor pays at once and waits for the host to repay. Count float as fees not yet earned, less claims paid and still to be recovered, and let recovery take five years. The fund then has an average float of −\$27 million. It recovers nearly everything but waits for it. The guarantor is lending to hosts, not borrowing from customers.
+
+**Paying fees up front does not help, because the fees are small.** One payment of \$18 million at the start, in place of 20 yearly fees, still leaves float at −\$17 million. Only an ordinary fund, with fees eleven times as high, gets a positive float this way: \$56 million, or 0.7 percent of the plants it supports. The accounts of a real insurer point the same way. The African Trade and Investment Development Insurance group covered \$9.2 billion in 2025 and had total liabilities of \$174 million [@ATIDI2025]. Even if all of that were float, it would be 2 percent of the amount covered.
+
+**Proposition 7 (value of float).** *Let float $F$ earn $r_A$ and let those who pay fees early discount at $r_p$. The joint gain to the fund and its customers is*
+
+$$\text{gain} = (r_A - r_p)\,F$$ {#eq-float}
+
+*so float creates value only if the fund earns more than its customers' cost of capital.* Generators pay 8 percent. On the ordinary fund's \$56 million of float, world equity at 5 percent loses \$1.7 million a year. Solar plants at 8 percent gain nothing, before counting their risk. Berkshire's customers do not ask for interest on a premium paid a few months early. Builders of solar plants, who borrow the fee for 20 years, do.
+
+## What risk a fund of solar plants carries {#sec-solar}
+
+**Solar plants rarely go far over budget.** Among 41 solar projects the average cost overrun was 1 percent, and 2.4 percent of them exceeded their budget by more than half, the thinnest tail of any project type in that study [@Flyvbjerg2026]. A separate study of 662 energy projects also finds solar among the best performers [@SovacoolRyu2025]. I give each plant a 15 percent standard deviation of cost, a 2.4 percent chance of a further 75 percent overrun and a 1 percent chance of being abandoned. All but the 2.4 percent are assumptions.
+
+**Plant-specific risk nearly vanishes with 50 plants.** On its own it gives the fund a standard deviation of 2.1 percent a year, and a loss in about one year in 1,200. Going from 10 plants to 50 to 200 lowers total risk from 9.0 to 8.0 to 7.7 percent. What remains is shared:
+
+- *The refinancing market shuts.* A finished plant cannot be sold while its country is in a debt crisis or currency crash, or anywhere in the worst 15 percent of years for the global factor. Together this is 22 percent of the time. The 15 percent is a judgment: Sub-Saharan governments were shut out of bond markets in about half of the months from 2020 to 2024 [@CGD2024Eurobonds], though project loans may be easier to get. I assume that for that year stakes in the country earn nothing and cost a further 4.9 percent in interest.
+- *Equipment and interest costs move together.* I assume a shared shock with a standard deviation of 5 percent a year, half-linked to the global factor.
+
+**The shut market is the risk that matters, because it comes with the claims.** In the worst three-year spells for guarantee claims, the market is shut 44 percent of the time. Stakes that would normally gain 26 percent over three years gain 14 percent. They slow down, but on average they do not fall. Plants without a guaranteed contract normally gain 33 percent, because they are given a higher return, and gain 15 percent in the same spells. The ordinary fund's worst spells come in wider crises, when the market is shut 54 percent of the time and both gain about 7 percent.
+
+## How much capital an investing fund needs {#sec-investing}
+
+**Proposition 8 (capital of an investing fund).** *Let a fund open with $A$, earn gross return $R_t$, take fees $\pi$ and pay final losses $\Lambda_t$. It never runs out if and only if*
+
+$$A \ge \max_{t}\;\sum_{s\le t}\frac{\Lambda_s-\pi}{R_1R_2\cdots R_s}$$ {#eq-invest}
+
+*so required capital is a percentile of this sum.* Losses are discounted at what the fund itself earned on the way. A high average return lowers the sum, and a fall in value just before a large claim raises it. With one period and a share $k$ of value lost in the bad cases, the capital is $1/(1-k)$ times the capital held in cash, which is the rule in paper 4.2.
+
+@tbl-invest shows the result. A fund that holds only bonds needs \$37 million once it charges fees. One that holds solar under construction needs \$32 million, because the higher return more than makes up for the slow years. If its plants had no guaranteed contract, it would need \$51 million, even though they are given the higher return. The guarantee on the contract cuts the capital of the fund that owns the plants by more than a third.
+
+| What the fund holds | Capital needed, \$ million | From assets | From fees less losses | Growth, median | Halves at some point |
+|:--------------------------------|---------:|---------:|---------:|---------:|---------:|
+| Safe bonds | 37 | 2.0 | 1.8 | 3.5 | 3% |
+| World equity | 59 | 5.0 | 1.1 | 4.6 | 10% |
+| Solar being built, contracts guaranteed | 32 | 8.0 | 2.1 | 9.8 | 2% |
+| Solar, contracts not guaranteed | 51 | 10.0 | 1.3 | 8.9 | 6% |
+| *Ordinary fund:* safe bonds | 176 | 2.0 | 4.2 | 6.1 | 2% |
+| *Ordinary fund:* solar being built, guaranteed | 160 | 8.0 | 4.6 | 12.1 | 2% |
+
+: A fund that grows its guarantees in step with its capital (simulated). Capital is for 10 gigawatts of contracts. The three growth columns are percent a year, real, over 25 years. {#tbl-invest}
+
+**Diversified solar lets the fund double in about seven years instead of twenty.** Owners earn the asset return plus the underwriting margin per dollar of capital. With World Bank standing the margin is thin at this fee, so growth comes from the assets. An ordinary fund grows faster, because it takes more risk and charges eleven times as much for it. The same speed is open to the counter-indemnified fund if it charges more.
+
+**Two judgments carry this result, and it survives the lower return.** The first is the return. Earlier versions assumed 10 percent; at 8 percent, with the market shut more often, solar still needs less capital than bonds. The two are equal at a return of 5.7 percent for this fund and 6.4 percent for an ordinary one. These break-even points are rough, to within about half a point. At 6 percent the fund needs \$36 million, about what it needs in bonds. What the lower return costs is growth: 9.8 percent a year in place of 12. A well-spread fund may also find its return competed down, as happened in South Africa's auctions [@StrettonTC, ch. 14]. The second judgment is the cost of a shut market. If each year of waiting cost three times as much, the fund would need \$58 million, more than in bonds.
+
+**Debt under the stakes would undo it.** The fund here pays for plants in full. If debt covered four-fifths of the cost, the stakes would lose 8 percent on average in the worst spells, and far more in the worst of those. They could not back a guarantee. High returns from leverage and the work of a buffer do not mix.
+
+**Someone who buys the debt in a global freeze helps, up to a point.** A central bank could do this. It would cut the time the market is shut from 22 to 10 percent, and the fund's capital from \$32 to \$30 million. Where waiting is three times as costly, capital falls from \$58 to \$34 million. The rest remains because I assume that the buyer does not act in a host country's own debt or currency crisis.
+
+**Standing is what made Berkshire's model work, and it does so here.** If the fund charged the most that users would pay, \$8.3 million a year, its margin would be over 20 percent a year on the capital its loss record requires. If it must hold 20 percent of the amount covered, it grows at 9.2 percent in solar and 3.4 percent in bonds. In that case nearly all the growth comes from what the fund owns. These are upper bounds, because they assume that users pay the full value of the cover. @sec-scale tests whether standing survives a growing stock of claims.
+
+**The fund needs a credit line before it needs an investment policy.** In a 1-in-200 case its worst year of payments is \$122 million, nearly four times its whole capital. Berkshire meets large claims from cash; its group holds over \$370 billion in cash and Treasury securities [@Berkshire2025]. A fund this size cannot, whatever it holds. Stakes in plants make the gap worse, because the market for them is most likely to be shut when claims arrive.
+
+**Whether to hold the buffer in bonds depends on the contracts.** With a constant book, a median fund held in bonds is 2.2 times its opening size after 25 years. If it keeps its opening capital in bonds and puts only the surplus into guaranteed solar, it is 3.9 times. If it puts everything there, it is 7.8 times, and its chance of running out falls from 0.6 to 0.2 percent. Without guaranteed contracts, putting everything in plants gives 7.6 times and a 1.3 percent chance. Paper 4.2 advised keeping the buffer out of clean power because it falls in the same crises. That holds for plants exposed to those crises. For guaranteed plants it holds only for the cash needed while the market is shut. Investing the surplus first is still the cautious way to start, since the case for going further rests on the two judgments above.
+
+**A second line of insurance would help more than float does.** Suppose an ordinary fund also insures plants against storms, with the same expected loss and claims unrelated to debt crises. That line needs 62 percent of the capital it would need alone. Berkshire's claims are of this kind: a hurricane does not cause a recession, and a debt crisis does cause arrears.
+
+## Who guarantees the contract {#sec-who}
+
+**The guarantee moves payment risk; it does not remove it.** In the default design the Bank guarantees three years of payments and the fund absorbs the Bank's losses. Investors still bear what comes after three years. The fund can take that on too, or leave it.
+
+- *The fund backs the contracts and stops there.* It needs \$32 million for 10 gigawatts.
+- *The fund also covers what investors would still lose.* It needs \$61 million. This second promise is not owed to the Bank, so it loses like an ordinary creditor's claim, and it takes about half of the capital.
+
+An ordinary fund that backed the contracts would need \$160 million. So the layer that needs the Bank's standing most is the first one, and that is where the indemnity should go.
+
+**A guarantee on the contract shrinks the job of any guarantee on the debt.** Suppose a credit guarantee must protect investors from every remaining payment loss. With only the host behind the contract, it needs \$397 million of capital and expects to lose \$7.7 million a year. With one year of World Bank cover on the contract, it needs \$278 million. With three years it needs \$76 million and expects to lose \$0.4 million. So the contract guarantee removes four-fifths of the capital and nineteen-twentieths of the expected loss. If nobody backed the contract, it would need \$1.9 billion. (These figures are for a fund in bonds that charges no fee.)
+
+## What virtual capital absorbs {#sec-virtual}
+
+**Virtual capital has three layers, and a dollar of each absorbs a different amount.** They are cash paid in, equity stakes that are pledged while they go on earning, and callable pledges by governments. I measure each by the cash it replaces at the same 99.5 percent standard. @fig-virtual gives the results when a layer replaces up to half of the cash.
+
+![Cash replaced by one dollar of each layer, counter-indemnified fund (simulated).](2.Source/figures/fig4-virtual.png){#fig-virtual width=92%}
+
+**A stake in guaranteed solar counts for more than cash if its returns stay in the fund.** One dollar replaces about \$1.36 held in bonds, because it grows faster and seldom falls far. If the returns are paid out each year, it replaces 73 cents. The gap is large because the pledge must last 20 years. A stake that pays its owner the average return every year shrinks in bad years and does not recover. This is the main design lesson: to count as capital, the fund must keep the returns. At a 6 percent return the figure is \$1.16, and at 10 percent \$1.53. With waiting three times as costly it is 77 cents.
+
+**Without a guaranteed contract the stake counts for 93 cents, or 44 if returns are paid out.** The contract guarantee therefore adds about half to what a dollar of equity can do as a buffer. In an ordinary fund every figure is lower: \$1.30 and 63 cents with guaranteed contracts, 83 and 34 cents without.
+
+**A callable pledge has a cash floor beneath it.** Suppose that all callers refuse together with chance $p$.
+
+**Proposition 9 (callable capital).** *With cash $S$ and callable $Y$ behind losses $L$, the chance of failure is $(1-p)\,\mathrm{P}(L>S+Y)+p\,\mathrm{P}(L>S)$. If $p$ exceeds the target $\alpha$, no amount of callable capital meets it unless $S$ is at least the $1-\alpha/p$ percentile of losses.*
+
+At a 5 percent chance of refusal the fund needs cash for nine cases in ten: \$36 million of the \$66 million it would need with no callable capital. (These sums are larger than in @tbl-invest because the layers' returns are paid out, so losses are not discounted.) At 2 percent it needs \$18 million. Callable capital suits layers that are seldom reached. IBRD's \$296 billion of callable capital works because a call is, in the Bank's words, "extremely remote" [@WorldBank2024Callable]. No major development bank has ever made one, procedures for a call are uncertain, and S&P counts only the callable capital of the highest-rated members [@Humphrey2024]. This fund's losses pass a quarter of its cash requirement in 47 percent of 20-year runs, against 59 percent for an ordinary fund. Callable capital can sit above its first layer and cannot replace it.
+
+**Investors who pledge their stakes should be paid about what this model charges.** To back the whole program with pledged solar and no cash, with returns paid out, takes \$91 million of stakes, or 1.1 percent of the cost of the plants. Expected losses are 0.7 percent of the stake a year. A fee of twice expected loss, which lifts the return from 8.0 to 8.7 percent, slightly more than keeps the investor's reward for risk unchanged. An ordinary fund would need \$670 million of stakes.
+
+**So one dollar can do two jobs when the two risks are different.** Building risk is specific to each plant, and payment risk comes from governments. The equity is paid for the first and can absorb the second. The gain disappears if the plants are exposed to the same governments, if the stake carries debt, or if it must be sold while the market is shut. A credit line to cover the wait is therefore part of the design and not an extra.
+
+# Scaling without the World Bank's capital {#sec-scale}
+
+**Virtual capital is useful to the World Bank only if nothing comes back to the Bank.** In the default design the Bank signs the guarantee, so anything the fund does not absorb stays with it. Five things could: losses larger than the fund; cash paid out before hosts repay; strain on the Bank's own loans; capital rules that do not recognize the fund; and an indemnity that fails. This section measures each as the program grows from 10 to 200 gigawatts in the same ten countries.
+
+## Losses beyond the fund {#sec-beyond}
+
+**These are small at any size.** A fund of \$32 million in solar stakes empties in one case in 200 for 10 gigawatts, and leaves the Bank an expected loss of about \$2,700 a year. Raising it to \$46 million makes that one case in 1,000 and \$500 a year. If standing holds, the fund grows in step with the program: \$161 million for 50 gigawatts and \$645 million for 200.
+
+## Strain on the Bank's own loans {#sec-strain}
+
+**The more a government owes the Bank in a crisis, the more tempting it is to stop paying.** A claim under the guarantee adds to what is owed. It adds most to the Bank's own loans, which are far larger than the guarantee. Let the host owe the Bank $C_0$ a year on its loans and value the relationship at $V_0$. The cover adds $V_g$ to that value, and in a crisis with arrears adds $C_g$ to what is owed.
+
+**Proposition 10 (strain).** *While a claim is outstanding, the standing of everything the host owes the Bank is*
+
+$$v = \frac{1+\theta x}{1+x}, \quad \text{ with } \quad x = \frac{C_g}{C_0}, \quad \theta = \frac{V_g/C_g}{V_0/C_0}$$ {#eq-strain}
+
+*so the cover puts no strain on the Bank's loans, at any size, if and only if $\theta \ge 1$.* Here $\theta$ is the standing that the cover would earn by itself, from @eq-own. The cover has to be worth as much to the host, per dollar it may owe, as a World Bank loan is.
+
+**That condition is a saving of about 2.1 points on the cost of capital.** Where nothing else backs the utility, the cover saves 2.4 points and $\theta$ is 1.1, so there is no strain however large the program. Where the host would guarantee anyway, it saves 0.2 points and $\theta$ is 0.11. At the 1.4 points of paper 3.1, $\theta$ is 0.65. Strain is thus the price of guaranteeing what did not need it.
+
+**Where the condition fails, strain is larger than the guarantee losses.** I first assume that the Bank has lent \$50 billion to the ten countries and is owed \$6.5 billion a year. A program of 50 gigawatts adds 47 percent to what a host owes in a crisis with arrears. @tbl-scale gives the results.
+
+| Cover saves | Size, GW | Standing $v$ | Fund: guarantee losses only | Bank's own expected loss | Fund: strain too | 20% rule |
+|:---------------------|------:|-----------:|------------:|------------:|---------:|---------:|
+| 2.1 points or more | 10 | 1.00 | 32 | no change | 32 | 522 |
+|  | 50 | 1.00 | 161 | no change | 161 | 2,608 |
+|  | 200 | 1.00 | 645 | no change | 645 | 10,433 |
+| 1.4 points | 10 | 0.97 | 34 | +5% | 424 | 522 |
+|  | 50 | 0.89 | 192 | +21% | 710 | 2,608 |
+|  | 200 | 0.77 | 939 | +49% | 1,658 | 10,433 |
+| 0.2 points (host guarantees anyway) | 10 | 0.92 | 36 | +14% | **549** | 522 |
+|  | 50 | 0.71 | 256 | +66% | 1,226 | 2,608 |
+|  | 200 | 0.42 | 1,674 | +208% | 3,650 | 10,433 |
+
+: How a counter-indemnified fund scales in the same ten countries (simulated). Amounts in \$ million. The fund is invested in solar under construction, charges twice the expected losses it absorbs, and runs out in one case in 200. Standing is measured while a claim is open. The last column is 20 percent of the amount covered. Bold: more than the rule provides. {#tbl-scale}
+
+**In large programs the fund can absorb the strain as well, if it is sized by the capital rule.** @fig-scale shows this at 50 gigawatts. Even if the host saw no value in the cover at all, the need is \$1.4 billion, against \$2.6 billion under a rule of 20 percent of the amount covered. Clustered shocks raise the need where the host guarantees anyway from \$1.2 to \$1.5 billion. At 10 gigawatts the rule falls just short in that case, and well short, at \$812 million against \$522 million, if the fund's plants have no guaranteed contracts.
+
+**Larger loans from the Bank dilute the strain on each dollar but raise the capital needed.** The \$50 billion is an assumption. Published lists show about \$166 billion of World Bank loans to nine of the ten large countries studied in note 3.5 [@IDA2025FS; @IBRD2026FS]. @tbl-stock repeats the test with that figure, spread evenly. Standing falls less, and the yearly loss from strain changes little. But when a host does stop paying, more loans are lost at once, and the fund must be able to meet that.
+
+| Cover saves | Size, GW | Standing $v$ | Bank's own expected loss | Strain too: \$50bn of loans | Strain too: \$166bn | 20% rule |
+|:---------------------|------:|-----------:|------------:|---------:|---------:|---------:|
+| 1.4 points | 10 | 0.99 | +2% | 424 | **819** | 522 |
+|  | 50 | 0.96 | +7% | 710 | 1,590 | 2,608 |
+|  | 200 | 0.87 | +24% | 1,658 | 2,593 | 10,433 |
+| 0.2 points (host guarantees anyway) | 10 | 0.98 | +4% | **549** | **1,291** | 522 |
+|  | 50 | 0.89 | +20% | 1,226 | 2,093 | 2,608 |
+|  | 200 | 0.68 | +79% | 3,650 | 4,714 | 10,433 |
+
+: The fund that absorbs strain, if the Bank has lent the ten countries \$166 billion (simulated). Standing and the Bank's expected loss are for \$166 billion. Amounts in \$ million. Bold: more than the rule provides. At 2.1 points or more there is no strain, and the results are those of @tbl-scale. {#tbl-stock}
+
+**With \$166 billion, a fund of 20 percent is too small for a small program unless the cover saves 2.1 points or more.** At 10 gigawatts it falls short by \$300 million at a saving of 1.4 points, and by \$770 million where the host would guarantee anyway. It is large enough from about 25 gigawatts in the first case and about 35 in the second. Earlier versions, with assumed parameters, put the second figure at 15. The change comes from the World Bank's own record, which has larger losses when a country does stop paying. The tail estimates are rough: other random draws move them by about 5 percent.
+
+![Capital needed at 50 gigawatts, \$ million, by what the cover saves (simulated).](2.Source/figures/fig5-scale.png){#fig-scale width=92%}
+
+**In a contract, the fund would share losses on the loans themselves.** Nobody can observe which missed payment was caused by strain. A simpler promise is that the fund absorbs every loss on the Bank's loans to the same countries, which is a portfolio guarantee of the kind shareholders already give [@SP2026IBRD]. That needs about \$1.2 billion at 10 gigawatts, more than twice what the 20 percent rule provides, and \$1.2 to \$1.8 billion at 50, which is inside it. So the promise fits within the rule from about 25 to 30 gigawatts up. With \$166 billion of loans it needs about \$3.9 billion at 10 gigawatts and \$4.1 to \$4.5 billion at 50 where there is strain, so it fits only from about 80 to 100 gigawatts up. A promise this wide then mostly insures loans the Bank had already made.
+
+## Cash before recovery {#sec-line}
+
+**The credit line is the largest number in the design.** If hosts take five years to repay, the most cash out at one time is \$487 million for 10 gigawatts, \$2.4 billion for 50 and \$9.7 billion for 200. It is more than the fund for losses needs by a factor of fifteen, and if the Bank supplied it, the Bank's balance sheet would grow by that amount. It has to come from banks, a highly rated government or a central bank. The lender's risk is small, since hosts repay most of it and the fund repays the rest.
+
+**Hosts that pay late in ordinary years raise the cash need, and not the loss if they repay.** So far a host outside a debt crisis repays at once. Ghana did not. Its \$500 million World Bank guarantee for gas payments was first drawn in April 2020, more than two years before it stopped paying most external creditors in December 2022. By the end of 2024, \$489 million had been drawn [@IEG2026Ghana]. Ghana reports that it had repaid \$597 million, interest included, by the end of 2025 [@GhanaMoF2026]. Suppose hosts are late in a quarter of ordinary years with arrears. Average calls rise from \$6.7 to \$18.2 million a year, the worst year's from \$122 to \$191 million, and the credit line from \$487 to \$539 million. If late claims are all repaid, the fund's loss stays at \$0.7 million a year. If 9.9 percent of them are lost, as on the Bank's defaulted loans, it is \$1.8 million. A fee of twice the expected loss covers the difference, so the fund need not be larger. What changes most is how the guarantee looks: a call at some point in 20 years becomes almost certain.
+
+**Where the host would guarantee anyway, users cannot pay for cover that strains the Bank's loans.** They could pay \$0.83 million a year per gigawatt. A fee of twice all expected losses, strain included, is \$1.00 million at 10 gigawatts and \$1.18 million at 200, before any charge for the credit line. Cover there needs a subsidy, or a saving larger than the 0.2 points found here. Where nothing else backs the utility, users save \$15.9 million a year per gigawatt, and neither the fee nor the price of the line matters.
+
+## Capital rules {#sec-rules}
+
+**The Bank saves capital only as far as the fund is recognized.** Suppose the rule asks for 20 percent of the amount covered. That is \$522 million for 10 gigawatts. If raters count the fund in full, the Bank holds nothing. For each 10 points they do not count, the Bank must hold \$261 million for every 10 gigawatts. S&P's practice shows that recognition can be partial: it does not count the shareholders' portfolio guarantee as capital, and instead lowers the risk weight of the loans covered, to an extent that depends on the guarantors' own credit [@SP2026IBRD]. A fund of solar stakes has no rating. Its case would rest on ownership kept apart from the sponsor, returns kept in the fund, and an overfunded start.
+
+**The program can supply the assets.** The 20 percent rule asks for stakes worth 6.5 percent of the cost of the plants, and that share is the same at 10 gigawatts and at 200. The fund would own about one plant in fifteen outright while it is built, sell it when it runs, and move to the next, so it needs a steady flow of new plants. It cannot use the thin equity of plants financed mostly with debt, because such stakes lose too much in the worst spells (@sec-investing). Virtual capital can therefore grow as fast as the risk does, and public capital cannot. The fund can also grow alone. One that starts at 20 percent for 10 gigawatts and keeps its returns could cover 22 gigawatts after ten years and 46 after twenty at the same ratio, with no new money. In one case in 20 it reaches only 14 and 24.
+
+**The charge for this capital is a fee and not a full return.** A public dollar held as capital costs 8 percent a year here, which is why the 20 percent rule turned the guarantee's value negative in @sec-results. An investor whose stake goes on earning asks only for the added risk. At twice expected losses that is \$10 million a year for 10 gigawatts where the host guarantees anyway, against \$42 million for the same amount held idle.
+
+## If the indemnity fails {#sec-fail}
+
+**This is the risk that growth does not dilute.** A 1 percent chance that the claim has no standing raises the solar fund from \$32 to \$58 million for 10 gigawatts, and a 10 percent chance to \$184 million. Both are still inside the 20 percent rule. The rule is thus not only an accounting burden: it pays for doubt about the legal claim.
+
+## The size of the safe zone {#sec-safe}
+
+**Adding countries is safer than adding gigawatts.** With one gigawatt a country, going from 10 to 50 countries cuts the fund for guarantee losses, per 10 gigawatts, from \$32 to \$10 million and the credit line from \$487 to \$207 million. Where the host guarantees anyway, the fund that absorbs strain falls from \$549 to \$172 million. Standing does not change, because each country owes no more than before.
+
+**So the answer to the question has conditions, not one number.** The fund adds no risk to the Bank in 199 cases of 200, and uses none of its capital, if all of these hold:
+
+1. the host's indemnity is owed to the Bank and survives a restructuring;
+2. the fund holds about 20 percent of the amount covered in stakes with guaranteed contracts, and keeps their returns, or more in a program below about 35 gigawatts where the cover saves less than 2.1 points (@tbl-stock);
+3. it absorbs strain on the Bank's loans as well as guarantee losses, unless the cover saves about 2.1 points or more;
+4. someone other than the Bank provides a credit line of about \$50 million a gigawatt;
+5. rating agencies count the fund in place of the Bank's capital.
+
+If the third condition is dropped, risk to the Bank rises from the first gigawatt: at 0.2 points of saving, 5 gigawatts already raise its expected loss on loans to these countries by 7 percent. The first and fifth conditions are for lawyers and raters to settle, and the model cannot.
+
+**Two limits lie outside this model.** More World Bank lending does not remove strain, because it adds to what is owed as well as to the relationship. And a host's own finances bind early: with GDP of \$50 billion it reaches the political limit on its worst-year payment at about 2 gigawatts (@sec-relief). Ten such hosts would stop at 20 gigawatts, well before any limit found here.
+
+# More behavior, mechanisms and technologies {#sec-ext}
+
+The results so far assume that a guarantee changes nobody's behavior, and cover guarantees and solar power only. This section relaxes both, on the same draws.
+
+## When a guarantee makes people less careful {#sec-care}
+
+**Three parties can take less care.** The utility may pay generators later, because it knows they will be paid. The host may borrow more or reform less. And the Bank may collect less hard, because the fund bears the loss. Economists call the first two a soft budget constraint: an organization that expects a rescue behaves differently from one that does not [@Kornai2003]. Evidence on small firms in Chile finds that borrowers were more likely to miss payments on guaranteed loans than on their other loans, though not to default on them [@Cowan2015]. An earlier version of that work put more of the blame on the banks' incentives. I know of no such estimate for power utilities, so I ask how large the effect can be before cover stops being worth having.
+
+**Proposition 11 (limit of carelessness).** *Let cover have net value $\Delta$ when behavior does not change, and let the host's bill for arrears be $H$. If cover raises that bill by a share $\eta$ and changes little else, it is worth having if and only if $\eta < \Delta/H$.*
+
+**Where the host already guarantees, the margin is very thin.** The bill is \$66 million a year and cover is worth \$4 million, so the limit is 6 percent. In the simulation, arrears in 14 percent of years in place of 13 remove all the value. Where nothing backs the utility, the limit is 133 percent. For debt crises the limits are wider: crises would have to come 28 percent more often to remove the value against a host guarantee. Part of this loss is a transfer, because the utility keeps what it does not pay.
+
+**The fund is a poor alarm.** If arrears doubled, the fund's expected loss would rise only from \$0.66 to \$0.77 million, because it pays only when the host fails too. The host's bill would rise by \$45 million. Three rules follow. Report the host's bill, and make the utility's own owner pay first, as India's debit to state accounts does [@StrettonWP31]. Tie new cover to a tariff path. And let the Bank keep a share of losses: 10 percent costs it only \$4.6 million of capital, while collecting less hard, at $v=0.75$, would raise the fund's need by 60 percent.
+
+## Policy lending {#sec-policy}
+
+**A fund can absorb the risk of extra policy loans as it does for guarantees.** *Time and Chance* proposes this, so that reform can be rewarded beyond the Bank's normal country limits [@StrettonTC, ch. 18]. Policy loans were \$17.9 billion of IBRD's \$50.2 billion of commitments in the year to June 2026 [@IBRD2026Results]. The loss on a policy loan follows the same record as any other loan: \$0.64 million a year for each \$1 billion. Strain follows the same rule as in @sec-strain, with the saving on the loan in place of the saving from cover.
+
+| \$10 billion of added policy loans that save the borrower | Standing $v$ | Loss to absorb, \$m a year | Fund in solar, \$m | Share of the loans | Fee, points |
+|:-------------------------------------|---------:|---------:|---------:|---------:|---------:|
+| 3 points, as the Bank's other loans | 1.00 | 6.2 | 229 | 2.3% | 0.12 |
+| 1.5 points | 0.92 | 14.5 | 751 | 7.5% | 0.29 |
+| Nothing | 0.83 | 24.5 | 1,056 | 10.6% | 0.49 |
+
+: A fund that absorbs the losses on added policy loans and the strain they put on the Bank's older loans (simulated; the Bank has \$50 billion of loans to the same ten countries). The fee is twice the expected loss. {#tbl-policy}
+
+**Where the loan is a good deal, the fund is small.** A borrower that saves 3 points has as much to lose as it owes, and \$1 of fund supports \$44 of loans on the loss record. At \$50 billion the shares are 2.3 to 9.2 percent. All are well below the 18 percent of equity the Bank holds against loans. The cases that need more are countries that can borrow almost as cheaply elsewhere. Guarantees and policy loans to the same hosts hardly diversify each other: one fund for both needs \$248 million, and two need \$261 million.
+
+**A loan tied to tariff reform lowers the risk of the guarantee.** A 10 percent tariff rise that closes the cost gap cuts arrears from 13 to 9 percent of years (@sec-joint) and saves the hosts \$15 million a year. It changes the fund's losses little. Whether a loan brings the reform about is a question for the incentives model.
+
+## Reinsurance {#sec-reinsurance}
+
+**MIGA passes most of its risk to other insurers.** At June 2026 it had reinsured \$28.7 billion of its \$41.4 billion of exposure, 69 percent against a ceiling of 80, for \$226 million of premium in the year [@MIGA2026FS]. That is 0.79 percent a year of the amount reinsured. MIGA insures without the host indemnity on which IBRD relies [@StrettonTC]. For comparison, the expected loss in this model is 0.03 percent of the amount covered with full standing, 0.08 percent with half, 0.15 percent with a quarter, and 2.5 percent with no host promise at all.
+
+**Reinsurance is cheaper than idle public capital and dearer than a fund of plants.** Suppose capital of 20 percent must stand behind whatever is not passed on.
+
+| Who bears the losses on 10 gigawatts | Cost a year, \$ million |
+|:-----------------------------------------------------------|---------:|
+| The Bank, holding 20 percent of the amount covered | 42 |
+| 69 percent reinsured at MIGA's price | 27 |
+| 69 percent reinsured at 2.4 to 3.7 times expected loss | 14 to 15 |
+| Fund of solar stakes, absorbing strain at 0.2 points of saving | 10 |
+| Fund of solar stakes, no strain | 1 |
+
+: The yearly cost of bearing losses, before the credit line, which every row needs. {#tbl-reinsurance}
+
+The third row uses the price of catastrophe bonds, which paid 3.7 times expected loss in 2024 and 2.4 in 2026 [@Artemis2026]. Investors may not sell cover against debt crises so cheaply, because those losses do coincide with falling markets. Reinsurance beats idle capital at any price below 1.6 percent a year of the amount reinsured. Where the host would guarantee anyway, users could pay only \$8.3 million, so none of the first four rows pays for itself there.
+
+**The two fit together.** Reinsurers are rated, so agencies can count them at once, while a fund of plants must first earn that (@sec-rules). A fund could start with reinsurance and replace it as its record grows. Passing on only the worst losses does not help much on the loss record: a limit at the 1-in-20 case leaves the fund holding \$29 million of its \$46 million. And reinsurers must pay. A 5 percent chance that they do not raises the capital left after 69 percent reinsurance from \$14 to \$24 million.
+
+## Contracts for difference {#sec-cfd}
+
+**A contract for difference puts less at risk, because the market pays most of the bill.** The plant sells in the market. If the market price is below the contract price, a public counterparty pays the difference; if above, the plant pays back. India began a pilot for 500 megawatts with SECI as counterparty [@CEEW2026]. I let the market price average 80 percent of the contract price, with a standard deviation of 25 points. Both are assumptions.
+
+| | Power purchase agreement | Contract for difference |
+|:-------------------------------------------|---------:|---------:|
+| Paid by the public buyer or counterparty, net | 869 | 174 |
+| Host's bill for arrears | 66 | 14 to 18 |
+| Fund's expected loss | 0.66 | 0.14 to 0.18 |
+| Fund's capital | 46 | 11 to 14 |
+| Value of cover where nothing backs the payer | 88 | 14 to 18 |
+| Value of cover where the host guarantees | 4 | 0.7 to 0.9 |
+
+: The same 10 gigawatts under two contracts (simulated), \$ million; all but capital are per year. The ranges run from a market price that rises in bad years to one that falls in them. The 869 is resold to consumers; the 174 is not. {#tbl-cfd}
+
+**Risk falls by about three-quarters, and a fiscal cost appears.** The net top-up averages \$174 million a year, and \$281 to \$356 million in the worst year in 20. It must be raised from taxes or a levy. If prices rise in bad years, as when fuel is imported, the top-up shrinks just when the host is short of money. If they fall, it grows. All this needs a market whose buyers pay. In India power exchanges carry about 7 percent of generation, and many poorer countries have none. Until then a contract with an intermediary is the one that can be guaranteed.
+
+## Wind, grids, storage and coal {#sec-tech}
+
+**Proposition 12 (payment risk does not depend on the technology).** *If two assets are paid by the same buyer under the same terms, the guarantor's losses per dollar of yearly payment are equal. Losses per dollar invested differ only by the ratio of yearly payment to cost.*
+
+| Asset | Payment a year per \$1 invested | Fund for guarantee losses, per \$1 billion built | Average overrun | Over budget by half or more |
+|:-------------------------|---------:|---------:|---------:|---------:|
+| Solar | 0.109 | \$5.7m | 1% | 2.4% |
+| Wind | 0.121 | \$6.3m | 12% | 7.1% |
+| Transmission line | 0.104 | \$5.5m | 8% | 4.0% |
+| Battery, four hours | 0.122 | \$6.4m | no data | no data |
+
+: Payment risk and building risk by asset. Overruns are from @Flyvbjerg2026; costs are in Appendix B. {#tbl-tech}
+
+**A line or a battery can enter the same fund if it has a contract.** It must be paid for being available, as independent transmission projects are, and not for what flows through it [@StrettonWP32]. A fund that owned 50 lines or wind farms in place of 50 solar parks would need the same capital to within 1 percent, because most of the added building risk is still specific to each project. This assumes that the price paid allows for the average overrun. Nuclear plants and large dams would not fit: more than a third of them run over budget by half or more.
+
+**A late grid costs the utility more than it costs the fund.** If 30 percent of a gigawatt of solar cannot be delivered but must still be paid for, each utility loses \$26 million a year. Arrears rise from 13 to 14 percent of years and the hosts' bill by \$4 million. The fund's capital barely moves. So the line should be financed with the plants, and the reason is the utility's money and not the guarantor's.
+
+**Coal retirement is limited by cost and not by payment risk.** Solar alone, in daylight, costs about as much with cover as running an old coal plant at \$50 a megawatt-hour. Replacing its evening output needs storage. At \$125 a kilowatt-hour [@Ember2025Storage], storing half the output brings the cost to \$84 with cover, \$99 with no backing and \$62 at a development bank's interest rate. The carbon prices at which the coal plant would close are \$36, \$51 and \$13 a tonne. Cover is worth \$15 a tonne here where nothing backs the buyer, and \$1 where the host does. The same formula gives other numbers for dearer coal.
+
+**If nobody pays the difference, it comes back as arrears.** Moving 20 percent of a utility's sales from such coal to solar with storage would raise arrears from 13 to 16 percent of years. The coal owner must also be released from its contract. Indonesia dropped the early closure of its Cirebon-1 plant in December 2025; officials put the penalties at up to \$3.8 billion and the cost of replacement at up to \$1.3 billion [@Mongabay2026]. And closure can be undone. If each year brings a 5 percent chance of reversal, 60 percent of closures still hold after ten years; at 16 percent, 17 percent do. Payment should follow each year the plant stays shut.
+
+# The link to political feasibility {#sec-feas}
+
+Paper 6.5 screens carbon prices against three political limits, and this model adds a fourth. The screen asks for the largest cut in power sector emissions that keeps each measure below its limit [@StrettonWP65]:
+
+- **F1**, the yearly rise in the household tariff (limit 10 percent);
+- **F2**, the loss to the poorest 40 percent (0.5 percent of their spending);
+- **F3**, the net loss to coal and oil generators (15 percent of revenue);
+- **F4**, new here, the host's worst-year payment under its guarantee (0.25 percent of GDP).
+
+No data set says where these limits lie in any country [@StrettonN45], so the values are illustrative. They show how the system behaves.
+
+## From feasibility to risk: tariffs below cost cause arrears {#sec-arrears}
+
+A utility that cannot charge its costs cannot pay its bills. In 39 Sub-Saharan African countries, only two had financially viable electricity sectors, and even with efficient operation the median country needed tariffs 24 percent higher [@Trimble2016]. Let $g$ be the share of cost not recovered, which depends on the tariff that politics allows. I set
+
+$$p_U(g) = \Phi\!\left(\Phi^{-1}(p_U^0) + \beta\,(g-g_0)\right)$$ {#eq-arrears}
+
+where $g_0 = 19$ percent is that median, at which arrears take their central value of 13 percent of years, and $\beta = 2.7$, chosen so that full cost recovery would cut them to 5 percent.
+
+**Each country can now have its own gap.** Note 6.10 gives the share of its own costs that the electricity sector fails to recover in 15 countries, from budgets, regulators and accounts [@StrettonN610]. Their median is 24 percent, and 19.5 percent in the ten countries of note 3.5, close to the 19 percent used until now. That figure is kept for countries without one of their own. @tbl-gaps compares the arrears that @eq-arrears predicts with those that note 3.5 judged from payment records.
+
+| Country | Gap on own costs | Arrears predicted from the gap | Arrears judged from payments |
+|:---------------|-----------:|-----------:|-----------:|
+| Nigeria | 39% | 28% | 90% |
+| Indonesia | 38% | 27% | 5% |
+| Ghana | 38% | 27% | 50% |
+| Bangladesh | 27% | 18% | 50% |
+| Egypt | 22% | 15% | 20% |
+| South Africa | 17% | 12% | 5% |
+| India | 1% | 5% | 20% |
+| Kenya | 0% | 5% | 20% |
+| Pakistan | 0% | 5% | 50% |
+| Brazil | 0% | 5% | 5% |
+
+: Cost gaps and arrears in ten countries, share of years. Gaps are from note 6.10. The last column is the judgment of note 3.5, guided by reported arrears, and not a measurement. {#tbl-gaps}
+
+**The gap explains part of who pays late, and not the rest.** Indonesia has a large gap, but its budget pays it, so what matters is the gap left after public money arrives. Pakistan's tariff covers its cost on paper, yet unpaid bills and old debts leave producers unpaid. A line fitted to the ten judgments has a slope of 2.0, with a standard error of 1.8. Counting Indonesia's gap as paid raises the slope to 3.8, with a standard error of 1.5. The assumed 2.7 lies between the two, and the data cannot say more. For a country with a record of arrears, use the record.
+
+**Country gaps change what the host pays and barely change what the fund needs.** With each country's own gap, the program of 10 gigawatts needs \$45 million of capital, against \$46 million with one gap for all. It is worth \$96 million a year where nothing backs the utility, against \$88 million, and still \$4 million where the host guarantees. With the arrears judged in note 3.5, hosts pay \$127 million a year in place of \$66 million. The fund still needs \$44 million, because it pays only when a government fails too.
+
+## From risk to feasibility: tariff relief and host payments {#sec-relief}
+
+A mechanism returns two things to the screen. It lowers the cost of power, which relaxes F1 and F2. It sets the host's worst-year payment, which enters F4. In a power system of 10 terawatt-hours, moving from no backing to a World Bank guarantee lowers the average cost by \$1.6 a megawatt-hour, enough to offset a carbon tax of about \$4 a tonne. On F4, a host with GDP of \$50 billion reaches its limit at about 2 gigawatts of guaranteed contracts.
+
+## The two together {#sec-joint}
+
+**Proposition 5 (joint solution).** *Arrears raise the tariff through @eq-tariff, the tariff widens the gap, and the gap raises arrears through @eq-arrears. This loop always has a solution. The solution is unique if the loop's slope is below one everywhere.* At the central values the slope is 0.04. It reaches 0.22 if solar supplies 90 percent of power. Starting from arrears of 3 or 35 percent, the loop settles at the same point. So the two models can be run in turn, and three or four rounds are enough.
+
+**Proposition 6 (shared room).** *Let new plants take a share $\delta$ of sales from existing coal and oil generators. If F3 binds, the highest feasible carbon tax falls by*
+
+$$\frac{d\tau}{d\delta} = -\frac{p_w-c_f}{e_{hi}\,(1-\varphi)}$$ {#eq-room}
+
+*where $p_w$ is the wholesale price, $c_f$ the running cost of the plants displaced, $e_{hi}$ their emissions per unit and $\varphi$ the share of a carbon cost they can pass on.* Cheap finance for clean power and a carbon price both take money from the same people. @tbl-joint shows the size of the effect.
+
+| What the new plants do | F3 used, of 15 points | Best carbon tax, \$ per tonne | Emissions cut by the tax |
+|:-------------------------|-------------:|-------------:|-------------:|
+| Meet growing demand | 0 | 35 | 25% |
+| Half displace coal and oil | 3.9 | 26 | 20% |
+| All displace coal and oil | 7.8 | 17 | 15% |
+
+: The feasible carbon tax depends on whom the new plants displace (simulated, with a World Bank guarantee). F3 used is the share taken by the plants alone. The emissions cut is in existing power plants. {#tbl-joint}
+
+**Cheaper finance buys room for a carbon price only where households are the constraint.** In the central case generators are, so tariff relief does nothing for the tax. If the public will accept only a 2 percent rise a year, relief lifts the feasible tax from \$25 to \$29. The order of policy follows from which limit binds. Where F1 binds, derisk first. Where F3 binds, add clean plants to meet growth, or compensate the generators.
+
+**A tariff rise does more for the climate as a carbon price than as protection for the guarantor.** Suppose politics allows one 10 percent rise. Spent on cost recovery, it lowers arrears from 13 to 9 percent and saves the ten hosts \$15 million a year. Spent on a carbon tax of \$27 a tonne, it cuts existing power emissions by 21 percent, about 1.3 million tonnes a year in each country, and barely changes arrears. Cost recovery has other benefits that the model does not count, such as money for maintenance.
+
+# The link to the incentives model {#sec-link}
+
+**Both halves of the link now run.** The code writes what the incentives model needs and reads a file which that model writes, with one row for each of 75 developing countries [@StrettonN45]. The file draws on country results from the Climate Policy Assessment Tool (CPAT), which are licensed, so this note reports totals only. This model answers what a promise costs. The sovereign incentives model answers whether a government acts. The link sends three things and takes back three.
+
+- *Out:* what cover saves per gigawatt, what it costs under each way of holding capital, and the host's yearly and worst-year payments; the loss rate on guarantee capacity and loans, by standing; and the chance of a debt crisis.
+- *Back:* for each country, the gigawatts it would cover, the chance that it acts without cover, and its net gain. Cost recovery and turnover come with them.
+
+The code then prices cover for the countries that are likely to act, adds it to each government's gain, and repeats until the fee settles. It takes three to six rounds, after which any change is negligible.
+
+**The cost of cover in the incentives model should fall if a fund holds the capital.** Its main runs use \$4.2 million a year per gigawatt, which is this note's figure for idle capital at 20 percent. @tbl-link gives the alternatives.
+
+| Who holds the capital | Nothing backs the buyer | Host guarantees already |
+|:---------------------------------------------|---------:|---------:|
+| Bank, 20 percent of the amount covered | 4.24 | 4.24 |
+| Bank, on its loss record | 0.43 | 0.43 |
+| Fund of solar stakes, 20 percent, with strain and credit line | 0.38 | 1.24 |
+| *What cover saves builders* | 15.9 | 1.49 |
+| *Of which paid by the host in arrears* | 6.6 | 0.67 |
+
+: Cost of three years of cover, \$ million a year per gigawatt. The credit line is charged at 0.5 percent a year, an assumption. Where the host guarantees already, the saving left after the host's payments is \$0.83 million, less than a fund with strain costs. {#tbl-link}
+
+**Cover alone moves few governments.** Without cover, the 75 countries have an average chance of 7.2 percent of adopting the renewable target that cover would support, and 88 gigawatts can be expected. @tbl-link75 shows what cover adds. Where nothing backs the utility, cover from a fund of solar stakes raises the expected capacity to 97 gigawatts, and the average chance to 7.7 percent. Where the host already guarantees, its own payments for arrears cancel the gain. At most \$9 million a year per gigawatt is small beside a national economy.
+
+| Who holds the capital | Nothing backs the buyer | Host guarantees already |
+|:---------------------------------------------|---------:|---------:|
+| *No cover* | 88 | 88 |
+| Bank, 20 percent of the amount covered | 93 | 85 |
+| Bank, on its loss record | 94 | 86 |
+| Fund of solar stakes, 20 percent, with strain and credit line | 97 | 87 |
+| *Same, if governments respond more strongly (0.35)* | 101 | 87 |
+| *Same, if they respond less strongly (1.29)* | 91 | 88 |
+
+: Gigawatts expected in 75 developing countries once cover is offered at cost (simulated). The last two rows give the range of the weight on net gain. A few large countries hold most of the total. {#tbl-link75}
+
+**How strongly governments respond is now an estimate.** The incentives model finds that a gain of 0.52 percent of GDP a year moves the log-odds of acting by one. That is its comprehensive version, which also supplies each country's chance of acting, so the two agree. Its simple version gives 0.56 percent, with a 90 percent range of 0.35 to 1.29. The whole range leaves the conclusion unchanged.
+
+**Two inputs are weaker than they look.** Eight of the 75 countries have their own cost gap from note 6.10. The rest use International Monetary Fund (IMF) prices against the full cost of supply, which overstates the gap where fuel is sold cheaply at home. Setting them all to 19 percent leaves the fund's totals in @tbl-link75 the same after rounding. And the cost of cover is taken from the program of 10 gigawatts, although far more would be covered here. The Bank's own capital shows what that hides. On its loss record, the fee that the loop settles on is \$2.9 million a year per gigawatt, against \$0.43 million in @tbl-link, because a few large countries dominate the risk.
+
+**A promised reward should be discounted for crises as well as elections.** A reward of \$1 a year for ten years is worth \$6.3 today to a government that discounts at 10 percent, \$3.6 if it may lose office at 16 percent a year, and \$3.4 if a debt crisis may also end it.
+
+# Using the model to compare policies {#sec-use}
+
+The comparison takes six steps.
+
+1. **Set the countries.** Arrears, chance of a debt crisis, chance of a currency crash and correlations.
+2. **Name the starting point.** Does the host already guarantee its utility? The answer changes the sign of several results.
+3. **Write each mechanism as a row** of @tbl-encode.
+4. **Run all mechanisms on the same draws,** and record expected loss, capital, cash, tariff and net value.
+5. **Pass tariff and host payments to the feasibility screen,** update arrears, and repeat until nothing changes.
+6. **Reject what breaks a limit, then rank** the rest by net value, and by net value per dollar of capital if capital is scarce.
+
+Within the Global Incentives Model the risk model supplies three things. The haircut $h$ gives the payment-risk premium in its cost-of-capital equation. Expected loss plus $\kappa K$ gives the donor cost of each finance instrument. Crisis and turnover rates give the discount that a government applies to future rewards, which decides when it acts.
+
+**Four rules for design follow from the results.** Have the World Bank issue the guarantee and the host indemnify the Bank, with the fund behind it; a fund on its own must earn a $v$ of about 0.6, and the record suggests about 0.2. Use the cover where it saves builders about 2 points or more, or make the fund absorb strain on the Bank's loans. Charge risk-based fees, and pay any subsidy separately. State the starting point and the capital rule next to every claim of value.
+
+# Where each policy belongs {#sec-where}
+
+Three documents divide the work. This note holds the mathematics of risk. Note 3.5 applies it to World Bank operations [@StrettonN35]. A third model asks whether a government acts, and belongs to the work on sovereign incentives and policy crediting; paper 6.6 sets out the plan for a global version [@StrettonWP66]. @tbl-where assigns each mechanism by the question that decides its value.
+
+| Mechanism | Deciding question | Home | What this model supplies |
+|:------------------------------|:------------------------|:---------------|:-------------------------------|
+| World Bank guarantee, intermediary, cover | Who pays, and is the guarantor repaid? | 6.9 and 3.5 | Everything |
+| Two-stage finance, securitized pools, future flows | Who holds the first loss? | 6.9 and 3.5 | Losses by layer |
+| Reinsurance, contracts for difference | Who bears the loss or the price? | 6.9 and 3.5 | Everything except the reinsurer's price |
+| Policy lending: risk and capital | What does the lender lose? | 6.9 and 3.5 | Loss, strain, fund size |
+| Policy lending: does reform follow? | Does the reward change policy? | Incentives | Loss rate by standing |
+| Coal retirement | Who pays, and will it last? | Both | Replacement cost, chance of reversal |
+| Currency pools and swaps | Who holds the currency? | 6.9 and 3.5 | Crash losses, pool capital |
+| Float fund, virtual capital, scale, Trust buffer | How much does a dollar absorb? | 6.9 and 3.5 | Everything |
+| Trust accounts, feebate between countries | Does the reward change policy? | Incentives | Value of an account as collateral |
+| Guarantee capacity on notional capitalized value | Does the reward change policy? | Incentives | Cost per dollar guaranteed |
+| Sustainability-linked lending | Does the reward change policy? | Incentives | Lender's expected loss |
+| Policy, program and project crediting | Would it have happened anyway? | Incentives | Turnover and crisis discount |
+| Use-it-or-lose-it funds | Does waiting pay? | Incentives | Cost when paid as guarantees |
+
+: Where each mechanism is modeled. Instruments that absorb risk belong here; instruments that reward a decision belong in the incentives model. {#tbl-where}
+
+**The guarantee appears in both, so its cost must match.** An incentives model that treats it as free will overrate it. Per gigawatt and year, three years of World Bank cover costs \$0.07 million in expected loss. Capital adds \$0.4 million on the loss record, or \$4.2 million at 20 percent of the amount covered. Host governments pay about \$6.6 million for their utilities' arrears. The saving depends on the starting point. It is 2.4 points on the cost of capital where nothing backs the utility and 0.2 points where the host already does, so the 1.4 points of paper 3.1 sit between the two.
+
+**Three settings need care when results move between the models.**
+
+- *Discount rates.* Governments discount at 10 percent in both models. Without turnover the rate does not change $v$ for a fund with no closing date, because it cancels in @eq-own. Losses are discounted at 4 percent, which is a rate for money and not for politics. At 6 percent the ordinary fund's capital falls from \$313 million to \$269 million.
+- *Turnover.* The incentives model counts every change of leader, about 16 percent a year in the median country, from public data on leaders. Here $\chi$ counts only changes that end the relationship with the lender, for which I use 5 percent: about one change in three. @sec-standing shows the result if every change ended it. The Bank's long record of repayment through many elections speaks against that.
+- *Limits.* F1 to F3 have the same names in both models but not the same definitions. Here they are fixed limits on the power sector. There they are measured economy-wide, and only the price rise carries weight, estimated from which countries already price carbon.
+
+# How good the numbers are {#sec-params}
+
+**Most of the main numbers are now estimates.** Versions of this note up to 0.5 assumed them. A supplement estimates them from public records [@StrettonPar], and @tbl-est gives the result. Crises are dated from @LaevenValencia2020 and @SP2025.
+
+| Number | Up to v0.5 | Now | 90 percent range | Trust |
+|:--------------------------------------|---------:|---------:|------------:|:---------|
+| Debt crisis starts, a year | 3% | 1.9% | 1.0–3.2% | Good |
+| Currency crash, a year | 6% | 5.1% | 3.7–6.9% | Good |
+| Real value lost in a crash; share left a year later | 32%; 75% | 25%; 86% | 21–31%; – | Good; fair |
+| Same crisis in two countries, correlation: debt; currency | 0.20; 0.30 | 0.10; 0.10 | 0–0.20; 0.02–0.15 | Fair; good |
+| Debt crisis and crash in one country, correlation | 0.60 | 0.52 | 0.39–0.60 | Good |
+| World Bank not repaid in a debt crisis | 26% | 34% | 23–49% | Fair |
+| World Bank's loss when not repaid | 4.9% | 9.9% | 5–15% | Good |
+| Real return on solar being built | 10% | 8% | 6–10% | Weak |
+| Refinancing shut for everyone, share of years | 5% | 15% | 5–30% | Weak |
+| Arrears and debt crisis in one country, correlation | 0.50 | 0.50 | no data | None |
+
+: The main parameters, before and after estimation. Ranges for solar and refinancing are judgments. {#tbl-est}
+
+**Four tests show what depends on them.** The first replaces the World Bank's record with that of some 29 development banks, which has 38 defaults for 52 debt crises and a loss of 4.9 percent. The second lets arrears last four years on average, as defaults by public utilities do, in the same share of years. The third returns to the old assumptions. The fourth puts every estimate at the bad end of its range.
+
+| | Main case | Pooled record | Arrears last four years | Old assumptions | Bad end |
+|:-------------------------------------|-------:|-------:|-------:|-------:|-------:|
+| Expected loss a year | 0.7 | 0.7 | 0.4 | 0.4 | 2.4 |
+| Capital | 46 | 35 | 36 | 25 | 119 |
+| Value, no backing | 88 | 89 | 100 | 108 | 106 |
+| Value, host backs | 4 | 5 | 2 | 10 | 3 |
+| Standing needed to break even | 0.62 | 0.53 | 0.73 | 0.37 | 0.78 |
+| Fund in solar | 32 | 20 | 28 | 16 | 77 |
+| Fund in bonds | 37 | 22 | 32 | 20 | 76 |
+| Solar return at which the two are equal | 5.7% | 6.4% | 5.5% | 5.9% | 6.1% |
+| Fund that absorbs strain, 10 GW, \$166bn | 1,291 | 512 | 1,108 | 668 | 2,416 |
+| Same, 50 GW | 2,093 | 1,045 | 1,972 | 1,172 | 3,625 |
+
+: The counter-indemnified fund under five sets of numbers (simulated), 10 gigawatts unless stated, \$ million. The last two rows are for a host that would guarantee anyway; the 20 percent rule gives 522 and 2,608. Old assumptions are rerun with new random draws, so they differ slightly from version 0.5. {#tbl-tests}
+
+**The ranking of designs holds in every case; the room for a fund to absorb strain does not.** World Bank standing is worth having throughout, and cover is worth far more where nothing backs the utility. But at the bad end a fund sized by the 20 percent rule could not absorb strain even at 50 gigawatts. There, with solar returning 6 percent, the fund in solar also needs slightly more than one in bonds. The choice of loss record moves the fund for strain by half or more, and the two records describe different lenders. The World Bank's own fits a guarantee that the World Bank signs.
+
+**If arrears last, three years of cover ends too soon.** With four-year spells, cover for as long as arrears last is worth \$2.6 million a year where the host guarantees, against \$1.8 million for three years of cover, and needs \$41 million of capital in place of \$36 million. Cover that is refilled when the host repays, as in Ghana, does the same job.
+
+**A fund with no claim through the Bank is worse off than the break-even suggests.** At a standing of 0.22 it needs \$205 million and loses \$9 million a year where the host guarantees. Where nothing backs the utility it is still worth \$75 million a year.
+
+# Limits {#sec-limits}
+
+**The evidence behind the numbers is uneven.** @sec-params shows which are estimated and which are judgments. No public source records utility arrears by country and year, so the link between arrears and debt crises is not estimated. The estimates treat all countries as alike, and the links between countries rest on a few waves of crises, above all 1982 and 1983. The numbers most worth estimating next are that link, $\beta$ (@sec-arrears shows how little ten countries can say about it), the standing of each guarantor by country, and the political limits.
+
+**The model leaves out some risks.** Construction delay, output risk and the chance that the plants would have been built anyway are treated in note 3.5. @sec-care shows how much carelessness the results can bear, and not how much there is. Prices of reinsurance, the market price under a contract for difference, and the costs of wind, lines and batteries are stylized or taken from other markets. The model also assumes that the fund itself always pays. A fund whose capital is set at the 99.5th percentile fails once in 200 contracts, and investors would charge something for that.
+
+**The feasibility screen is narrow.** It covers the power sector, in one period, with fixed limits. Elections, trust and the quality of institutions enter only through the turnover rate $\chi$.
+
+**The investing fund rests on assumed returns.** The 8 percent return, the cost of a shut market, the shared shock to building costs and the five-year wait for recovery decide the results in @sec-invest. The overrun data come from 41 projects, and not all were in developing countries. Doubling plant-specific risk changes little. The model lets the fund draw on its stakes at the year's value, which assumes a lender who will wait while the market is shut.
+
+**The scaling results rest on the standing formula.** The relationship value, its link to the saving, and the \$50 billion of Bank loans are assumptions. @tbl-stock gives results for \$166 billion, but spreads the loans evenly across countries, which they are not. With \$25 or \$100 billion of loans the yearly cost of strain per gigawatt, including capital, changes from \$2.0 million to \$1.5 or \$2.7 million. I count strain only while a claim is open, and ignore any extra goodwill the cover brings at other times. Interest on claims awaiting repayment is assumed to be paid by the host, as an indemnity would require.
+
+**Cover is counted in years of arrears in a row.** Three years run out for good where arrears never end. Note 3.5 runs the model on ten real countries and instead refills the cover when the host repays, as happened in Ghana. Its results should be used for particular countries in place of the stylized ones here.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Appendix A. Proofs {.unnumbered}
+
+**Proposition 1.** The joint chance follows from the definition of the two thresholds. The bivariate normal distribution function has $\partial\Phi_2/\partial\rho = \phi_2 > 0$, where $\phi_2$ is the joint density, and equals $p_Up_S$ at $\rho=0$.
+
+**Proposition 2.** The host loses $s$ a year while the relationship lasts. Discounting at $r$ with turnover at rate $\chi$ gives $V = s/(r+\chi)$ in continuous time. Substituting in @eq-standing gives @eq-own. As the next-best option approaches the fund's offer, $s \to 0$ and $v \to 0$. For a fund with $n$ years left, replace $1/(r+\chi)$ with the $n$-year annuity factor.
+
+**Proposition 3.** Given $G$, countries are independent and alike, so the share of them in double failure tends to its conditional mean $\pi(G)$ by the law of large numbers. Given $G$ and the country factor $x$, the two events are independent, which gives the product in @eq-pool. If $a_U$ or $a_S$ is not zero, $\pi(G)$ varies with $G$ and its upper percentiles exceed its mean. Over several years the same argument applies given the whole path of $G$.
+
+**Proposition 4.** The fees add up because $\sum_i \mathrm{E}[L_i \text{ given } \text{tail}] = \mathrm{E}[L \text{ given } \text{tail}]$. For any group $M$ with loss $L_M$, expected shortfall is the largest average of $L_M$ over all sets of cases with probability 1 percent. The fund's own worst 1 percent is one such set, so $\text{ES}(L_M) \ge \sum_{i\in M}\mathrm{E}[L_i \text{ given } \text{tail}]$. Adding expected losses, which are the same alone or together, gives the result.
+
+**Proposition 5.** Let $T(p)$ be the arrears rate that results when investors price for arrears $p$. $T$ is continuous and maps the interval from 0 to 1 into itself, so $T(p)=p$ has a solution by the intermediate value theorem. If its slope is below one everywhere, $T(p)-p$ is strictly decreasing and has one zero.
+
+**Proposition 6.** F3 is $[\tau e_{hi}(1-\varphi) + \delta(p_w-c_f)]/p_w$ with no feebate. Hold it at its limit and differentiate.
+
+**Proposition 7.** Paying a fee early moves $F$ from customers to the fund. The fund earns $r_AF$ a year on it and customers give up $r_pF$. Any payment between them for the use of the money cancels in the sum.
+
+**Proposition 8.** The balance after year $t$ is $A_t = R_tA_{t-1}+\pi-\Lambda_t$. Divide by $R_1\cdots R_t$ and add up: $A_t/(R_1\cdots R_t) = A-\sum_{s\le t}(\Lambda_s-\pi)/(R_1\cdots R_s)$. All $R$ are positive, so $A_t\ge0$ for every $t$ if and only if $A$ is at least the largest of the sums. In each simulated case the sum is exact, so the percentile needs no search.
+
+**Proposition 9.** Losses above $S$ are met only if callers pay, and then only up to $S+Y$, which gives the formula. As $Y$ grows the first term vanishes and $p\,\mathrm{P}(L>S)\le\alpha$ remains.
+
+**Proposition 10.** Before the cover the host has $V_0$ at stake against $C_0$ owed. With it, and a claim open, it has $V_0+V_g$ against $C_0+C_g$. Divide the ratio of the two by $V_0/C_0$ and substitute $V_g = \theta C_g V_0/C_0$, which is the definition of $\theta$. The result is at least one exactly when $\theta x \ge x$. Both $V_g$ and $C_g$ rise in proportion to the size of the program, so $\theta$ does not depend on it. The simulations cap $v$ at one.
+
+**Proposition 11.** Net value is the saving less the host's payments, the fund's expected loss and its capital charge. If only the host's bill changes, by $\eta H$, net value becomes $\Delta-\eta H$, which is positive exactly when $\eta<\Delta/H$. In the simulation the tariff and the fund's losses also move a little.
+
+**Proposition 12.** In @eq-loss every term is the yearly payment $A_i$ times a factor that depends only on the buyer, the host, the cover and the standing. Dividing by $A_i$ removes the asset. Dividing by investment $I$ leaves $A_i/I$.
+
+# Appendix B. Parameters {.unnumbered}
+
+| Parameter | Value | Source |
+|:---------------------------------|:---------------------------|:------------------------------|
+| Plant: capital cost, output, life | \$800/kW, 20%, 25 years | Papers 3.1, 3.2; stylized |
+| Cost of capital without payment risk, $r_0$ | 8% real | Paper 3.1 |
+| Chance of arrears, $p_U$ | 13% of years | Paper 3.1; stylized |
+| Chance a debt crisis starts, $p_S$; length | 1.9% a year; 3 years | @StrettonPar; note 3.5 |
+| Chance of a currency crash, $p_X$ | 5.1% a year | @StrettonPar |
+| Dollar value lost in a crash | 25%; 86% remains a year later | @StrettonPar |
+| Recovery from the utility: normal, crisis | 60%, 30% | Paper 3.1; assumption |
+| Loadings $(a,b)$: utility, government, currency | (0.20, 0.67), (0.31, 0.65), (0.31, 0.65) | @StrettonPar; the first set to give 0.50 with debt crises |
+| World Bank not repaid, share of debt crises; loss | 34%; 9.9% | @WorldBank2024Default; @StrettonPar |
+| Pooled development bank record (test) | 73% of crises; 4.9% | @GEMs2025 |
+| Loss of an ordinary creditor | 37% | @CrucesTrebesch2013 |
+| Price of risk, $\mu$; capital charge, $\kappa$ | 2; 8% a year | Paper 3.1; note 3.5 |
+| Discount rate: losses; host | 4%; 10% real | Note 3.5; assumption |
+| Degrees of freedom of the *t* copula | 4 | Assumption |
+| Real returns: bonds, world equity, solar | 2%, 5%, 8% | Assumption; @StrettonPar for the last |
+| Plant cost: s.d.; chance and size of large overrun; abandoned | 15%; 2.4%, 75%; 1% | @Flyvbjerg2026 for the 2.4%; assumption |
+| Plants in the fund; years to build | 50; 2 | Assumption |
+| Refinancing shut for everyone; cost of a year's wait | 15% of years; no return and 4.9% | @StrettonPar; note 3.5 |
+| Shared shock to building costs, s.d. | 5% a year | Assumption |
+| Yearly s.d.: world equity; solar without guaranteed contract | 18%; 24% | Assumption |
+| Return on solar without guaranteed contract | 10% | Paper 4.2 |
+| Fall in solar without guaranteed contract, in a crisis or crash | 40% | Paper 4.2; stylized |
+| Years from a claim to recovery | 5 | Assumption |
+| World Bank loans to the ten countries; yearly payment | \$50 billion; 13% of the stock | Assumption, tested at \$166 billion; ten-year loan at 5%, note 3.5 |
+| Wind; line; battery: cost, running cost per kW a year, life | \$1,300, \$35, 25; \$300, \$6, 40; \$500, \$10, 20 | Assumption; @Ember2025Storage for the battery |
+| Market price under a contract for difference | 80% of the contract price; s.d. 25 points | Assumption |
+| Emissions of an old coal plant; its running cost | 0.95 t/MWh; \$50/MWh | Paper 6.5; assumption |
+| Gain that moves the log-odds of acting by one | 0.52% of GDP; tested from 0.35% to 1.29% | Estimate, @StrettonN45 |
+| Share of cost not recovered: by country; elsewhere, $g_0$ | @tbl-gaps and five others; 19% | @StrettonN610; @Trimble2016 |
+| Response of arrears to that gap, $\beta$ | 2.7 | Assumption, compared with ten countries in @sec-arrears |
+| Power system: sales, average cost, GDP | 10 TWh, \$120/MWh, \$50 billion | Assumption |
+| Running cost of displaced plants, $c_f$ | \$50/MWh | Assumption |
+| Carbon price response, pass-through, wholesale price | As in paper 6.5, Table 4 | Paper 6.5; stylized |
+
+: Parameters and where they come from. {#tbl-params}
+
+# Appendix C. Code and checks {.unnumbered}
+
+The code is in `2.Source/`. `risk_engine.py` draws the risks and runs the waterfall, `feasibility.py` holds the political screen, and `run.py` produces every number in this note in under a minute. `float_fund.py` produces those in @sec-invest and the comparison of settings in @sec-where, `scale.py` those in @sec-scale, `extensions.py` those in @sec-ext, `parameters.py` those in @sec-params, `country_gaps.py` those on countries in @sec-arrears and `incentives_link.py` those in @sec-link. A new mechanism is one line.
+
+Twenty-one automated checks pass. The model reproduces four sets of published results in this series: with the old assumptions, the expected losses and cash need of note 3.5; the fund buffers of 0.49 and 9.25 percent in paper 4.2; that paper's rule that a buffer half-invested in assets that fall 40 percent must be 1.25 times as large; and the \$35 tax of paper 6.5. The rest confirm that every dollar of shortfall has one bearer, that simulated and closed-form chances of a double failure agree, that changing the copula leaves each single risk unchanged, that country shares add up to the total, that standing of 0 and 1 returns the two creditor records, that a fund opened with the capital of @eq-invest fails in 0.5 percent of cases, that shares which behave like bonds replace cash one for one, that plant-specific risk falls with the square root of the number of plants, that losses on the Bank's own loans match its record when standing is full and do not change when the cover is worth as much as a loan, that the credit line counts calls until they are repaid, that the limit in Proposition 11 matches a run with more arrears, that late payments which are repaid add calls and no loss, that spells of arrears last as long as they are set to, that changing the parameters for a test leaves the main case as it was, that storage costs match their source, that a country's own cost gap is used where there is one, and that the incentives link settles and leaves a government with no gain unmoved.

@@ -4,7 +4,7 @@ from risk_engine import *
 import feasibility as F
 import float_fund as FF
 import scale as S
-import extensions as X, incentives_link as L
+import extensions as X, incentives_link as L, accounts as AC
 import parameters as P
 import risk_engine as E
 W = World(sims=20_000); D = scenarios(W)
@@ -73,6 +73,17 @@ class Checks(unittest.TestCase):
         self.assertAlmostEqual(float(L.act(np.array([.3]), 0.)[0]), .3); C = [dict(iso="S", gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.19, turnover=.16)]*4
         a, b = (L.loop(C, .4, s, sims=4000) for s in (2., 18.)); self.assertGreater(b["gw"], a["gw"]); self.assertLess(len(b["path"]), 12)
 
+    def test_account_reproduces_note_36(self):         # 1.73 years of payments in separate accounts, 0.26 in a shared one; $39m, $115m saved on a loan of Kenya's shape
+        d = scenarios(World(sims=40_000)); h = settle(d, S.BASE)["h"]
+        for y, pooled in ((1.734, False), (.2626, True)): self.assertAlmostEqual(settle(d, Mechanism("a", account=y, pooled=pooled))["h"]/h, 1, delta=.02)
+        self.assertAlmostEqual(AC.loan_saving(500, 200, AC.Y+.01, "claim"), 39.9, delta=.1); self.assertAlmostEqual(AC.loan_saving(500, 200, AC.Y+.01, "loss"), 114.9, delta=.1)
+    def test_account_keeps_every_dollar(self):         # host, guarantor, account and investors add up; the account never holds less than nothing; off by default
+        d = scenarios(World(sims=3_000)); w = d["short"]
+        for m in (Mechanism("a", account=.3, pooled=True, cover=2, late=.2), Mechanism("a", account=1., own_bonds=.37), Mechanism("a", account=.5, pooled=True, refill=5)):
+            s = settle(d, m); self.assertAlmostEqual(s["host"]+s["el"]+s["inv_el"]+s["acc_el"], s["short"], delta=1e-4*s["short"]); self.assertGreater(s["acc_left"].min(), -1e-3)
+        a, b = settle(d, Mechanism("a", cover=3)), settle(d, Mechanism("a", cover=3, account=1e-9)); self.assertAlmostEqual(a["K"], b["K"], places=3)
+    def test_parking_equals_spending(self):            # Proposition 13: small loss of a fraction because default also cuts the coupon
+        a, b, c = (AC.loan_saving(500, 100, 0., u) for u in ("spend", "claim", "loss")); self.assertAlmostEqual(a/b, 1, delta=.03); self.assertGreater(c, 1.3*b)
     def test_country_gaps(self):                       # a country's own gap is used where there is one; the median country sits at 13%
         self.assertEqual(F.gap0("IND"), .01); self.assertEqual(F.gap0("S", .3), .3); self.assertAlmostEqual(F.arrears(F.GAP0), F.PU0)
         C = [dict(iso=i, gw=1, net_gain=0, gdp=50000, base_chance=.3, unrecovered=.6, turnover=.16) for i in ("BRA", "S")]

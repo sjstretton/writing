@@ -45,3 +45,6 @@ The link between arrears and debt crises (0.50); the value of standing for a new
 ## Checks on the code
 
 Twenty tests pass. They reproduce note 3.5 (expected loss $0.39 and $11.4 million; worst-year cash $183 million), paper 4.2 (buffers of 0.49 and 9.25 percent) and paper 6.5 (best tax $35), and paper 4.2's rule for a half-invested buffer (1.25 times), and check that losses are conserved and fees add up.
+
+
+**Added in v0.8 (Section 11.6).** The facts on Rwanda, Kenya and IDA rules come from note 3.6; what each source supports is in its `5.Notes/EvidenceCheck-2027-01-02.md`. They were read through a summarizing tool. Weakest: Kenya's account size and funding are inferred, and the rule that a quarter of an IDA guarantee counts against the allocation rests on one policy note.
