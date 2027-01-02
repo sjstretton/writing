@@ -1,0 +1,149 @@
+---
+# MASTER - edit this file; the .docx and .pdf are made from it with render.sh. Every model number: 2.Source/collateral.py -> results.csv. Sources: 5.Notes/EvidenceCheck-2027-01-02.md.
+title: "Make the Account Pay the Loss"
+subtitle: "What Cheap World Bank Credit Buys When It Is Spent, Parked as Collateral or Used as a Guarantee"
+short-title: "Make the Account Pay the Loss"
+series: "Theory and Research Note No. 3.6"
+version: "0.1"
+author:
+  - name: "Stephen J. Stretton"
+    note: "Writing in a personal capacity."
+date: "January 2027"
+abstract: |
+  Some governments now borrow cheaply from the World Bank and do not spend the money. They invest it and pledge it as collateral, so that a larger market loan costs less. This note reviews recent deals in Rwanda and Kenya and asks when that is better than spending the credit. The answer depends on one contract term. If the account only pays down what lenders are owed, parking the credit saves the same as using it to replace market debt. For a deal of Kenya's shape, \$200 million behind a \$500 million loan, both save about \$40 million in present value. If the account pays what lenders lose, the saving can reach about \$115 million. In Rwanda's first bond of this kind, about three-quarters of the fall in the development bank's borrowing cost came from interest on the parked money, and not from lower risk. For solar contracts, one account shared by ten countries does the work of separate accounts more than six times its size. Where a country qualifies, a guarantee goes further again, because only a quarter of it counts against the country's allocation.
+keywords: [collateral, concessional finance, guarantees, sovereign debt, Kenya, Rwanda, solar power]
+jel: [F34, F35, G12, G32, H63]
+bibliography: IDACollateral.bib
+number-sections: true
+format:
+  docx: default
+---
+
+*Theory and Research Note No. 3.6, January 2027. Stephen J. Stretton, writing in a personal capacity. The views expressed are the author's own and do not represent those of any institution with which he is or has been affiliated. The note uses public sources only and has not been peer-reviewed. Its results are illustrations, not valuations of any transaction.*
+
+# Executive summary {.unnumbered}
+
+**A cheap credit can be parked instead of spent.** The International Development Association (IDA), the World Bank's fund for poorer countries, lends some money at zero interest. A government can put that money in an account, earn interest on it, and pledge it to private lenders, who then charge less on a larger loan. Rwanda's development bank has done this since 2023. Kenya is preparing a larger version.
+
+**Parking saves no more than spending unless lenders credit the account against their losses.** In default, an unsecured lender loses about 37 percent. If a dollar in the account only reduces what is owed by a dollar, it prevents 37 cents of loss. Using the same dollar to avoid a dollar of market debt prevents exactly the same. If the account pays the loss itself, the dollar prevents a full dollar of loss.
+
+**For a deal of Kenya's shape, that term is worth about \$75 million.** With \$200 million behind a \$500 million loan, the saving is about \$40 million if the account pays down the claim, and about \$115 million if it pays the loss. The World Bank's own estimate is \$70 million. It depends on a second guarantee that was not yet confirmed.
+
+**Most of Rwanda's gain was interest, not lower risk.** The first bond cost the development bank about 7.2 percent after interest on the account, against an estimated 14 percent without support. Interest on the account explains about 5.2 points of the fall, and lower risk about 1.2.
+
+**An account filled with the host's own bonds works like a government guarantee.** The host gets to use the money, so nothing is idle. But the account is worth least when the host is in crisis, which is when a state bank is most likely to fail.
+
+**Solar accounts should be shared across countries.** To match a three-year guarantee, a separate account needs 1.7 years of contract payments in each country. One account shared by ten countries needs about a quarter of a year.
+
+**A guarantee stretches an allocation further, for countries that can have one.** Each dollar of a country's IDA allocation supports up to four dollars of guarantee, but only one of collateral. Countries at high risk of debt distress, Kenya among them, do not qualify for guarantees of government borrowing. For those loans, collateral is the route left open to them.
+
+# What recent deals did {#sec-deals}
+
+**East African deals use World Bank money in three ways: as an account, as a guarantee and as insurance capital.** @tbl-deals lists them. Only the first parks a credit as collateral.
+
+| Deal | World Bank support | What it backed |
+|:-----------------------|:-----------------------------------|:------------------------------|
+| Rwanda, development bank bond, 2023 | \$10m account, from a government loan financed by IDA, invested in Rwandan government bonds | RWF 30bn (\$24m), 7 years, 12.85% |
+| Rwanda, second and third bonds | Same program; \$30m more proposed in 2026 to raise about \$90m | 7 years at 12.9%; then RWF 29bn, 10 years at 12.7% |
+| Rwanda, government loan, 2026 | IDA guarantee takes the first loss, the Multilateral Investment Guarantee Agency (MIGA) the second; 95% covered | €213m, 15 years |
+| Kenya, government loan, planned | Account of about \$200m: \$125m World Bank, \$75m OPEC Fund | About \$500m, price linked to forests and power access |
+| Kenya, mortgage company bond, planned | About \$10m cash account | Part of KES 8bn of bonds |
+| Kenya Power, 2016 | \$200m IDA guarantee | \$500m refinancing |
+| Regional insurer ATIDI, planned | \$25m IDA guarantee and \$25m IDA financing behind two risk facilities | Small renewables and clean cooking |
+
+: Deals reviewed. Sources: @WBRwandaSLB; @Dispatch2024; @KTPress2026; @NewTimes2026; @WBRwanda2026AF; @WBRwanda2026PBG; @Minecofin2026; @WBCases2026; @WBKenya2026; @MIGAKPLC; @WBASCENT2026. {#tbl-deals}
+
+**Kenya's large account is mostly not IDA money.** The project puts \$135 million into these instruments: \$125 million from the International Bank for Reconstruction and Development (IBRD), which lends near market rates, and \$10 million from IDA [@WBKenya2026]. The amounts match the government loan and the mortgage bond, so I infer that IBRD money backs the first. The account size is also inferred: \$125 million plus the OPEC Fund's \$75 million. It fits the World Bank's count of \$300 million of private money in a \$500 million loan. I found no report that the loan has been signed.
+
+**The World Bank itself says the economic gain is small.** Its appraisal calls this part of the project broadly neutral, with interest savings "largely offset by the opportunity cost of public capital" [@WBKenya2026]. It still expects \$70 million of present value for the government. @sec-kenya shows how both can be true.
+
+**Kenya's choice follows from the rules.** IDA policy guarantees are open only to countries at low or moderate risk of debt distress. Rwanda qualifies and Kenya does not [@FDL37].
+
+# When parking beats spending {#sec-theory}
+
+**A cheap credit contains a gift, and the gift is the same however the money is used.** A zero-interest IDA credit repaid over 12 years is worth 38 cents of gift per dollar when Treasuries yield 5.1 percent [@IDARates2026; @Yields2026]. A 40-year credit is worth 70 cents. IBRD money contains no gift at that rate. Parked money earns the gift as interest. Spent money earns it by replacing dearer debt.
+
+**Proposition 1. If the account pays down the claim, parking and spending save the same.** Let *s* be the spread a government pays over Treasuries, and *C* the credit. Spending *C* to replace market debt saves the market rate less the cost of the credit, on *C*. Parking *C* earns the Treasury rate less the cost of the credit, on *C*. It also removes the spread on *C* dollars of the loan, because those dollars are now safe. The two sums are equal, because the market rate is the Treasury rate plus *s*. This is a case of the rule that reshuffling claims does not create value [@ModiglianiMiller1958].
+
+**Proposition 2. If the account pays the loss, each dollar does the work of 1/*L* dollars.** Here *L* is the share lenders lose in default, about 0.37 on average in past restructurings [@CrucesTrebesch2013]. Each dollar then removes the spread on \$2.70 of the loan, until the account holds 37 percent of it. After that, more collateral adds nothing but idle money.
+
+**The extra saving is payment for a real cost.** An account that pays losses is money the country loses in a default, when it would otherwise have kept it. The saving is a gain to the country only if lenders charge more than the risk is worth. For Kenya they seem to. The market rate implies a default chance of about 10 percent a year. Debt crises since 1976 have started in about 2 percent of country-years, on average across countries [@StrettonN69]. Kenya is riskier than average, so the true gap is smaller.
+
+# Kenya's planned loan {#sec-kenya}
+
+**The World Bank's \$70 million falls between the two contract designs.** @fig-kenya shows the saving as the credit grows. The model assumes a 12-year loan repaid after six years of grace, a market rate of 9.3 percent [@CBK2026], a Treasury rate of 5.1 percent and credit at 6.1 percent. At the rates of February 2026, when the deal was designed and Kenya borrowed at about 8.1 percent [@Mwango2026], the results are almost the same: \$41 million and \$119 million.
+
+![Saving on a \$500 million market loan, by size of the credit behind it. IBRD-priced credit, rates of December 2026. The saving is the present value at the market rate, if nobody defaults.](2.Source/figures/fig1-kenya.png){#fig-kenya width=6in}
+
+**To be worth \$70 million, the structure must cut the loan's rate by about 2.7 points.** The account alone cuts it by 1.7 points if it pays down the claim. So the estimate needs either better terms or the planned second guarantee, for which the World Bank itself says confirmation is pending. Without either, buying back market debt with the same \$200 million would save as much, with no second loan.
+
+**Cheaper money would help as much as a better contract.** If the \$200 million were a zero-interest IDA credit, the saving would rise by about \$74 million under any use. But that is Kenya's scarce allocation, which would then not pay for something else.
+
+# Rwanda's bonds {#sec-rwanda}
+
+**About three-quarters of the saving was interest on the account.** The account was 42 percent of the bond. The World Bank says the structure let the bank lend at about half the 14 percent a plain bond would have needed [@WBRwandaSLB]. That matches simple arithmetic if the account earned 12.5 percent, which is my assumption:
+
+| Step | Points |
+|:---------------------------------------------|-------:|
+| Plain bond, World Bank estimate | 14.0 |
+| Lower risk | −1.15 |
+| Interest on the account, if the development bank keeps it | −5.2 |
+| Largest discount for meeting social targets | −0.4 |
+| **Cost to the development bank** | **7.2** |
+
+: Where the saving came from in Rwanda's 2023 bond. {#tbl-rwanda}
+
+**Lenders gave the account more credit than a simple pay-down.** The bond's risk premium fell by 1.15 points. A pay-down account would explain 0.6, and a full loss account at most 1.5.
+
+**The government holds the currency risk, and so far it has paid.** The account was funded by a shorter-maturity IDA loan [@WBToolkit2025], which carries no interest. The government owes foreign currency and holds francs that earn about 12 percent. From late 2023 to November 2026 the franc fell by about 5.7 percent a year [@BNR2026]. In simulations over 12 years, with occasional crashes, the government almost never loses if the trend is 6 percent a year. At 9 percent it loses about one time in twenty.
+
+**The account weakens when it is needed.** If the bank's failure and a government crisis have a correlation of 0.8, they coincide about 70 percent of the time that the bank fails. Each dollar in the account would then pay about 74 to 79 cents on average. Dollar Treasuries would avoid that, and would gain value in francs when the franc fell. But the government could not use the money.
+
+# Solar payment accounts {#sec-solar}
+
+**The same idea can protect solar generators when a utility does not pay.** An account pays the generator first. The host government owes the refill to the World Bank, as under a World Bank guarantee. I ran this on the simulated payment failures and debt crises of note 6.9 [@StrettonN69]: ten countries, one gigawatt in each, and \$87 million of contract payments a year per gigawatt.
+
+![Share of the payment risk charged by investors that an account removes. Ten countries, 20 years.](2.Source/figures/fig2-solar.png){#fig-solar width=6in}
+
+**Sharing one account cuts the money needed by more than six times.** To match a three-year guarantee, separate accounts need \$151 million per gigawatt and a shared one \$23 million. Countries rarely run dry together. A small version exists: ATIDI's liquidity facility, backed by German and Norwegian money, had \$25 million of payment guarantees behind 182 megawatts at the end of 2025 [@RLSF2025].
+
+@tbl-hundred compares uses of \$100 million of zero-interest IDA credit.
+
+| Use of \$100 million | Solar, GW | Interest | Saved: no backing | Saved: host backs |
+|:-------------------------|-------:|--------:|--------:|--------:|
+| Lend to plants | 0.1 | 0 | 13 | 11 |
+| Separate accounts | 0.7 | 5 | 6 | 1 |
+| One shared account | 4.4 | 5 | 40 | 4 |
+| IDA guarantee, same size per GW | 2.7 | 0 | 22 | −1 |
+| Capital of a fund behind World Bank guarantees | 22 | 5 | 201 | 17 |
+
+: What \$100 million can do for solar contracts. Dollar amounts are \$ million a year, net of the host's extra payments and guarantee fees. Interest earned on the parked money is extra. "Host backs" means the government already guarantees its utility. {#tbl-hundred}
+
+**Accounts are a poor use of credit where the host already guarantees its utility.** A shared account then saves \$4 million a year, plus \$5 million of interest. Lending the money to plants saves about \$11 million, although it also moves the plants' risk to the public. Where nothing backs the utility, the order reverses.
+
+**The fund in the last row needs help that the accounts do not.** Its capital covers only final losses. Cash for late payments must come from a separate credit line of about \$50 million a gigawatt [@StrettonN69]. And 22 gigawatts is more than most groups of eligible countries could build soon, so its full value would not be reached.
+
+# What this means for design {#sec-design}
+
+1. **Ask lenders what the account pays.** If it only reduces the claim, compare the deal with buying back debt.
+2. **Stop at the expected loss.** Collateral above about 37 percent of the loan is idle, even on the best terms.
+3. **Use a guarantee where the country qualifies.** With \$100 million of allocation behind a \$500 million loan, a guarantee saves about \$84 million and a pay-down account \$57 million. An account that pays losses would save about \$101 million, if lenders agreed.
+4. **Park free money, not IBRD money.** At about one point over Treasuries, parked IBRD money loses interest every year.
+5. **Share solar accounts across countries.** Note 3.5 describes an intermediary that could hold one [@StrettonN35].
+
+# Limits {#sec-limits}
+
+**Kenya's contract terms are not public, and the result turns on them.** The documents call the account a partial backstop. They do not give the loan's length, its rate, or how the account would be drawn.
+
+**Several inputs are assumptions.** These are the one-point IBRD margin, the same cost for OPEC Fund money, the 12-year loan, the 12.5 percent yield on Rwanda's account and the correlation between a state bank's failure and a government crisis. The results in @sec-theory do not depend on them; the dollar figures do.
+
+**The guarantee rule rests on one secondary source.** The Finance for Development Lab reports that a quarter of a guarantee counts against a country's allocation [@FDL37]. I did not find it in a World Bank document.
+
+**The model leaves out some costs and gains.** It ignores arrangement fees, the value of longer loans, and debt limits that count the parked credit as debt. It also ignores other lenders, who rank lower in practice each time a government pledges assets or borrows more from the World Bank.
+
+**The savings are budget savings if nobody defaults.** They are not gains to the world. Part of each is a transfer from donors, and part is the price of money the country would lose in a default.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
